@@ -164,17 +164,47 @@ def _scan_full(case: dict) -> list[dict]:
     return list((result.get("report") or {}).get("violations", []))
 
 
+def _absence_annotations() -> dict[str, list[str]]:
+    """缺失型标注（按 case id → 期望触发的规则前缀）。
+
+    与 eval_cases/gate_cases 分开存：把 21 条标注写回 50 案的大 JSON 会因重新序列化
+    产生约 1000 行格式噪声——diff 不可读、blame 被冲掉，而实际改动只有 21 个字段。
+    标注缺失时返回空，免得老数据集直接报错。
+    """
+    path = Path(__file__).resolve().parent / "absence_annotations.json"
+    if not path.exists():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    return payload.get("cases") or {}
+
+
+_ABSENCE_ANNOTATIONS = _absence_annotations()
+
+
 def _evaluate_case(case: dict, engine: str, include_absence: bool = False) -> dict:
     gt = case.get("ground_truth", [])
     negatives = case.get("negative_ground_truth") or []  # 人工判定误报片段（不得命中）
+    # 缺失型标注：优先样本内字段，其次旁挂标注文件；用规则前缀（DISC-XXX-NN）而非
+    # rule_id —— rule_id 是自增主键，重灌种子库就会变，拿 id 标注会把测试绑死在某次建库上。
+    expected_absence = []
+    if include_absence:
+        expected_absence = case.get("expected_absence_rules") or _ABSENCE_ANNOTATIONS.get(
+            case.get("id")
+        ) or []
     findings = (
         _scan_rule_engine(case, include_absence) if engine == "rule" else _scan_full(case)
     )
 
+    # 缺失型是"全文一次都没出现"的结论，没有可与标注做 span 重叠的原文，
+    # 因此单独按规则前缀匹配；混进 span 口径只会被一律计成误报。
+    absence_findings = [f for f in findings if f.get("rule_type") == "absence"]
+    normal_findings = [f for f in findings if f.get("rule_type") != "absence"]
+
     matched_gt = set()
+    matched_absence: set[str] = set()
     fp = 0
     hit_details = []
-    for _i, f in enumerate(findings):
+    for f in normal_findings:
         text = f.get("original_text") or ""
         # 命中负面标注 → 直接计误报，不再计命中/召回
         if any(_overlaps(text, n.get("text", "")) for n in negatives):
@@ -188,7 +218,18 @@ def _evaluate_case(case: dict, engine: str, include_absence: bool = False) -> di
         else:
             fp += 1
 
-    recall = len(matched_gt) / len(gt) if gt else 1.0  # 无标注样本：无遗漏即 1.0
+    for f in absence_findings:
+        name = f.get("rule_name") or ""
+        hit = next((e for e in expected_absence if name.startswith(e)), None)
+        if hit:
+            matched_absence.add(hit)
+            hit_details.append(({"text": hit, "risk_level": f.get("severity")}, f))
+        else:
+            fp += 1
+
+    gt_total = len(gt) + len(expected_absence)
+    matched_total = len(matched_gt) + len(matched_absence)
+    recall = matched_total / gt_total if gt_total else 1.0
     precision = (len(findings) - fp) / len(findings) if findings else 1.0
     return {
         "id": case["id"],
@@ -196,6 +237,9 @@ def _evaluate_case(case: dict, engine: str, include_absence: bool = False) -> di
         "ground_truth": gt,
         "negative_gt_count": len(negatives),
         "gt_count": len(gt),
+        "absence_expected": len(expected_absence),
+        "absence_matched": len(matched_absence),
+        "absence_missed": sorted(set(expected_absence) - matched_absence),
         "found_count": len(findings),
         "tp_gt": len(matched_gt),
         "fp": fp,

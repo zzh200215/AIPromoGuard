@@ -1,0 +1,27 @@
+{
+  "_comment": "缺失型（absence）标注。与 eval_cases/gate_cases 分开存：把 21 条标注写回 50 案的大 JSON 会因重新序列化产生 ~1000 行格式噪声，diff 不可读、blame 被冲掉。键是 case id，值是期望触发的规则前缀（DISC-XXX-NN），不用 rule_id —— id 是自增主键，重灌种子库就会变。",
+  "_calibration": "2026-11-14 人工逐案判定：文本确实含触发内容且确实缺对应披露 → 计入；合规负样本上误报的 → 不计入，让它作为假阳性被计分。",
+  "cases": {
+    "banking_001": ["DISC-BANK-01", "DISC-BANK-02", "DISC-BANK-03", "DISC-GEN-01"],
+    "banking_002": ["DISC-GEN-01"],
+    "banking_004": ["DISC-BANK-02"],
+    "banking_005": [],
+    "banking_007": ["DISC-BANK-04", "DISC-GEN-01"],
+    "banking_009": ["DISC-GEN-01"],
+    "banking_010": ["DISC-GEN-01"],
+    "banking_012": ["DISC-BANK-04"],
+    "banking_013": ["DISC-GEN-01"],
+    "fund_001": ["DISC-FUND-02", "DISC-GEN-02"],
+    "fund_002": ["DISC-FUND-04", "DISC-FUND-05", "DISC-GEN-01", "DISC-GEN-02"],
+    "fund_003": ["DISC-FUND-04", "DISC-GEN-02"],
+    "fund_009": ["DISC-FUND-04", "DISC-GEN-02"],
+    "fund_010": ["DISC-FUND-04", "DISC-FUND-05", "DISC-GEN-01"],
+    "fund_011": ["DISC-GEN-01"],
+    "fund_012": ["DISC-FUND-04", "DISC-GEN-01", "DISC-GEN-02"],
+    "fund_016": ["DISC-FUND-05", "DISC-GEN-01"],
+    "fund_017": ["DISC-FUND-02"],
+    "insurance_003": ["DISC-INS-01"],
+    "insurance_005": [],
+    "insurance_007": ["DISC-INS-04"]
+  }
+}
