@@ -1,18 +1,23 @@
 """方向④评估门禁：把 evaluate.py 干跑挂进 pytest 测试套件。
 
-规则引擎是确定性逻辑（无 LLM），基线 100% 召回。门禁 min_recall=0.98 / max_fpr=0.03
+规则引擎是确定性逻辑（无 LLM），基线 100% 召回。门禁 min_recall=0.98 / max_fpr=0.02
 抓回归——任何规则改动让指标跌破即失败。
 
 **2026-11-14 起门禁包含缺失型（absence）**：eval/gate 集已补 `expected_absence_rules`
 标注（21 案 / 34 条期望，按 `DISC-XXX-NN` 前缀匹配而非 rule_id——id 会因重灌库变化）。
-含缺失型后误报率从 0.5% 升到 2.4%，其中 3 条是**已知误报**（两条落在合规负样本上），
-所以阈值从 0.02 放到 0.03。**这是为了让新能力进入门禁，不是为了让指标好看**：
-不放宽就永远测不到缺失型的退化。
+
+阈值轨迹（记下来，免得后人以为一开始就是 0.02）：
+- 只有 regex/keyword 时 0.5%；
+- 加入 absence 后升到 2.4%（3 条已知误报），一度放宽到 0.03；
+- 加入 semantic 后真命中变多，回落到 1.4%，于是**收回 0.02**。
+放宽只是为了"让新能力进得来"，能力补齐后必须收回去——否则阈值就变成了"慢慢变松"。
 
 注意：PRD §9 的「召回率 ≥ 91%」是全 LLM 混合管线目标（评估门槛 _scan_full），
 这里只门禁 rule 引擎（快、无 key 依赖），阈值刻意高于 PRD。
 
 依赖真实 DB（skipif，同 test_rule_tuning）：evaluate.py 需从 rules 表加载生效规则。
+**测试库的种子必须与生产一致**（见 scripts/dev/init_test_db.py 的 _SEEDERS）：
+fcr_test 曾长期只有 51 条规则，评估跑出来是"规则缺失导致的低召回"，看起来却是绿的。
 """
 
 import subprocess
@@ -24,7 +29,7 @@ from sqlalchemy import text
 from src.infrastructure.database.mysql import SessionLocal
 
 MIN_RECALL = 0.98
-MAX_FPR = 0.03
+MAX_FPR = 0.02
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 

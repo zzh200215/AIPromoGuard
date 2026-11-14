@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from src.core.rule_engine.matchers import Matcher, MatchSpan
 from src.core.rule_engine.matchers.keyword_matcher import KeywordMatcher
 from src.core.rule_engine.matchers.regex_matcher import RegexMatcher
+from src.core.rule_engine.matchers.semantic_matcher import CONFIDENCE_CAP, SemanticMatcher
 from src.parsers.base import TextBlock
 
 
@@ -48,6 +49,7 @@ class RuleScanner:
         self._matchers: dict[str, Matcher] = {
             RegexMatcher.name: RegexMatcher(),
             KeywordMatcher.name: KeywordMatcher(),
+            SemanticMatcher.name: SemanticMatcher(),
         }
 
     def scan(
@@ -155,7 +157,7 @@ class RuleScanner:
 
     def _confidence(self, rule_content: dict) -> float:
         conditions = rule_content.get("conditions") or []
-        return max(
+        conf = max(
             (
                 self._matchers[cond["type"]].confidence
                 for cond in conditions
@@ -163,6 +165,11 @@ class RuleScanner:
             ),
             default=0.5,
         )
+        # 含语义条件的规则整体封顶：语义相似不构成硬判定，不能因为同时带了 regex
+        # 就把置信度抬到 0.95——否则它在风险矩阵里会被当成"确定性命中"。
+        if any(c.get("type") == "semantic" for c in conditions):
+            conf = min(conf, CONFIDENCE_CAP)
+        return conf
 
 
 rule_scanner = RuleScanner()

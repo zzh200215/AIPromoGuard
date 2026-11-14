@@ -277,8 +277,10 @@ def main() -> int:
     results = [_evaluate_case(c, args.engine, args.include_absence) for c in cases]
 
     # ---- 整体 / 分领域 / 分来源汇总 ----
-    all_gt = sum(r["gt_count"] for r in results)
-    all_tp = sum(r["tp_gt"] for r in results)
+    # 缺失型的期望条目必须进分母：否则"一条没检出"和"全部检出"的召回率都是 100%，
+    # 门禁等于没测（2026-11-14 发现：加入 absence 后汇总仍显示 100%，因为它只累加 gt_count）。
+    all_gt = sum(r["gt_count"] + r.get("absence_expected", 0) for r in results)
+    all_tp = sum(r["tp_gt"] + r.get("absence_matched", 0) for r in results)
     all_found = sum(r["found_count"] for r in results)
     all_fp = sum(r["fp"] for r in results)
 
@@ -286,8 +288,8 @@ def main() -> int:
     by_source = defaultdict(lambda: {"found": 0, "fp": 0})
     for r in results:
         d = by_domain[r["domain"] or "unknown"]
-        d["gt"] += r["gt_count"]
-        d["tp"] += r["tp_gt"]
+        d["gt"] += r["gt_count"] + r.get("absence_expected", 0)
+        d["tp"] += r["tp_gt"] + r.get("absence_matched", 0)
         d["found"] += r["found_count"]
         d["fp"] += r["fp"]
         for src, n in r["source_counter"].items():

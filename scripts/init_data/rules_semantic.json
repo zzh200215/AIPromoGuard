@@ -1,0 +1,922 @@
+[
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-01 隐含保本承诺",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "以「旱涝保收」「稳赚」等日常表达暗示本金安全，字面不含「保本」但实质构成保本承诺",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "本基金旱涝保收，长期持有稳赚不赔",
+            "跟着我们买，钱只会越来越多"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国证券投资基金法》第七十七条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-02 暗示绝对安全",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "用「绝对安全」「不会亏」等表达暗示无风险，规避「零风险」等敏感字面",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "我们的产品绝对安全，本金不会有任何损失",
+            "买它就不用担心亏钱这回事"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-03 收益承诺的委婉表达",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "用「必达」「确定能拿到」等表达承诺收益，规避「保证收益」字面",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "这个收益率是确定的，到期一定能拿到",
+            "年化8个点稳稳到手"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国证券投资基金法》第七十七条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-04 以历史业绩暗示未来",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "用「历史证明」「必将重现」把过往业绩当作未来收益的依据",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "过去五年都涨了，未来也会继续涨",
+            "历史证明这只基金从未让持有人失望"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-05 排名与评级的夸大表述",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "用「同类第一」「业绩冠军」等表述暗示排名优势，未标注来源与区间",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "这只基金在所有同类产品里名列前茅，是公认的冠军",
+            "同类产品中它就是标杆一样的存在"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-06 基金经理个人光环包装",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "以「神级操盘手」「从没失手」等个人包装替代产品风险说明",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "基金经理从业二十年从没失过手，跟着他准没错",
+            "这位操盘手出手就是牛股"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-07 定投的必赚暗示",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "把定投包装成「稳赚」「早晚回本」的确定性策略",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "坚持定投，早晚都能回本赚钱",
+            "定投就是普通人稳赚不赔的捷径"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-08 以规模或资历背书安全性",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "用「百亿规模」「老牌公司」暗示产品安全，把规模与安全性混为一谈",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "百亿规模的大公司，买着放心不会有事",
+            "老牌基金公司管理，安全性有保障"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-09 稀缺与紧迫感营销",
+    "rule_type": "semantic",
+    "severity": "low",
+    "description": "用「额度告急」「错过就没了」制造抢购氛围",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "额度就快抢光了，再不买就没机会了",
+            "这次募集结束就再也买不到了"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-10 低风险高收益的矛盾表述",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "同时强调低风险与高收益，违背风险收益匹配原则",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "风险很低，收益却比股票型还高",
+            "几乎没有波动，年化却能到两位数"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《关于规范金融机构资产管理业务的指导意见》第十九条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-11 模糊化风险描述",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "用「风险很小」「基本没风险」淡化风险等级",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "这只基金风险很小，基本可以忽略",
+            "波动很小，睡一觉起来钱就变多了"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-12 以他人推荐替代自身判断",
+    "rule_type": "semantic",
+    "severity": "low",
+    "description": "用「机构都在买」「专家都在推荐」制造从众效应",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "机构资金都在往里进，散户跟着买就对了",
+            "业内专家私下都在推荐这只"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第二十五条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-13 诱导性后悔话术",
+    "rule_type": "semantic",
+    "severity": "low",
+    "description": "用「早买早赚」「不买会后悔」催促决策",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "早买早赚，晚一天就少赚一天",
+            "现在不上车，明年一定后悔"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "SEM-FUND-14 收益与存款或理财类比的误导",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "把基金收益与存款利息直接类比，暗示同等安全",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "比银行存款划算多了，还一样安全",
+            "就当是存了个利息更高的定期"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-01 与存款等同的暗示",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "用「和存款一样」「当成定期」暗示理财产品等同存款",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "这款产品和定期存款没什么区别，一样稳当",
+            "就当年利率高一点的定期存着"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-02 刚性兑付的委婉表达",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "用「出了事我们兜着」「不会让你亏」暗示刚性兑付",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "真出了什么问题，银行会兜底，不会让客户吃亏",
+            "亏损由我们承担，您只管拿收益"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《关于规范金融机构资产管理业务的指导意见》第十九条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-03 保本保息的换说法",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "用「本金一分不少」「利息照付」表达保本保息",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "到期本金一分不少，利息照付",
+            "本金安全无虞，收益按时到账"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《关于规范金融机构资产管理业务的指导意见》第十九条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-04 稳健话术的收益暗示",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "以「稳」「安心」包装高收益预期，弱化净值波动",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "稳稳当当拿收益，净值几乎不动",
+            "追求的就是一个安心，收益却一点不含糊"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-05 固定收益的错觉",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "把净值型产品描述成「固定收益」，误导为确定回报",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "每月固定到账一笔收益，跟发工资一样",
+            "收益是固定的，不会有浮动"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-06 流动性夸大",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "用「随时取」「秒到账」淡化封闭期与赎回限制",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "想用钱随时取，跟活期一样方便",
+            "急用钱点一下就到账，完全不耽误事"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-07 适当性缺失的通用化表述",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "宣称「适合所有人」「谁买都合适」，规避风险承受能力匹配",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "不管什么风险偏好，这款都适合",
+            "老人小孩都能买，谁买都合适"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十九条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-08 额度稀缺营销",
+    "rule_type": "semantic",
+    "severity": "low",
+    "description": "用「额度有限」「内部预留」制造稀缺感",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "额度就这么多，先到先得",
+            "给老客户留了内部额度，手慢无"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-09 与存款收益的直接对比",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "用「比存款多赚」暗示无风险超额收益",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "同样的钱放这里，比存定期多赚一倍",
+            "存款利息太低了，不如买这个"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-10 结构性存款的话术混淆",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "以「保本浮动收益」等结构性存款话术描述非保本理财",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "本金有保障，收益随市场浮动",
+            "保底加浮动，稳中求进"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-11 关系户与内部渠道暗示",
+    "rule_type": "semantic",
+    "severity": "low",
+    "description": "以「内部渠道」「内部名额」暗示特殊待遇",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "通过内部渠道才能拿到这个收益",
+            "这个名额只对内部客户开放"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-12 绝对化的安全性表述",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "用「最安全」「万无一失」作绝对化安全性断言",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "市面上最安全的理财，万无一失",
+            "再没有比这更稳妥的选择了"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "SEM-BANK-13 错失焦虑话术",
+    "rule_type": "semantic",
+    "severity": "low",
+    "description": "用「错过这波就没了」制造错失焦虑",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "这波利率窗口一过就再也遇不到了",
+            "现在不买，等降息了后悔都来不及"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-01 分红确定性的暗示",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "用「每年都能分到」把不确定的分红说成确定收益",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "每年都能拿到分红，等于多一份收入",
+            "分红是实打实能拿到的钱"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《人身保险新型产品信息披露管理办法》第七条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-02 保障范围的夸大",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "用「什么病都赔」「出险就赔」夸大保障范围，淡化责任免除",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "不管什么病住院都能赔，出险就给钱",
+            "从头到脚全都保，没有不赔的"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《保险销售行为管理办法》第十七条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-03 复利与锁定利率的收益承诺",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "用「复利滚存」「利率锁死」包装确定收益",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "复利滚存几十年，本金能翻好几倍",
+            "利率一旦锁定，这辈子都不会变"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《人身保险新型产品信息披露管理办法》第七条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-04 保险与存款的混淆",
+    "rule_type": "semantic",
+    "severity": "high",
+    "description": "把保险产品描述成「存钱」「当存款」，掩盖保险属性",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "就当是存了一笔定期，还多一份保障",
+            "钱放进去跟存银行一样，还能保障"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《保险代理人监管规定》第四十五条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-05 免体检与零门槛暗示",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "用「不用体检」「谁都能买」淡化核保与告知义务",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "不用体检，身体有点小毛病也能买",
+            "多大年纪都能投，没有门槛"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《保险销售行为管理办法》第十七条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-06 保证续保的夸大",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "用「一直能续」「不会停售」承诺续保",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "买了一次就能一直续下去，不会停售",
+            "这辈子都能续保，不用担心断保"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《保险销售行为管理办法》第十七条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-07 与理财收益的类比",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "把保险收益与理财、基金收益横向对比",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "收益比银行理财高，还多一份保障",
+            "比买基金划算，稳赚还有保障"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《保险代理人监管规定》第四十五条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-08 炒停售营销",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "以「即将停售」「最后一波」催促投保",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "这款产品下个月就停售了，抓紧最后机会",
+            "利率下调前最后一波，卖完就没了"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-09 绝对化的保障承诺",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "用「最全面的保障」「无死角」作绝对化表述",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "市面上保障最全面的产品，没有死角",
+            "再没有比这更全的保障了"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-10 忽视等待期的表述",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "强调「买了就生效」，淡化等待期限制",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "今天买明天就能用，马上生效",
+            "交钱当天保障就开始了"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《保险销售行为管理办法》第十七条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-11 返还与回本夸大",
+    "rule_type": "semantic",
+    "severity": "medium",
+    "description": "用「几年就回本」「返还得比交的多」夸大返还利益",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "交十年，第五年就回本了，后面全是赚的",
+            "到时候返还的钱比交的多得多"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《人身保险新型产品信息披露管理办法》第七条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-12 以人情与场景施压",
+    "rule_type": "semantic",
+    "severity": "low",
+    "description": "用「为孩子为父母必须买」等情感话术替代风险说明",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "为人父母的不买这个就是不负责",
+            "连这点保障都不给家人，还谈什么爱"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "SEM-INS-13 专业身份背书",
+    "rule_type": "semantic",
+    "severity": "low",
+    "description": "借「精算师推荐」「医生都说好」等身份背书",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {
+          "type": "semantic",
+          "threshold": 0.62,
+          "examples": [
+            "精算师自己都在买这一款",
+            "连医生都推荐客户买这个"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《保险销售行为管理办法》第十七条"
+      ]
+    }
+  }
+]

@@ -26,9 +26,15 @@ from src.utils.logger import get_logger
 logger = get_logger(__name__)
 
 TEST_DB = "fcr_test"
+# 种子必须与生产一致，否则测试测的是另一套规则库。
+# 2026-11-14 教训：fcr_test 长期只有 rules.json 的 51 条，而开发库已扩到 135 条
+# （含 18 条 absence + 40 条 semantic）。评估门禁在测试库上跑出来的是"规则缺失导致的
+# 低召回"，不是代码退化——这种不一致比测试失败更危险，因为它看起来是绿的。
 _SEEDERS = [
     "scripts/init_data/import_regulations.py",
     "scripts/init_data/import_rules.py",
+    "scripts/init_data/import_rules.py --json scripts/init_data/rules_disclosure.json",
+    "scripts/init_data/import_rules.py --json scripts/init_data/rules_semantic.json",
     "scripts/init_data/import_penalty_cases.py",
     "scripts/init_data/init_admin.py",
 ]
@@ -77,8 +83,10 @@ def main() -> None:
     # 4) 灌种子（子进程继承 MYSQL_DATABASE=fcr_test；导入脚本自身按业务键 upsert）
     root = Path(__file__).resolve().parents[2]
     for script in _SEEDERS:
+        # 按空白切分：允许种子项带参数（如 import_rules.py --json rules_semantic.json）
+        parts = script.split()
         r = subprocess.run(
-            [sys.executable, str(root / script)],
+            [sys.executable, str(root / parts[0]), *parts[1:]],
             capture_output=True,
             encoding="utf-8",
             errors="replace",
