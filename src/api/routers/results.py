@@ -100,6 +100,8 @@ def list_results(
             "effective_date": _reg_field(r, "effective_date"),
             "article_no": article.article_no if article else None,
             "article_excerpt": article.content[:80] if article else None,
+            # 依据强度：direct=条款原文直接禁止；indirect=兜底条款；None=未标注（存量）
+            "citation_level": r.citation_level,
         }
 
     # 内置维度身份（F1-2）：review_service 落库时把 rule_name 并入 description 头部

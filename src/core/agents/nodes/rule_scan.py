@@ -4,37 +4,27 @@ W18：按 app.yaml rule_engine.min_confidence 过滤低置信命中，降低误�
 方向③调阈值杠杆：规则 rule_content.min_confidence 覆盖全局（只影响本规则）。
 """
 
-import re
-from dataclasses import asdict
-
 from src.core.agents.state import ReviewState
 from src.core.rule_engine import RuleHit, rule_scanner
 from src.core.rule_engine.consistency import scan_consistency
+from src.core.rule_engine.hit_serialize import serialize_hit
 from src.core.rule_engine.pii_scan import scan_pii, scan_pii_from_spans
 from src.infrastructure.database.mysql import SessionLocal
 from src.models import Rule
 from src.parsers.base import TextBlock
+from src.services.material_type import classify_material, should_run_absence
 from src.utils.config import settings
 
 
 def _hit_to_dict(hit: RuleHit) -> dict:
-    data = asdict(hit)
-    regs = list(data.get("related_regulations") or [])
-    data["related_regulations"] = regs
-    # 口径统一：LLM 侧产出的是 `regulation`（字符串），规则侧此前只填 `related_regulations`，
-    # 导致报告/接口里规则命中的"引用"字段为空，任何按 `regulation` 统计的引用支撑率
-    # 都会把规则检出误判为"无依据"（2026-10-22 实测：38%/47% → 合并口径 81%/84%）。
-    # 这里补一个主引用（取首条），保留完整列表，导出器与旧消费者都不受影响。
-    if not str(data.get("regulation") or "").strip():
-        if regs:
-            first = str(regs[0]).replace("《", "").replace("》", "").strip()
-            # 与 LLM 侧对齐成"法规名 第X条"（LLM 产出带空格）
-            data["regulation"] = re.sub(
-                r"(第[一二三四五六七八九十百零〇0-9]+条)", r" \1", first, count=1
-            ).strip()
-        else:
-            data["regulation"] = ""  # 键始终存在，消费方不必再判 None/缺键
-    return data
+    """规则命中 → 报告字段。
+
+    序列化实现统一在 `src/core/rule_engine/hit_serialize.py`。这里曾经内联一套逻辑，
+    后来 `scripts/evaluate/evaluate.py` 又复制了一套更精简的，结果判分器拿不到
+    type/issue/regulation/reason（详见该模块 docstring 里的两次事故）。
+    保留本函数名只是为了不打断既有调用方与测试。
+    """
+    return serialize_hit(hit)
 
 
 def rule_scan(state: ReviewState) -> dict:
@@ -57,6 +47,13 @@ def rule_scan(state: ReviewState) -> dict:
         for b in state.get("blocks", [])
     ]
     hits = rule_scanner.scan(blocks, rules, domain=state.get("domain"))
+    # 材料类型前置判断：缺失型规则的前提是"这份文书负有披露义务"。
+    # 媒体转载/科普/研报报道第三方产品，本来就不写风险提示，对它们跑缺失型
+    # 只会产出"必然成立且毫无意义"的结论（2026-11-14 在 22 份真实材料上实测）。
+    # 只有**明确判定为第三方**才跳过；unknown 照常跑——判不出不等于不用查。
+    material = classify_material("\n".join(b.text for b in blocks))
+    if should_run_absence(material):
+        hits = hits + rule_scanner.scan_document(blocks, rules, domain=state.get("domain"))
     # 内置 PII 检测（R1-1）：代码内置不可停用，材料含客户身份/联系方式一票命中；
     # 不受规则表/领域路由约束（与领域无关），confidence=1.0 不受 min_confidence 过滤
     # 方案 A：优先消费解析脱敏时采集的命中元数据（脱敏后文本正则扫不出 PII）；
@@ -87,4 +84,14 @@ def rule_scan(state: ReviewState) -> dict:
             if h.confidence >= per_rule.get(h.rule_id, min_conf)
         ]
 
-    return {"rule_hits": [_hit_to_dict(h) for h in hits]}
+    return {
+        "rule_hits": [_hit_to_dict(h) for h in hits],
+        # 材料类型随 state 落库，审计时能回答"为什么这份没跑缺失型"
+        "material_type": {
+            "kind": material.kind,
+            "issuer_score": material.issuer_score,
+            "third_score": material.third_score,
+            "evidence": material.evidence,
+            "absence_skipped": not should_run_absence(material),
+        },
+    }

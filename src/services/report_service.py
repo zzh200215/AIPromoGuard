@@ -43,6 +43,9 @@ def merge_human_decisions(db: Session, report: dict, task_id: int) -> dict:
             v["human_confirmed_by"] = r.confirmed_by
             # 系统自动确认由 status + 无 actor 派生（PR-7：不再用哨兵 0）
             v["human_auto_confirmed"] = r.auto_confirmed
+            # 依据强度随结论落库，报告据此区分"直接条款"与"兜底条款"；
+            # 存量结论为 NULL，渲染为"未标注"而不是默认当成直接依据。
+            v["citation_level"] = r.citation_level
             v["human_confirmed_at"] = r.confirmed_at.isoformat() if r.confirmed_at else None
             if r.regulation_id:
                 v["regulation_id"] = r.regulation_id

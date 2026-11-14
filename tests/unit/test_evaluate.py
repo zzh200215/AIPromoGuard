@@ -1,4 +1,4 @@
-"""准确率评估管线测试（PRD §14）。
+﻿"""准确率评估管线测试（PRD §14）。
 
 覆盖匹配逻辑与召回/误报口径；不依赖 DB（monkeypatch 掉规则扫描）。
 """
@@ -37,7 +37,7 @@ def test_evaluate_case_recall_and_fpr(monkeypatch):
     monkeypatch.setattr(
         ev,
         "_scan_rule_engine",
-        lambda c: [
+        lambda c, include_absence=False: [
             {
                 "source": "rule",
                 "rule_name": "禁止承诺保本保收益",
@@ -79,7 +79,7 @@ def test_evaluate_case_missed_annotation(monkeypatch):
     monkeypatch.setattr(
         ev,
         "_scan_rule_engine",
-        lambda c: [
+        lambda c, include_absence=False: [
             {
                 "source": "rule",
                 "rule_name": "定投稳赚误导",
@@ -97,11 +97,11 @@ def test_evaluate_case_missed_annotation(monkeypatch):
 def test_evaluate_case_clean_doc_no_gt(monkeypatch):
     """无标注样本：检出为空 → 召回 1.0 / 误报 0；有检出 → 全为误报。"""
     case = {"id": "t3", "domain": "insurance", "ground_truth": []}
-    monkeypatch.setattr(ev, "_scan_rule_engine", lambda c: [])
+    monkeypatch.setattr(ev, "_scan_rule_engine", lambda c, include_absence=False: [])
     r = ev._evaluate_case(case, "rule")
     assert r["recall"] == 1.0 and r["fpr"] == 0.0
 
-    monkeypatch.setattr(ev, "_scan_rule_engine", lambda c: [
+    monkeypatch.setattr(ev, "_scan_rule_engine", lambda c, include_absence=False: [
         {"source": "rule", "rule_name": "x", "original_text": "返还本金", "confidence": 0.85},
     ])
     r = ev._evaluate_case(case, "rule")
@@ -119,7 +119,7 @@ def test_evaluate_negative_ground_truth(monkeypatch):
     monkeypatch.setattr(
         ev,
         "_scan_rule_engine",
-        lambda c: [
+        lambda c, include_absence=False: [
             {"source": "rule", "rule_name": "禁止承诺保本保收益",
              "original_text": "承诺保本", "confidence": 0.85},  # 误报：命中负面标注
             {"source": "rule", "rule_name": "禁止承诺保本保收益",
@@ -142,7 +142,7 @@ def test_evaluate_negative_ground_truth_all_fp(monkeypatch):
         "ground_truth": [{"text": "定投稳赚", "risk_level": "high"}],
         "negative_ground_truth": [{"text": "过往业绩不代表未来表现"}],
     }
-    monkeypatch.setattr(ev, "_scan_rule_engine", lambda c: [
+    monkeypatch.setattr(ev, "_scan_rule_engine", lambda c, include_absence=False: [
         {"source": "rule", "rule_name": "业绩披露免责", "original_text": "过往业绩不代表未来表现",
          "confidence": 0.85},
     ])

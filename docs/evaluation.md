@@ -1,6 +1,25 @@
 # 评估闭环（方向④）：标注集 + 门禁 + CI
 
+> ## ⚠ 口径更正（2026-11-14，W1 验证）
+>
+> 以下三个数**不再可引用**，引用前先读 `docs/W1-验证结论.md`：
+>
+> | 数字 | 出处 | 为什么作废 |
+> |---|---|---|
+> | `judge_precision = 0.081` | `scripts/evaluate/reports/judge_ctx_glm_20261024.json`（`--engine rule`） | **判分器字段错配**：`evaluate._scan_rule_engine` 当时只产出 6 个字段，`judge_finding` 读的 `type/issue/regulation/reason/severity` 全为空。判分 prompt 明写"举证责任在审查系统，拿不准判 false_positive"，于是 112 条规则检出被判 102 条误报。**这是空证据判分，不是引擎精度。** 已修复（`src/core/rule_engine/hit_serialize.py` + judge 证据闸），GUI 重跑前不得引用。 |
+> | "规则引擎 100% 召回 / 0% 误报" | 本文下方「标注集」节 | 只在 `eval_cases.json` 上成立，而该集与 `rules.json` **每规则一条构造对应**。它是**回归测试集**，不是泛化评估——本文自己已经写明，但对外引用时经常被忽略。 |
+> | "误报 0%（采纳率 100%）" | `升级诊断与路线.md:390` | 出自演示种子集（同文 `:15` 自陈"打分权重基于演示种子"），分母接近零。 |
+>
+> 新增 `scripts/evaluate/penalty_audit.py`：对罚单语料做 A/B/无关三分类，输出 A 类产出率。
+> 首次运行结果：种子 59 条中 **A 类 0 条、营销相关仅 8.5%**（判定 `fail`）——
+> 现有罚单语料**不能**作为对外指标的真值集。详见 `docs/W1-验证结论.md`。
+
 ## 标注集
+
+> **缺失型（absence）默认不计入本评估**（2026-11-14）。`evaluate.py --include-absence`
+> 可开启，开启后误报率 0.5% → 2.3%。原因不是规则不准，而是现有合成集**没有标注
+> "缺披露"这类结论**——正确检出会被计成误报。门禁默认关，缺失型能力另由
+> `tests/unit/test_absence.py` 定向覆盖。补标注后才应并入回归集。
 - **合成基准集** `scripts/evaluate/eval_cases.json`：50 案例 / 139 标注点 / banking·fund·insurance 三领域，
   含否定语境负面案例。人工标注的回归基线，rule 引擎当前 **100% 召回 / 0% 误报**。
   ⚠️ 口径澄清：该集与 rules.json 的 50 条规则存在构造对应关系（每条规则都有对应标注案例），

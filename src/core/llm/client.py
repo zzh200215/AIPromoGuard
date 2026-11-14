@@ -31,6 +31,65 @@ logger = get_logger(__name__)
 _RATE_LIMIT_HINTS = ("429", "rate limit", "rpm exhausted", "tpm exhausted", "too many requests")
 _RATE_LIMIT_BACKOFF_BASE = 3.0
 
+# 连续配额失败熔断（2026-11-14）：网关返回 429 rpm exhausted 时，原实现每次调用
+# 退避 3s→6s 重试 2 次；一份材料 186 次调用 → 单任务 5,471 秒（1.5 小时），
+# 而结果同样是降级——模型一次都没成功。熔断后前 3 次仍走原有重试（短暂抖动可自愈），
+# 之后直接抛异常不再发请求，整份材料在秒级内降级为纯规则路。
+_QUOTA_BREAKER_THRESHOLD = 3
+_QUOTA_BREAKER_COOLDOWN = 120.0
+
+
+class LLMQuotaExceeded(RuntimeError):
+    """连续限流触发熔断：本任务内不再调用模型，交由上层降级。"""
+
+
+class _QuotaBreaker:
+    def __init__(
+        self,
+        threshold: int = _QUOTA_BREAKER_THRESHOLD,
+        cooldown: float = _QUOTA_BREAKER_COOLDOWN,
+    ) -> None:
+        self.threshold = threshold
+        self.cooldown = cooldown
+        self._fails = 0
+        self._open_until = 0.0
+
+    def ensure_closed(self) -> None:
+        if self._open_until and time.monotonic() < self._open_until:
+            remaining = int(self._open_until - time.monotonic())
+            raise LLMQuotaExceeded(
+                f"连续 {self.threshold} 次配额失败，熔断中（剩余 {remaining}s）——降级为纯规则路"
+            )
+
+    def record_failure(self) -> None:
+        self._fails += 1
+        if self._fails >= self.threshold:
+            self._open_until = time.monotonic() + self.cooldown
+            self._fails = 0
+            logger.warning(
+                "LLM 配额连续失败 %d 次，熔断 %.0fs", self.threshold, self.cooldown
+            )
+
+    def record_success(self) -> None:
+        self._fails = 0
+        self._open_until = 0.0
+
+    def reset(self) -> None:
+        self._fails = 0
+        self._open_until = 0.0
+
+    @property
+    def is_open(self) -> bool:
+        return bool(self._open_until) and time.monotonic() < self._open_until
+
+
+_quota_breaker = _QuotaBreaker()
+
+
+def reset_quota_breaker() -> None:
+    """每个审查任务开始时调用：熔断是任务级的，不该跨任务传染。"""
+    _quota_breaker.reset()
+
 _REPAIR_INSTRUCTION = (
     "上面的输出不是合法的 JSON。请重新输出，只输出形如 "
     '{"findings": [...]} 的 JSON 对象，不要包含任何解释、Markdown 代码块或其他文字。'
@@ -231,6 +290,25 @@ class QwenClient:
         tools: list | None = None,
         tool_choice: str | dict | None = None,
     ) -> CompletionResult:
+        """同步单次调用（带熔断闸）。"""
+        _quota_breaker.ensure_closed()
+        try:
+            result = self._complete_inner(messages, temperature, json_mode, tools, tool_choice)
+        except Exception as exc:
+            if self._is_rate_limited(exc):
+                _quota_breaker.record_failure()
+            raise
+        _quota_breaker.record_success()
+        return result
+
+    def _complete_inner(
+        self,
+        messages: list[dict],
+        temperature: float | None = None,
+        json_mode: bool = False,
+        tools: list | None = None,
+        tool_choice: str | dict | None = None,
+    ) -> CompletionResult:
         """同步单次调用（含模型级 fallback 降级链）。"""
         temp = settings.llm_temperature if temperature is None else temperature
         last_error: Exception | None = None
@@ -261,6 +339,27 @@ class QwenClient:
         raise last_error  # type: ignore[misc]
 
     async def acomplete(
+        self,
+        messages: list[dict],
+        temperature: float | None = None,
+        json_mode: bool = False,
+        tools: list | None = None,
+        tool_choice: str | dict | None = None,
+    ) -> CompletionResult:
+        """异步单次调用（AsyncOpenAI，带熔断闸）。"""
+        _quota_breaker.ensure_closed()
+        try:
+            result = await self._acomplete_inner(
+                messages, temperature, json_mode, tools, tool_choice
+            )
+        except Exception as exc:
+            if self._is_rate_limited(exc):
+                _quota_breaker.record_failure()
+            raise
+        _quota_breaker.record_success()
+        return result
+
+    async def _acomplete_inner(
         self,
         messages: list[dict],
         temperature: float | None = None,

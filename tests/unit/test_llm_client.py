@@ -455,3 +455,37 @@ def test_non_rate_limit_error_not_retried(monkeypatch):
 
 async def _instant_sleep(_seconds):  # 测试用：跳过退避等待
     return None
+
+def test_quota_breaker_opens_after_threshold(monkeypatch):
+    """连续配额失败达到阈值后熔断：后续调用不再发请求，直接降级。
+
+    2026-11-14 实测：不熔断时一份材料 186 次调用、每次退避 3s+6s，单任务 5,471 秒，
+    而结果同样是降级。熔断后剩余调用在秒级内快速失败。
+    """
+    import pytest as _pytest
+    import src.core.llm.client as client_mod
+
+    monkeypatch.setattr(client_mod.asyncio, "sleep", _instant_sleep)
+    fake = _RateLimitedFirst([_resp("ok")], fail_times=99)
+    client = _bare_client(fake)
+
+    for _ in range(client_mod._quota_breaker.threshold):
+        with _pytest.raises(RuntimeError):
+            asyncio.run(client.acomplete([{"role": "user", "content": "q"}]))
+
+    sent_before = fake.attempts
+    with _pytest.raises(client_mod.LLMQuotaExceeded):
+        asyncio.run(client.acomplete([{"role": "user", "content": "q"}]))
+    assert fake.attempts == sent_before, "熔断后不应再向网关发请求"
+
+
+def test_quota_breaker_resets_on_success(monkeypatch):
+    """成功一次即清零：短暂抖动不应该把整个任务打成纯规则路。"""
+    import src.core.llm.client as client_mod
+
+    monkeypatch.setattr(client_mod.asyncio, "sleep", _instant_sleep)
+    fake = _RateLimitedFirst([_resp("ok"), _resp("ok")], fail_times=2)
+    client = _bare_client(fake)
+    asyncio.run(client.acomplete([{"role": "user", "content": "q"}]))
+    assert not client_mod._quota_breaker.is_open
+    assert client_mod._quota_breaker._fails == 0

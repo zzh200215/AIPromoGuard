@@ -1,9 +1,17 @@
 """法规溯源测试：违规落库时按规则反查结构化法条（regulation_id/article_id）。
 
 - 关联带 article_id → 直接使用（最精确）；
-- 关联只到法规 → 二元组重叠启发式挑最相关条款（确定性，无 LLM）；
+- 关联只到法规 → **只记法规，不猜条款**（2026-11-14 起，见下）；
 - 无关联 / 无 rule_id → 两列为空；
 - /tasks/{id}/results 响应带出 regulation_name / article_no 供复核界面展示。
+
+**为什么取消"二元组重叠猜条款"**：该启发式会在规则只声称"依据某法规"时，按 finding
+文本挑一条最像的条款塞进 article_id。报告随后把它当精确依据呈现，读者无法分辨这是
+规则的主张还是系统的猜测。它和 judge 0.081（字段错配）、法规名别名缺失（名称错配）
+属于同一类问题：**机制在制造看起来精确、实际未经主张的结果**。
+
+现在"只到法规级"的关联在库里显式标 `link_type='regulation_only'`，报告显示
+"未指明条款"。要精确到条，得靠规则自己写明条号（已有 96.2% 的规则写明）。
 """
 
 import pytest
@@ -113,7 +121,7 @@ def test_citation_backfill(citation_env):
                 "rule_id": ids["rule_precise"],
                 "confidence": 0.95,
             },
-            {  # 关联只到法规 → 启发式应挑中"保本"条款而非费率条款
+            {  # 关联只到法规 → 只记法规，**不再猜条款**
                 "violation_type": "rule",
                 "risk_level": "medium",
                 "original_text": "本产品保本无风险",
@@ -140,8 +148,9 @@ def test_citation_backfill(citation_env):
         assert len(rows) == 3
         assert rows[0].regulation_id == ids["regulation"]
         assert rows[0].article_id == ids["article_hit"]
+        # 只到法规级的关联：法规在，条款留空 —— 不再按文本相似度猜一条
         assert rows[1].regulation_id == ids["regulation"]
-        assert rows[1].article_id == ids["article_hit"]  # 重叠启发式命中保本条款
+        assert rows[1].article_id is None
         assert rows[2].regulation_id is None and rows[2].article_id is None
 
         # API 带出展示字段

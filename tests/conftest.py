@@ -45,3 +45,22 @@ try:  # pragma: no cover - 仅 WorkBuddy CLI 环境会命中
             setattr(_mod, _name, _fn)
 except ImportError:
     pass
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _reset_llm_quota_breaker():
+    """每个用例前重置配额熔断器。
+
+    熔断器是模块级单例（生产里按任务重置），测试间若不重置会互相传染：
+    前一个用例制造的连续 429 会让后一个用例"没发请求就失败"，表现为随机失败。
+    """
+    try:
+        from src.core.llm.client import reset_quota_breaker
+
+        reset_quota_breaker()
+    except Exception:  # noqa: BLE001 - 客户端模块导入失败不影响测试本身
+        pass
+    yield

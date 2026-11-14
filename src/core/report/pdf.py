@@ -17,6 +17,8 @@ _FONT_CANDIDATES = [
 
 _RISK_LABEL = {"high": "高", "medium": "中", "low": "低"}
 _SOURCE_LABEL = {"rule": "规则引擎", "llm": "LLM 语义", "hybrid": "规则+LLM"}
+# 依据强度，与 markdown 同口径：direct=直接 / indirect=间接 / None→"—"（存量未标注）
+_CITE_LABEL = {"direct": "直接", "indirect": "间接"}
 
 
 def find_cjk_font() -> str | None:
@@ -109,7 +111,8 @@ def render_pdf(report: dict, font_path: str | None = None) -> bytes:
         mc(7, f"{i}. [{risk}风险] {_s(v.get('rule_name') or v.get('description'))}", size=11)
         detail_line = (
             f"来源：{src} | 类型：{_s(v.get('type'))} | 位置：{loc} | "
-            f"置信度：{v.get('confidence', '-')}"
+            f"置信度：{v.get('confidence', '-')} | "
+            f"依据：{_CITE_LABEL.get(v.get('citation_level'), '—')}"
         )
         mc(5, detail_line, size=9)
         mc(5, f"违规原文：{_s(v.get('original_text'))}", size=9)

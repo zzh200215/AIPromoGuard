@@ -24,10 +24,10 @@ from src.core.agents.runtime import (
     start_review_with_hil,
     thread_id_for_task,
 )
+from src.core.llm.client import reset_quota_breaker
 from src.core.profiles import effective_auto_confirm, resolve_human_review, safe_profile
 from src.infrastructure.database.mysql import SessionLocal
 from src.models import (
-    Article,
     ProductMaterial,
     ReviewBatch,
     ReviewResult,
@@ -364,6 +364,8 @@ def _raw_blocks_for_tamper(path: str) -> tuple[list[dict], str]:
 
 def execute_review(task_id: int) -> None:
     """执行一次完整审查（线程池与 Celery worker 共用入口）。"""
+    # 配额熔断是**任务级**的：上一个任务被限流熔断，不该让下一个任务也跑不了模型。
+    reset_quota_breaker()
     db = SessionLocal()
     try:
         task = db.get(ReviewTask, task_id)
@@ -615,21 +617,28 @@ def _auto_confirm(finding: dict, cfg: dict) -> tuple[str, datetime | None, int |
 
 
 def _bigrams(s: str) -> set[str]:
+    """保留：证据核验/影响分析仍可能复用（当前 review_service 内已无调用方）。"""
     cleaned = re.sub(r"[^\u4e00-\u9fffA-Za-z0-9]", "", s or "")
     return {cleaned[i : i + 2] for i in range(len(cleaned) - 1)}
 
 
-def _citation_for_rule(
-    db, rule_id: int | None, text: str
-) -> tuple[int | None, int | None]:
-    """规则 → (regulation_id, article_id) 结构化溯源。
+def _citation_for_rule(db, rule_id: int | None) -> tuple[int | None, int | None, str | None]:
+    """规则 → (regulation_id, article_id, citation_level) 结构化溯源。
 
-    优先取影响中心沉淀的规则-法规关联（带 article_id 的最精确）；
-    关联只到法规时，按 finding 文本与条款内容的二元组重叠挑最相关条款
-    （确定性启发式，不引入 LLM）。无关联的规则返回 (None, None)。
+    只返回规则在 `rule_regulation_links` 里**明确挂载**的条款；没挂就返回 None。
+
+    2026-11-14 移除了"按 finding 文本与条款内容做二元组重叠、挑最相关条款"的启发式：
+    它猜出来的条号**规则从未主张过**，报告却会把它呈现成精确依据。这与本方案反复清理的
+    另两起问题同源（judge 0.081 的字段错配、法规名别名缺失），都会**制造假精度**。
+    现在"只到法规级"的关联在库里显式标 `link_type='regulation_only'`，报告据此显示
+    "未指明条款"而不是猜一个。
+
+    citation_level 取自关联行 link_type：direct=条款原文直接禁止该行为；
+    indirect=只能落到"夸大/误导"等兜底条款。**存量 support 一律返回 None（未标注）**，
+    不能默认升级成 direct——那会把历史结论的依据强度凭空抬高。
     """
     if not rule_id:
-        return None, None
+        return None, None, None
     link = (
         db.query(RuleRegulationLink)
         .filter(RuleRegulationLink.rule_id == rule_id)
@@ -637,19 +646,9 @@ def _citation_for_rule(
         .first()
     )
     if link is None or link.regulation_id is None:
-        return None, None
-    if link.article_id:
-        return link.regulation_id, link.article_id
-    articles = (
-        db.query(Article).filter(Article.regulation_id == link.regulation_id).all()
-    )
-    if not articles:
-        return link.regulation_id, None
-    grams = _bigrams(text)
-    if not grams:
-        return link.regulation_id, articles[0].id
-    best = max(articles, key=lambda a: len(grams & _bigrams(a.content[:500])))
-    return link.regulation_id, best.id
+        return None, None, None
+    level = link.link_type if link.link_type in ("direct", "indirect") else None
+    return link.regulation_id, link.article_id, level
 
 
 def _persist_results(db, task_id: int, findings: list[dict], profile: str | None = None) -> None:
@@ -676,11 +675,7 @@ def _persist_results(db, task_id: int, findings: list[dict], profile: str | None
         is_vlm = item.get("violation_type") == "vlm"
         if rule_name and (is_builtin_rule or is_vlm) and not desc.startswith(f"[{rule_name}]"):
             desc = f"[{rule_name}] {desc}"
-        reg_id, art_id = _citation_for_rule(
-            db,
-            item.get("rule_id"),
-            desc + (item.get("original_text") or ""),
-        )
+        reg_id, art_id, cite_level = _citation_for_rule(db, item.get("rule_id"))
         db.add(
             ReviewResult(
                 task_id=task_id,
@@ -692,6 +687,7 @@ def _persist_results(db, task_id: int, findings: list[dict], profile: str | None
                 rule_id=item.get("rule_id"),
                 regulation_id=reg_id,
                 article_id=art_id,
+                citation_level=cite_level,
                 confidence_score=item.get("confidence", 0),
                 description=desc[:1000],
                 suggestion=(item.get("suggestion") or "")[:1000],

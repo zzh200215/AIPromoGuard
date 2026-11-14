@@ -61,6 +61,17 @@ _CONTEXT_SYSTEM = (
 _JSON_OBJECT_RE = re.compile(r"\{.*\}", re.S)
 _MAX_FINDINGS_PER_CASE = 6  # 单案例判定的结论数上限（控成本，超出部分计数不判）
 
+# 判分前必须至少有一样可核实的依据，否则不判分。
+# 事故背景（2026-11）：规则路 finding 曾因序列化丢字段，type/issue/regulation/reason
+# 全为空串；判分器 prompt 明写"举证责任在审查系统，拿不准判 false_positive"，
+# 于是 112 条规则检出被判 102 条误报，产出 judge_precision=0.081 的假数字。
+_REQUIRED_SUBSTANTIATION = ("type", "issue", "regulation", "reason")
+
+
+def _is_substantiated(finding: dict) -> bool:
+    """结论是否带上了可供判分器核实的依据（任一字段非空即可）。"""
+    return any(str(finding.get(k) or "").strip() for k in _REQUIRED_SUBSTANTIATION)
+
 
 def _load_evaluate():
     """复用 evaluate.py 的扫描管线与 span 匹配（不改动该文件）。"""
@@ -178,10 +189,15 @@ def judge_case(llm, ev, case: dict, engine: str) -> dict:
     usage = None
     verdicts = []
     truncated = 0
+    unsubstantiated = 0
     for finding in findings:
         if len(verdicts) >= _MAX_FINDINGS_PER_CASE:
             truncated += 1
             break
+        if not _is_substantiated(finding):
+            # 空证据判分只会得到 false_positive，会计进精度分母、污染指标
+            unsubstantiated += 1
+            continue
         verdict, u = judge_finding(llm, text, finding)
         usage = merge_usage(usage, u)
         if verdict is not None:
@@ -215,6 +231,7 @@ def judge_case(llm, ev, case: dict, engine: str) -> dict:
         "findings_total": len(findings),
         "findings_judged": len(verdicts),
         "findings_truncated": truncated,
+        "unsubstantiated": unsubstantiated,
         **counts,
         "judge_precision": judge_precision,
         "span_recall": span_recall,
@@ -417,6 +434,7 @@ def main() -> int:
             v: sum(r.get(v, 0) for r in results)
             for v in ("true_violation", "false_positive", "wrong_basis")
         },
+        "unsubstantiated": sum(r.get("unsubstantiated", 0) for r in results),
         "usage": merge_usage(*[r.get("usage") for r in results]),
     }
     print(
@@ -427,6 +445,11 @@ def main() -> int:
         f"span 口径召回 {summary['span_recall']}（对照既有口径）\n"
         f"引用可支撑率 {summary['citation_support']}  检索相关性 {summary['context_precision']}"
     )
+    if summary["unsubstantiated"]:
+        print(
+            f"⚠ 有 {summary['unsubstantiated']} 条结论缺少 type/issue/regulation/reason，"
+            "未参与判分——本次判分精度不可直接引用（见 judge._is_substantiated）"
+        )
     print_cost_summary("Judge")
     if args.out:
         Path(args.out).write_text(

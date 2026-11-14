@@ -8,6 +8,7 @@
 from typing import Any
 
 from src.core.report.markdown import (
+    _CITE_LABEL,
     _HUMAN_LABEL,
     _RISK_LABEL,
     _SOURCE_LABEL,
@@ -116,7 +117,17 @@ def render_docx(report: dict) -> bytes:
     if not violations:
         para("未发现明显违规表述。")
     else:
-        headers = ["风险", "人工", "来源", "类型", "问题", "位置", "违规原文", "修改建议"]
+        headers = [
+            "风险",
+            "人工",
+            "依据",
+            "来源",
+            "类型",
+            "问题",
+            "位置",
+            "违规原文",
+            "修改建议",
+        ]
         table = doc.add_table(rows=1, cols=len(headers))
         table.style = "Table Grid"
         table.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -135,6 +146,7 @@ def render_docx(report: dict) -> bytes:
             values = [
                 f"{_RISK_LABEL.get(v.get('risk_level'), v.get('risk_level'))}",
                 _human_text(v),
+                _CITE_LABEL.get(v.get("citation_level"), "—"),
                 source,
                 _s(v.get("type")) or "—",
                 _s(v.get("rule_name") or v.get("description")),

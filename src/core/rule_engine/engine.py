@@ -32,6 +32,17 @@ class RuleHit:
     description: str | None = None
 
 
+ABSENCE_TYPE = "absence"
+
+
+def has_absence_condition(rule_content: dict | None) -> bool:
+    """规则里是否含缺失型条件。含则必须走 `scan_document`，不能逐块跑。"""
+    return any(
+        (c or {}).get("type") == ABSENCE_TYPE
+        for c in (rule_content or {}).get("conditions") or []
+    )
+
+
 class RuleScanner:
     def __init__(self) -> None:
         self._matchers: dict[str, Matcher] = {
@@ -45,22 +56,51 @@ class RuleScanner:
         rules: list,
         domain: str | None = None,
     ) -> list[RuleHit]:
-        """按领域过滤 active 规则后扫描文档块。
+        """按领域过滤 active 规则后**逐块**扫描文档块。
 
         domain 为 None 时不过滤（用于跨领域或分类未定的场景）；
         domain 为 "general" 的规则是全局规则（如提示注入防护），对任意领域生效。
+
+        含 absence 条件的规则在此**跳过**：缺失型要全文判定，逐块跑只会得到
+        "这一块没有"的错误结论。它们由 `scan_document()` 处理。
         """
         if domain:
             rules = [
                 r for r in rules
                 if getattr(r, "domain", None) in (domain, "general")
             ]
+        rules = [
+            r for r in rules if not has_absence_condition(r.rule_content or {})
+        ]
         hits: list[RuleHit] = []
         for block in blocks:
             for rule in rules:
                 rule_content = rule.rule_content or {}
                 for span in self._evaluate(rule_content, block.text):
                     hits.append(self._build_hit(rule, block, span))
+        return hits
+
+    def scan_document(
+        self,
+        blocks: list[TextBlock],
+        rules: list,
+        domain: str | None = None,
+    ) -> list[RuleHit]:
+        """全文级扫描：只处理含 absence 条件的规则（"应有而无"）。"""
+        from src.core.rule_engine.absence import evaluate_absence_rule
+
+        if domain:
+            rules = [
+                r for r in rules
+                if getattr(r, "domain", None) in (domain, "general")
+            ]
+        hits: list[RuleHit] = []
+        for rule in rules:
+            if not has_absence_condition(rule.rule_content or {}):
+                continue
+            hit, _reason = evaluate_absence_rule(rule, blocks)
+            if hit is not None:
+                hits.append(hit)
         return hits
 
     def _evaluate(self, rule_content: dict, text: str) -> list[MatchSpan]:

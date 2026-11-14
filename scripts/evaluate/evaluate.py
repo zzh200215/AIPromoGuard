@@ -49,6 +49,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from src.core.agents.graph import run_review
 from src.core.rule_engine import RuleHit, rule_scanner
+from src.core.rule_engine.hit_serialize import serialize_hit
 from src.infrastructure.database.mysql import SessionLocal
 from src.infrastructure.database.mysql import engine as _engine
 from src.models import Rule
@@ -93,11 +94,17 @@ def _rule_threshold_map(rules: list, default: float) -> dict:
     }
 
 
-def _scan_rule_engine(case: dict) -> list[dict]:
+def _scan_rule_engine(case: dict, include_absence: bool = False) -> list[dict]:
     """仅规则引擎：按样本 domain 过滤，隔离规则检测质量。
 
     命中原文取精确关键词 span（RuleHit.char_start:char_end），不用加窗 evidence
     片段——窗口会覆盖相邻文本导致匹配过宽。窗口文本保留在 window_text 供诊断。
+
+    `include_absence`（默认 **关**）：缺失型规则（absence）需要全文判定，且现有合成集
+    **并未标注"缺披露"这类结论**。贸然开启会让每条正确检出的"缺风险提示"都被计成误报，
+    指标假性恶化。缺失型能力的评估走 `tests/unit/test_absence.py` 的定向用例 +
+    真实材料抽检，不混进本回归集——混进来的话，门禁测的就不是"有没有退化"，
+    而是"新能力在没标注的数据集上表现如何"，后者不是门禁该回答的问题。
     """
     rules = _load_active_rules()
     min_conf = settings.app_config("rule_engine").get("min_confidence", 0.5)
@@ -115,17 +122,29 @@ def _scan_rule_engine(case: dict) -> list[dict]:
             eff = per_rule.get(h.rule_id, min_conf)  # 每规则有效阈值
             if eff > 0 and h.confidence < eff:
                 continue
-            findings.append(
+            # 与生产路径共用同一个序列化入口，避免评估侧字段漂移
+            # （2026-11：这里曾自建精简 dict，丢掉 type/issue/regulation/reason，
+            #  导致 judge.py 拿空证据判分，产出 judge_precision=0.081 的假数字）
+            data = serialize_hit(h)
+            data.update(
                 {
                     "source": "rule",
-                    "rule_name": h.rule_name,
-                    "original_text": line[h.char_start:h.char_end],
+                    "original_text": line[h.char_start:h.char_end],  # 精确 span，不用证据窗
                     "window_text": h.matched_text,
-                    "page": h.page,
-                    "paragraph": h.paragraph,
-                    "confidence": h.confidence,
                 }
             )
+            findings.append(data)
+
+    if include_absence:
+        blocks = [
+            TextBlock(text=ln, page=1, paragraph=i + 1, heading=False)
+            for i, ln in enumerate(case["text"].splitlines())
+            if ln.strip()
+        ]
+        for h in rule_scanner.scan_document(blocks, rules, domain=case.get("domain")):
+            data = serialize_hit(h)
+            data.update({"source": "rule", "original_text": h.matched_text, "window_text": ""})
+            findings.append(data)
     return findings
 
 
@@ -145,10 +164,12 @@ def _scan_full(case: dict) -> list[dict]:
     return list((result.get("report") or {}).get("violations", []))
 
 
-def _evaluate_case(case: dict, engine: str) -> dict:
+def _evaluate_case(case: dict, engine: str, include_absence: bool = False) -> dict:
     gt = case.get("ground_truth", [])
     negatives = case.get("negative_ground_truth") or []  # 人工判定误报片段（不得命中）
-    findings = _scan_rule_engine(case) if engine == "rule" else _scan_full(case)
+    findings = (
+        _scan_rule_engine(case, include_absence) if engine == "rule" else _scan_full(case)
+    )
 
     matched_gt = set()
     fp = 0
@@ -198,12 +219,18 @@ def main() -> int:
     parser.add_argument("--min-recall", type=float, default=None)
     parser.add_argument("--max-fpr", type=float, default=None)
     parser.add_argument("--top", type=int, default=8, help="每份样本最多展示 N 条检出明细")
+    parser.add_argument(
+        "--include-absence",
+        action="store_true",
+        help="把缺失型（absence）规则计入评估。默认关：合成集未标注此类结论，"
+        "开了会把正确检出计成误报（见 _scan_rule_engine docstring）",
+    )
     args = parser.parse_args()
 
     data = json.loads(Path(args.cases).read_text(encoding="utf-8"))
     cases = data["cases"]
 
-    results = [_evaluate_case(c, args.engine) for c in cases]
+    results = [_evaluate_case(c, args.engine, args.include_absence) for c in cases]
 
     # ---- 整体 / 分领域 / 分来源汇总 ----
     all_gt = sum(r["gt_count"] for r in results)

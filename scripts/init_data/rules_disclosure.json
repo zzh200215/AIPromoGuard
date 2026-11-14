@@ -1,0 +1,548 @@
+[
+  {
+    "domain": "fund",
+    "rule_name": "DISC-FUND-01 展示过往业绩但未提示不预示未来",
+    "rule_type": "absence",
+    "severity": "high",
+    "description": "展示近N年/成立以来业绩时，必须同时提示过往业绩不预示未来表现",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(近[一二三]年|成立以来|今年以来|累计).{0,12}(收益率?|业绩|回报)"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "过往业绩不预示未来表现",
+            "过往业绩不代表未来",
+            "历史业绩不代表未来",
+            "不代表未来收益",
+            "不预示未来表现"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "DISC-FUND-02 展示收益数据但全文无风险提示",
+    "rule_type": "absence",
+    "severity": "medium",
+    "description": "出现具体收益率数字时，全文应有风险提示",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "收益率?\\s*(达|高达|超过|为)?\\s*\\d+(\\.\\d+)?%"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "风险提示",
+            "投资有风险",
+            "市场有风险",
+            "不保证本金",
+            "可能发生亏损",
+            "风险自担"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "DISC-FUND-03 展示累计业绩但未披露业绩比较基准",
+    "rule_type": "absence",
+    "severity": "medium",
+    "description": "展示累计收益率时，应同时披露业绩比较基准，否则投资者无从判断收益水平",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(成立以来|近[一二三]年|今年以来).{0,10}(累计)?(收益率?|回报).{0,20}\\d+(\\.\\d+)?%"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "业绩比较基准",
+            "比较基准"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金信息披露管理办法》第七条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "DISC-FUND-04 引用排名评级但未标注来源与区间",
+    "rule_type": "absence",
+    "severity": "low",
+    "description": "使用排名/评奖/评级表述时，应标注数据来源与统计区间",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(排名(第一|前列|前\\d+)|业绩冠军|五星|评级(第一|最高))"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "数据来源",
+            "统计区间",
+            "截至",
+            "根据.{0,12}(数据|评级|排名)"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "fund",
+    "rule_name": "DISC-FUND-05 宣传定投但未提示定投风险",
+    "rule_type": "absence",
+    "severity": "low",
+    "description": "宣传基金定投时，应提示定投不保证收益、不等于储蓄",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "定投"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "投资有风险",
+            "风险提示",
+            "不保证收益",
+            "不等于",
+            "存在风险"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "DISC-BANK-01 展示收益但未提示理财非存款",
+    "rule_type": "absence",
+    "severity": "high",
+    "description": "理财产品宣传中出现收益率时，应明确提示不同于存款",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(年化|收益率?|业绩).{0,8}\\d+(\\.\\d+)?%"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "非存款",
+            "不等同于存款",
+            "不是存款",
+            "与存款有",
+            "不属于存款",
+            "非保本"
+          ]
+        },
+        {
+          "type": "keyword",
+          "keywords": [
+            "理财"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "DISC-BANK-02 展示过往业绩但未提示不代表未来",
+    "rule_type": "absence",
+    "severity": "high",
+    "description": "理财办法第二十六条明确要求：登载过往业绩须以醒目文字提醒不代表未来表现",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(过往|历史|近[一二三]年).{0,10}(业绩|收益率?)"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "过往业绩不代表未来",
+            "不代表未来表现",
+            "不预示未来表现",
+            "不等于理财产品实际收益"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "DISC-BANK-03 出现收益率但全文无风险揭示",
+    "rule_type": "absence",
+    "severity": "medium",
+    "description": "出现具体收益率数字时，全文应有风险揭示",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(年化|收益率?|回报|业绩|利率).{0,10}\\d+(\\.\\d+)?%"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "风险提示",
+            "投资有风险",
+            "风险自担",
+            "可能损失本金",
+            "非保本"
+          ]
+        },
+        {
+          "type": "keyword",
+          "keywords": [
+            "理财"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十六条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "DISC-BANK-04 使用稳健类表述但未披露风险等级",
+    "rule_type": "absence",
+    "severity": "medium",
+    "description": "以稳健/低风险表述宣传时，应披露产品风险等级或适当性要求",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(稳健(型|增值|收益)?|低风险|保本型)"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "风险等级",
+            "风险承受能力",
+            "中低风险",
+            "R[1-5]"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十九条"
+      ]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "DISC-BANK-05 引用业绩比较基准但未说明不构成收益承诺",
+    "rule_type": "absence",
+    "severity": "medium",
+    "description": "业绩比较基准不是收益承诺，引用时应说明",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "业绩比较基准"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "不代表",
+            "不构成",
+            "仅供参考",
+            "不等于实际收益",
+            "不是预期收益"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《商业银行理财业务监督管理办法》第二十六条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "DISC-INS-01 宣传分红但未提示分红不确定",
+    "rule_type": "absence",
+    "severity": "high",
+    "description": "分红险宣传应提示红利分配不确定",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(分红|红利)"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "分红不确定",
+            "不确定",
+            "不保证",
+            "非保证"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《人身保险新型产品信息披露管理办法》第七条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "DISC-INS-02 宣传收益但未提示保险非存款",
+    "rule_type": "absence",
+    "severity": "medium",
+    "description": "保险产品宣传收益时应避免与存款混淆，需明确产品性质",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(收益率?|回报|增值).{0,8}\\d+(\\.\\d+)?%"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "不是存款",
+            "不等同于存款",
+            "与存款不同",
+            "保险产品",
+            "属于保险"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《保险代理人监管规定》第四十五条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "DISC-INS-03 宣传保障范围但未披露责任免除",
+    "rule_type": "absence",
+    "severity": "medium",
+    "description": "强调保障范围时，应同时披露责任免除，否则构成片面宣传",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(保障范围|全面保障|都能赔|全保障)"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "责任免除",
+            "除外责任",
+            "不承担",
+            "免责条款"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《保险销售行为管理办法》第十七条"
+      ]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "DISC-INS-04 出现收益率但未提示犹豫期与退保损失",
+    "rule_type": "absence",
+    "severity": "low",
+    "description": "涉及产品收益的说明应同时提示犹豫期与退保可能产生的损失",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(年化|收益率?|回报|业绩|利率).{0,10}\\d+(\\.\\d+)?%"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "犹豫期",
+            "退保",
+            "现金价值"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《人身保险新型产品信息披露管理办法》第七条"
+      ]
+    }
+  },
+  {
+    "domain": "general",
+    "rule_name": "DISC-GEN-01 出现保本类表述但全文无风险提示",
+    "rule_type": "absence",
+    "severity": "high",
+    "description": "出现保本/稳赚/零风险等表述时，全文必须有风险提示",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(保本|保收益|稳赚|零风险|刚性兑付)"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "风险提示",
+            "投资有风险",
+            "风险自担",
+            "可能亏损",
+            "不保证"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《关于规范金融机构资产管理业务的指导意见》第十九条"
+      ]
+    }
+  },
+  {
+    "domain": "general",
+    "rule_name": "DISC-GEN-02 出现绝对化表述但无依据说明",
+    "rule_type": "absence",
+    "severity": "low",
+    "description": "使用最高/第一/唯一等绝对化表述时，应给出依据或数据来源",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "((行业|同类|全市场|全市|规模|收益|业绩|排名|评级)(最高|最佳|第一|唯一|领先|顶级)|史上最(高|强|好)|规模(最大|第一)|排名第一|销量第一)"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "数据来源",
+            "据.{0,12}(统计|披露)",
+            "截至",
+            "根据.{0,12}报告"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  },
+  {
+    "domain": "general",
+    "rule_name": "DISC-GEN-03 出现投资建议类表述但无免责声明",
+    "rule_type": "absence",
+    "severity": "low",
+    "description": "出现建议/推荐购买类表述时，应有不构成投资建议的免责声明",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(建议|推荐)(您|投资者)?.{0,8}(购买|投资|配置|申购)"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "不构成投资建议",
+            "仅供参考",
+            "据此操作",
+            "不代表"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第二十五条"
+      ]
+    }
+  },
+  {
+    "domain": "general",
+    "rule_name": "DISC-GEN-04 引用图表数据但未标注来源",
+    "rule_type": "absence",
+    "severity": "low",
+    "description": "引用图表或数据结论时，应标注数据来源，否则无法核验",
+    "rule_content": {
+      "operator": "AND",
+      "conditions": [
+        {
+          "type": "regex",
+          "pattern": "(如图所示|如下图|见图|数据显示|统计显示)"
+        },
+        {
+          "type": "absence",
+          "scope": "document",
+          "patterns": [
+            "数据来源",
+            "资料来源",
+            "来源：",
+            "测算数据",
+            "统计数据显示",
+            "据.{0,12}(披露|报告|统计)",
+            "wind",
+            "Wind",
+            "choice数据"
+          ]
+        }
+      ],
+      "related_regulations": [
+        "《中华人民共和国广告法》第九条"
+      ]
+    }
+  }
+]

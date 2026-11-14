@@ -6,6 +6,9 @@ from src.core.profiles import PROFILE_LABELS
 
 _RISK_LABEL = {"high": "高", "medium": "中", "low": "低"}
 _SOURCE_LABEL = {"rule": "规则引擎", "llm": "LLM 语义", "hybrid": "规则+LLM", "vlm": "视觉模型"}
+# 依据强度：direct=条款原文直接禁止该行为；indirect=只能落到兜底条款。
+# None（存量结论）渲染为"—"，绝不默认显示成"直接"。
+_CITE_LABEL = {"direct": "直接", "indirect": "间接"}
 _HUMAN_LABEL = {
     "pending_confirm": "待复核",
     "confirmed": "已确认",
@@ -131,8 +134,10 @@ def render_markdown(report: dict) -> str:
     if not violations:
         lines.append("未发现明显违规表述。")
     else:
-        lines.append("| 风险 | 人工 | 来源 | 类型 | 置信度 | 问题 | 位置 | 违规原文 | 修改建议 |")
-        lines.append("| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |")
+        lines.append(
+            "| 风险 | 人工 | 依据 | 来源 | 类型 | 置信度 | 问题 | 位置 | 违规原文 | 修改建议 |"
+        )
+        lines.append("| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |")
         for v in violations:
             # page/paragraph 值可能为 None（txt/docx 块无页码），get 默认值对 None 不生效
             location = f"第{v.get('page') or '-'}页/第{v.get('paragraph') or '-'}段"
@@ -143,6 +148,7 @@ def render_markdown(report: dict) -> str:
             lines.append(
                 f"| {_RISK_LABEL.get(v.get('risk_level'), v.get('risk_level'))} "
                 f"| {_human_label(v)} "
+                f"| {_CITE_LABEL.get(v.get('citation_level'), '—')} "
                 f"| {source} "
                 f"| {_escape(v.get('type')) or '—'} "
                 f"| {v.get('confidence', '—')} "
@@ -151,6 +157,14 @@ def render_markdown(report: dict) -> str:
                 f"| {_escape(v.get('original_text'))[:40]} "
                 f"| {_escape(v.get('suggestion')) or '—'} |"
             )
+        if any(v.get("citation_level") == "indirect" for v in violations):
+            lines += [
+                "",
+                "> **依据强度说明**：直接 = 条款原文直接禁止该行为；"
+                "间接 = 只能落到「夸大／误导」等兜底条款，条款本身并不专门针对该行为；"
+                "— = 未标注（2026-11-14 之前生成的结论）。"
+                "间接依据不等于无效，但举证力弱于直接条款。",
+            ]
 
     # 结构化法规引用优先（带文号、可点跳转）；旧报告无该字段时退回名称字符串
     structured = [

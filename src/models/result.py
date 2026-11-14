@@ -46,6 +46,10 @@ class ReviewResult(Base):
         BigInteger,
         ForeignKey("rules.id", ondelete="SET NULL", name="fk_review_results_rule_id"),
     )
+    # 依据强度：direct=条款原文直接禁止该行为；indirect=只能落到"夸大/误导"等兜底条款。
+    # 2026-11-14 前的存量结论为 NULL（当时规则侧只有法规名，未区分两级）。
+    # 报告与 API 必须显式区分，否则"96% 有依据"会把兜底条款包装成精准命中。
+    citation_level: Mapped[str | None] = mapped_column(String(16))
     confidence_score: Mapped[Decimal] = mapped_column(
         Numeric(4, 3), nullable=False, default=Decimal("0"), server_default="0.000"
     )

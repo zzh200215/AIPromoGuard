@@ -52,6 +52,9 @@ class ReviewState(TypedDict, total=False):
     matched_articles: list[dict[str, Any]]
     retrieval_meta: dict[str, Any]  # 检索过程元数据（agentic 轮次/补检查询/token 用量，可观测）
     rule_hits: list[dict[str, Any]]
+    # 材料类型前置判断结果（发行人材料 / 第三方报道 / 未知）+ 证据。
+    # 缺失型规则只对非第三方材料生效，审计时要能回答"这份为什么没跑缺失型"。
+    material_type: dict[str, Any]
     llm_findings: list[dict[str, Any]]
     # 工具查证检索到的条款（function calling 模式）——并入证据核验集（2026-10-16）
     tool_articles: list[dict[str, Any]]
