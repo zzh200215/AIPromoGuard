@@ -1,0 +1,86 @@
+[
+  {
+    "domain": "insurance",
+    "rule_name": "GAP-INS-01 与其他公司或产品片面对比",
+    "rule_type": "regex",
+    "severity": "high",
+    "description": "将本公司产品与其他公司产品片面比较、只挑对自己有利的维度，属销售误导",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [{"type": "regex", "pattern": "(其他|别的|同类|别家|多家|\\d+家).{0,12}(公司|产品|保险|重疾险|产品).{0,14}(比较|对比|比一比|更优|更便宜|更划算)|不比不知道|比比谁更|一目了然"}],
+      "related_regulations": ["《人身保险销售误导行为认定指引》第九条第三项"]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "GAP-INS-02 与存款或国债收益率简单对比",
+    "rule_type": "regex",
+    "severity": "high",
+    "description": "把保险产品收益与银行存款、国债等固定收益产品直接对比，监管明令禁止",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [{"type": "regex", "pattern": "(远?高于|超过|胜过|比).{0,10}(存款|储蓄|定期|国债|银行理财).{0,8}(利率|收益|利息|回报)|(存款|储蓄|定期).{0,10}(高|多|强).{0,6}(个?点|\\d+%)"}],
+      "related_regulations": ["《人身保险销售误导行为认定指引》第九条第三项"]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "GAP-INS-03 以赠品或红包促单",
+    "rule_type": "regex",
+    "severity": "medium",
+    "description": "以赠送红包、购物卡、礼品等合同约定以外利益诱导投保",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [{"type": "regex", "pattern": "(赠送|送|赠).{0,10}(红包|购物卡|礼品|油卡|挂币|现金|积分|券|话费)|(凡|只要).{0,12}(投保|购买).{0,10}(赠送|送)"}],
+      "related_regulations": ["《中华人民共和国保险法》第一百一十六条第四项"]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "GAP-INS-04 宣称保险金不用于抵债或不被查封",
+    "rule_type": "keyword",
+    "severity": "high",
+    "description": "宣称保险金/保单可避债、不被查封罚没，属夸大保险功能（避债避税话术）",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [{"type": "keyword", "keywords": ["不用抵债", "不需抵债", "不被查封", "不被罚没", "不被冻结", "避债", "债务隔离", "资产保全"]}],
+      "related_regulations": ["《中华人民共和国保险法》第一百一十六条第一项"]
+    }
+  },
+  {
+    "domain": "insurance",
+    "rule_name": "GAP-INS-05 宣称保险可避税或免税",
+    "rule_type": "keyword",
+    "severity": "high",
+    "description": "宣称保险具有避税、免税功能，属夸大保险功能",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [{"type": "keyword", "keywords": ["避税", "免税", "不缴税", "节税", "税务筹划"]}],
+      "related_regulations": ["《中华人民共和国保险法》第一百一十六条第一项"]
+    }
+  },
+  {
+    "domain": "general",
+    "rule_name": "GAP-GEN-01 以省钱或更划算作比较性诱导",
+    "rule_type": "regex",
+    "severity": "medium",
+    "description": "用「省一半」「更划算」「更便宜」等比较性表述暗示优于其他产品，且未给出可比口径",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [{"type": "regex", "pattern": "(省|省下)(了|下)?(一半|不少|很多|一大笔).{0,8}(钱|保费|成本)|(更|最)(划算|便宜|省钱|实惠)"}],
+      "related_regulations": ["《中华人民共和国广告法》第九条"]
+    }
+  },
+  {
+    "domain": "general",
+    "rule_name": "GAP-GEN-02 金融类绝对化用语（最领先/首推/唯一）",
+    "rule_type": "keyword",
+    "severity": "medium",
+    "description": "使用最领先、最安全、最正规、首推、唯一等绝对化用语宣传金融产品",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [{"type": "keyword", "keywords": ["最领先", "最安全", "最正规", "最便捷", "最专业", "全网首推", "首推", "唯一一家", "第一品牌", "国家级", "顶级"]}],
+      "related_regulations": ["《中华人民共和国广告法》第九条第三项"]
+    }
+  }
+]

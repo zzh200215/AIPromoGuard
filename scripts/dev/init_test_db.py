@@ -35,6 +35,7 @@ _SEEDERS = [
     "scripts/init_data/import_rules.py",
     "scripts/init_data/import_rules.py --json scripts/init_data/rules_disclosure.json",
     "scripts/init_data/import_rules.py --json scripts/init_data/rules_semantic.json",
+    "scripts/init_data/import_rules.py --json scripts/init_data/rules_gap_fill.json",
     "scripts/init_data/import_penalty_cases.py",
     "scripts/init_data/init_admin.py",
 ]
