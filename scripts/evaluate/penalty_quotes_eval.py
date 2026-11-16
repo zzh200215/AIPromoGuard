@@ -73,23 +73,34 @@ def main() -> None:
             }
         )
 
+    # 主指标口径：in_scope（公募基金销售/银行理财/保险）+ adjacent（类金融/网贷广告）。
+    # 为什么把 adjacent 并进来：in_scope 里能拿到**逐字原文**的罚单太少（8 条），
+    # 而 adjacent 那批是《广告法》第二十五条下的同类违规、宣传语言高度同源。
+    # 合并是为了样本量，不是为了好看——in_scope 单独也报一行，读者可以只看纯 scope 数字。
+    main = [r for r in rows if r["scope"] in ("in_scope", "adjacent")]
     in_scope = [r for r in rows if r["scope"] == "in_scope"]
-    out_scope = [r for r in rows if r["scope"] != "in_scope"]
+    adjacent = [r for r in rows if r["scope"] == "adjacent"]
+    out_scope = [r for r in rows if r["scope"].startswith("out_of_scope")]
 
     def rate(subset, key="core_detected"):
         n = len(subset)
         k = sum(1 for r in subset if r[key])
         return k, n, (k / n if n else 0.0)
 
-    k, n, r_core = rate(in_scope)
-    ks, _, r_sem = rate(in_scope, "semantic_detected")
-    ka, _, r_abs = rate(in_scope, "absence_hits")
-    print(f"真实罚单原文 {len(rows)} 条（in_scope {n} / out {len(out_scope)}）\n")
-    print("in_scope 逐条：")
-    for r in in_scope:
+    k, n, r_core = rate(main)
+    ki, ni, r_in = rate(in_scope)
+    kj, nj, r_adj = rate(adjacent)
+    ks, _, r_sem = rate(main, "semantic_detected")
+    ka, _, r_abs = rate(main, "absence_hits")
+    print(
+        f"真实罚单原文 {len(rows)} 条"
+        f"（主口径 {n} = in_scope {ni} + adjacent {nj} / out {len(out_scope)}）\n"
+    )
+    print("主口径逐条：")
+    for r in sorted(main, key=lambda x: (x["scope"], x["id"])):
         mark = "✓" if r["core_detected"] else "✗"
         who = ",".join(h["rule"][:18] for h in r["core_hits"][:2]) or "—"
-        print(f"  {mark} {r['id']:16s} [{r['domain']:9s}] {r['text'][:34]:36s} {who}")
+        print(f"  {mark} {r['id']:18s} [{r['scope'][:8]:8s}] {r['text'][:30]:32s} {who}")
 
     print("\nout_of_scope（私募，仅参照）：")
     for r in out_scope:
@@ -97,8 +108,10 @@ def main() -> None:
         print(f"  {mark} {r['id']:16s} {r['text'][:40]}")
 
     print(f"\n主指标（不含 absence）：{k}/{n} = {r_core:.1%}")
+    print(f"  ├ in_scope 单列：{ki}/{ni} = {r_in:.1%}")
+    print(f"  └ adjacent 单列：{kj}/{nj} = {r_adj:.1%}")
     print(f"其中语义规则命中：{ks}/{n} = {r_sem:.1%}")
-    print(f"缺失型命中（白送分，仅参考）：{ka}/{n} = {r_abs:.1%}")
+    print(f"缺失型命中（单句必然缺披露，白送分，仅参考）：{ka}/{n} = {r_abs:.1%}")
     print(f"out_of_scope 命中：{sum(1 for r in out_scope if r['core_detected'])}/{len(out_scope)}")
 
     if write:
@@ -107,9 +120,11 @@ def main() -> None:
         out.write_text(
             json.dumps(
                 {
-                    "note": "单句样本、无上下文；主指标不含 absence",
-                    "in_scope_core": {"hit": k, "n": n, "rate": round(r_core, 4)},
-                    "in_scope_semantic_only": {"hit": ks, "rate": round(r_sem, 4)},
+                    "note": "单句样本、无上下文；主指标不含 absence；主口径=in_scope+adjacent",
+                    "main": {"hit": k, "n": n, "rate": round(r_core, 4)},
+                    "in_scope": {"hit": ki, "n": ni, "rate": round(r_in, 4)},
+                    "adjacent": {"hit": kj, "n": nj, "rate": round(r_adj, 4)},
+                    "semantic_only": {"hit": ks, "rate": round(r_sem, 4)},
                     "rows": rows,
                 },
                 ensure_ascii=False,
