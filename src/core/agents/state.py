@@ -52,6 +52,9 @@ class ReviewState(TypedDict, total=False):
     matched_articles: list[dict[str, Any]]
     retrieval_meta: dict[str, Any]  # 检索过程元数据（agentic 轮次/补检查询/token 用量，可观测）
     rule_hits: list[dict[str, Any]]
+    # 三要素校验闸结果（span/条款/置信度重算的通过-降级-丢弃计数，审计可查
+    # "为什么这条结论没出现在报告里"）
+    triple_check: dict[str, Any]
     # 材料类型前置判断结果（发行人材料 / 第三方报道 / 未知）+ 证据。
     # 缺失型规则只对非第三方材料生效，审计时要能回答"这份为什么没跑缺失型"。
     material_type: dict[str, Any]

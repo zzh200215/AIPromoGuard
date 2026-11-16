@@ -104,7 +104,16 @@ def _stage_detail(name: str, result: dict) -> dict | None:
         for f in merged:
             src = f.get("source") or "unknown"
             by_source[src] = by_source.get(src, 0) + 1
-        return {"merged_count": len(merged), "by_source": by_source}
+        detail = {"merged_count": len(merged), "by_source": by_source}
+        # 三要素闸（M1）：通过/降级/丢弃计数必须落库，否则"这条结论为什么没出现"无从回答
+        gate = result.get("triple_check") or {}
+        if gate:
+            detail["triple_check"] = {
+                k: gate.get(k)
+                for k in ("checked", "passed", "downgraded", "rejected", "skipped")
+                if gate.get(k)
+            }
+        return detail
 
     if name == "verify":
         meta = result.get("verification_meta") or {}

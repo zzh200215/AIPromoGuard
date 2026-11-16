@@ -11,7 +11,7 @@
 """
 
 from src.core.agents.state import ReviewState
-from src.services import evidence
+from src.services import evidence, triple_check
 
 # 规则 DSL 无违规性质字段，按 severity 推导（risk_assess 的类型权重需要）：
 # high 规则（如"禁止刚性兑付"）语义上属禁止性，medium 属限制性，low 属披露性。
@@ -31,6 +31,13 @@ def _overlaps(a: str, b: str) -> bool:
     if len(shorter) < 4:
         return False
     return a in b or b in a
+
+
+def _block_text(block) -> str:
+    """取块文本：state 里的 blocks 可能是 dict（生产）也可能是 TextBlock（测试直构）。"""
+    if isinstance(block, dict):
+        return block.get("text", "") or ""
+    return getattr(block, "text", "") or ""
 
 
 def conflict_resolve(state: ReviewState) -> dict:
@@ -131,4 +138,15 @@ def conflict_resolve(state: ReviewState) -> dict:
             }
         )
 
-    return {"merged_findings": merged}
+    # 三要素校验闸（M1，零 LLM）：span 回溯原文 + 条款存在性 + 置信度重算。
+    # 必须放在融合之后：融合会改变 confidence 与 source，闸门要审的是
+    # **最终呈现给复核人**的那条结论。只审 llm/hybrid/vlm——规则路的原文由引擎从文档切出。
+    doc_text = "\n".join(_block_text(b) for b in state.get("blocks", [])) or state.get(
+        "full_text", ""
+    )
+    alias_index, article_index = triple_check.build_indices()
+    merged, gate_summary = triple_check.apply_gate(
+        merged, doc_text, alias_index, article_index
+    )
+
+    return {"merged_findings": merged, "triple_check": gate_summary.as_dict()}

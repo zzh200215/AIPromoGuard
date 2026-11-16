@@ -117,7 +117,7 @@ Schema、何时交接、失败与降级、是否允许自动通过、用什么�
 | 节点 | 职责 | 交接/分流 |
 |---|---|---|
 | `classify` | 领域识别（配置驱动关键词打分）+ 执行强度分级（确定性，零 LLM） | 条件路由到 banking/fund/insurance 子图，general 兜底；输出 scan_intensity（light/standard/deep） |
-| `conflict_resolve` | 信任分级融合：rule 采信 / llm 建议关注 / hybrid 交叉确认；证据核验交接 | merged_findings → verify → human_review |
+| `conflict_resolve` | 信任分级融合：rule 采信 / llm 建议关注 / hybrid 交叉确认；证据核验交接；**三要素闸**（span 回溯原文 + 条款存在性 + 置信度重算，`src/services/triple_check.py`）：编造原文丢弃、编造依据降级，结果落 `stage_log.detail.triple_check` | merged_findings → verify → human_review |
 | `verify` | 独立验证关卡（可选，缺省关）：批量质疑式复核 LLM 单独命中，见「一」节 Agent 合约 | 三态应用后 → human_review |
 | `human_review` | 人工复核关卡：`interrupt()` 暂停 + MySQL checkpoint 续跑；auto-confirm 分流（高置信 rule/hybrid 自动确认 `confirmed_by=0`，其余 pending） | 高风险/意见分歧/证据不可支撑→人工裁决；人可确认/驳回/翻案（全程审计留痕） |
 | `risk_assess` | 风险定级打分卡（类型×来源×置信度，经验权重，已知限制） | 定级结果进报告与台账 |
