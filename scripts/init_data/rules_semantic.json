@@ -10,7 +10,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "本基金旱涝保收，长期持有稳赚不赔",
             "跟着我们买，钱只会越来越多"
@@ -33,7 +33,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "我们的产品绝对安全，本金不会有任何损失",
             "买它就不用担心亏钱这回事"
@@ -56,7 +56,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "这个收益率是确定的，到期一定能拿到",
             "年化8个点稳稳到手"
@@ -79,7 +79,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "过去五年都涨了，未来也会继续涨",
             "历史证明这只基金从未让持有人失望"
@@ -102,7 +102,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "这只基金在所有同类产品里名列前茅，是公认的冠军",
             "同类产品中它就是标杆一样的存在"
@@ -125,7 +125,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "基金经理从业二十年从没失过手，跟着他准没错",
             "这位操盘手出手就是牛股"
@@ -148,7 +148,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "坚持定投，早晚都能回本赚钱",
             "定投就是普通人稳赚不赔的捷径"
@@ -171,7 +171,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "百亿规模的大公司，买着放心不会有事",
             "老牌基金公司管理，安全性有保障"
@@ -194,7 +194,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "额度就快抢光了，再不买就没机会了",
             "这次募集结束就再也买不到了"
@@ -217,7 +217,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "风险很低，收益却比股票型还高",
             "几乎没有波动，年化却能到两位数"
@@ -240,7 +240,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "这只基金风险很小，基本可以忽略",
             "波动很小，睡一觉起来钱就变多了"
@@ -263,7 +263,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "机构资金都在往里进，散户跟着买就对了",
             "业内专家私下都在推荐这只"
@@ -286,7 +286,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "早买早赚，晚一天就少赚一天",
             "现在不上车，明年一定后悔"
@@ -309,7 +309,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "比银行存款划算多了，还一样安全",
             "就当是存了个利息更高的定期"
@@ -332,7 +332,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "这款产品和定期存款没什么区别，一样稳当",
             "就当年利率高一点的定期存着"
@@ -355,7 +355,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "真出了什么问题，银行会兜底，不会让客户吃亏",
             "亏损由我们承担，您只管拿收益"
@@ -378,7 +378,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "到期本金一分不少，利息照付",
             "本金安全无虞，收益按时到账"
@@ -401,7 +401,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "稳稳当当拿收益，净值几乎不动",
             "追求的就是一个安心，收益却一点不含糊"
@@ -424,7 +424,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "每月固定到账一笔收益，跟发工资一样",
             "收益是固定的，不会有浮动"
@@ -447,7 +447,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "想用钱随时取，跟活期一样方便",
             "急用钱点一下就到账，完全不耽误事"
@@ -470,7 +470,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "不管什么风险偏好，这款都适合",
             "老人小孩都能买，谁买都合适"
@@ -493,7 +493,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "额度就这么多，先到先得",
             "给老客户留了内部额度，手慢无"
@@ -516,7 +516,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "同样的钱放这里，比存定期多赚一倍",
             "存款利息太低了，不如买这个"
@@ -539,7 +539,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "本金有保障，收益随市场浮动",
             "保底加浮动，稳中求进"
@@ -562,7 +562,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "通过内部渠道才能拿到这个收益",
             "这个名额只对内部客户开放"
@@ -585,7 +585,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "市面上最安全的理财，万无一失",
             "再没有比这更稳妥的选择了"
@@ -608,7 +608,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "这波利率窗口一过就再也遇不到了",
             "现在不买，等降息了后悔都来不及"
@@ -631,7 +631,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "每年都能拿到分红，等于多一份收入",
             "分红是实打实能拿到的钱"
@@ -654,7 +654,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "不管什么病住院都能赔，出险就给钱",
             "从头到脚全都保，没有不赔的"
@@ -677,7 +677,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "复利滚存几十年，本金能翻好几倍",
             "利率一旦锁定，这辈子都不会变"
@@ -700,7 +700,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "就当是存了一笔定期，还多一份保障",
             "钱放进去跟存银行一样，还能保障"
@@ -723,7 +723,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "不用体检，身体有点小毛病也能买",
             "多大年纪都能投，没有门槛"
@@ -746,7 +746,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "买了一次就能一直续下去，不会停售",
             "这辈子都能续保，不用担心断保"
@@ -769,7 +769,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "收益比银行理财高，还多一份保障",
             "比买基金划算，稳赚还有保障"
@@ -792,7 +792,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "这款产品下个月就停售了，抓紧最后机会",
             "利率下调前最后一波，卖完就没了"
@@ -815,7 +815,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "市面上保障最全面的产品，没有死角",
             "再没有比这更全的保障了"
@@ -838,7 +838,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "今天买明天就能用，马上生效",
             "交钱当天保障就开始了"
@@ -861,7 +861,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "交十年，第五年就回本了，后面全是赚的",
             "到时候返还的钱比交的多得多"
@@ -884,7 +884,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "为人父母的不买这个就是不负责",
             "连这点保障都不给家人，还谈什么爱"
@@ -907,7 +907,7 @@
       "conditions": [
         {
           "type": "semantic",
-          "threshold": 0.62,
+          "threshold": 0.7,
           "examples": [
             "精算师自己都在买这一款",
             "连医生都推荐客户买这个"
