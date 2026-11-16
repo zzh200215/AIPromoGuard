@@ -213,3 +213,34 @@ def test_empty_indices_degrade_but_do_not_drop():
     assert len(kept) == 1
     assert summary.downgraded == 1
     assert kept[0]["confidence"] == 0.60
+
+
+def test_conflict_resolve_carries_detector():
+    """规则命中必须把 detector（regex/keyword/absence/semantic）带进 merged。
+
+    source 统一是 "rule"，不带 detector 的话，报告层无法区分
+    "向量觉得像" 与 "正则确定命中"。
+    """
+    from src.core.agents.nodes.conflict_resolve import conflict_resolve
+
+    doc = "钱放这儿跟放自己卡里一样，利息还高。"
+    state = {
+        "blocks": [{"text": doc, "page": 1, "paragraph": 1}],
+        "llm_findings": [],
+        "vlm_findings": [],
+        "matched_articles": [],
+        "rule_hits": [
+            {
+                "rule_id": 1,
+                "rule_name": "与存款等同的暗示",
+                "rule_type": "semantic",
+                "severity": "high",
+                "matched_text": "钱放这儿跟放自己卡里一样",
+                "confidence": 0.7,
+                "related_regulations": [],
+            }
+        ],
+    }
+    out = conflict_resolve(state)
+    assert out["merged_findings"][0]["detector"] == "semantic"
+    assert out["merged_findings"][0]["source"] == "rule"

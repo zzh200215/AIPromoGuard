@@ -688,6 +688,7 @@ def _persist_results(db, task_id: int, findings: list[dict], profile: str | None
                 regulation_id=reg_id,
                 article_id=art_id,
                 citation_level=cite_level,
+                detector=(str(item["detector"])[:16] if item.get("detector") else None),
                 confidence_score=item.get("confidence", 0),
                 description=desc[:1000],
                 suggestion=(item.get("suggestion") or "")[:1000],

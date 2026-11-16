@@ -102,6 +102,8 @@ def list_results(
             "article_excerpt": article.content[:80] if article else None,
             # 依据强度：direct=条款原文直接禁止；indirect=兜底条款；None=未标注（存量）
             "citation_level": r.citation_level,
+        # 检出方式：semantic 是"向量相似"，与正则的字面命中不等价，前端据此打"疑似"标
+        "detector": r.detector,
         }
 
     # 内置维度身份（F1-2）：review_service 落库时把 rule_name 并入 description 头部

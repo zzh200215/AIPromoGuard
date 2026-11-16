@@ -46,6 +46,9 @@ def merge_human_decisions(db: Session, report: dict, task_id: int) -> dict:
             # 依据强度随结论落库，报告据此区分"直接条款"与"兜底条款"；
             # 存量结论为 NULL，渲染为"未标注"而不是默认当成直接依据。
             v["citation_level"] = r.citation_level
+            # 检出方式：semantic 命中是"向量相似"，与正则的"字面确定命中"不等价，
+            # 报告里必须能分开显示（存量行为 NULL，按未知处理不做推断）。
+            v["detector"] = r.detector
             v["human_confirmed_at"] = r.confirmed_at.isoformat() if r.confirmed_at else None
             if r.regulation_id:
                 v["regulation_id"] = r.regulation_id

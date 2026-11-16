@@ -80,6 +80,9 @@ def conflict_resolve(state: ReviewState) -> dict:
                 "paragraph": hit.get("paragraph"),
                 "confidence": hit.get("confidence", 0.9),
                 "severity": severity,
+                # 检出方式（regex/keyword/absence/semantic）。source 都是 "rule"，
+                # 不带这个字段的话，报告里"向量觉得像"与"正则确定命中"无法区分。
+                "detector": hit.get("rule_type"),
                 "description": hit.get("description") or hit.get("rule_name", ""),
                 # rule_scan 已把"规则→法规"关联归一成主引用（字符串），这里必须带过去，
                 # 否则报告/接口里规则类检出又是"无主引用"（2026-10-22 实测踩过）

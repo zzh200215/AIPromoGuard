@@ -62,3 +62,40 @@ def test_null_level_renders_dash_not_direct():
 def test_legend_only_when_indirect_present():
     assert "依据强度说明" not in render_markdown(_report("direct"))
     assert "依据强度说明" in render_markdown(_report("indirect"))
+
+# ---- 检出方式：语义命中不能与正则命中长得一样（2026-11-16）----
+def _semantic_report(detector="semantic"):
+    return {
+        "document_name": "测试材料",
+        "domain": "fund",
+        "summary": {"total_violations": 1, "high_risk": 0, "medium_risk": 1, "low_risk": 0},
+        "violations": [
+            {
+                "source": "rule",
+                "detector": detector,
+                "type": "限制性",
+                "risk_level": "medium",
+                "confidence": 0.7,
+                "original_text": "旱涝保收",
+                "description": "隐含保本承诺",
+                "suggestion": "删除",
+                "citation_level": "direct",
+            }
+        ],
+    }
+
+
+def test_semantic_hit_is_marked_and_explained():
+    """语义命中必须标「·语义疑似」并附口径说明。
+
+    它的 source 也是 rule，不标出来，报告里"向量觉得像"就和"正则确定命中"
+    长得一模一样——等于把疑似当事实。
+    """
+    md = render_markdown(_semantic_report())
+    assert "·语义疑似" in md
+    assert "语义疑似说明" in md
+
+
+def test_regex_hit_is_not_marked_semantic():
+    md = render_markdown(_semantic_report(detector="regex"))
+    assert "·语义疑似" not in md

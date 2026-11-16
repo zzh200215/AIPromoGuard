@@ -50,6 +50,10 @@ class ReviewResult(Base):
     # 2026-11-14 前的存量结论为 NULL（当时规则侧只有法规名，未区分两级）。
     # 报告与 API 必须显式区分，否则"96% 有依据"会把兜底条款包装成精准命中。
     citation_level: Mapped[str | None] = mapped_column(String(16))
+    # 检出方式：regex/keyword/absence/semantic/composite（LLM/VLM 路为 NULL）。
+    # 为什么必须入库：语义命中的 source 也是 "rule"，不记录方式的话，报告里
+    # "向量觉得像"会和"正则确定命中"长得一模一样——等于把疑似当事实。
+    detector: Mapped[str | None] = mapped_column(String(16))
     confidence_score: Mapped[Decimal] = mapped_column(
         Numeric(4, 3), nullable=False, default=Decimal("0"), server_default="0.000"
     )

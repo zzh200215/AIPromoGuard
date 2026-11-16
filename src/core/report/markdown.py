@@ -142,6 +142,10 @@ def render_markdown(report: dict) -> str:
             # page/paragraph 值可能为 None（txt/docx 块无页码），get 默认值对 None 不生效
             location = f"第{v.get('page') or '-'}页/第{v.get('paragraph') or '-'}段"
             source = _SOURCE_LABEL.get(v.get("source"), v.get("source"))
+            # 语义命中与正则命中同属 source="rule"，但前者是"向量觉得像"、后者是"字面确定"。
+            # 不区分的话，报告会把疑似当事实——这是本系统最不该犯的错。
+            if v.get("detector") == "semantic":
+                source = f"{source}·语义疑似"
             if v.get("evidence_supported") is False:
                 # 证据核验交接关卡：引用的法规不在召回条款中（含泛引）→ 强制人工复核
                 source = f"{source} ⚠️证据待核"
@@ -157,6 +161,13 @@ def render_markdown(report: dict) -> str:
                 f"| {_escape(v.get('original_text'))[:40]} "
                 f"| {_escape(v.get('suggestion')) or '—'} |"
             )
+        if any(v.get("detector") == "semantic" for v in violations):
+            lines += [
+                "",
+                "> **语义疑似说明**：标「·语义疑似」的结论来自向量相似度匹配（阈值 0.70），"
+                "不是字面命中——它提示「这句话可能有问题」，需要复核人自己判断；"
+                "置信度上限 0.70，不进「必改」档。",
+            ]
         if any(v.get("citation_level") == "indirect" for v in violations):
             lines += [
                 "",

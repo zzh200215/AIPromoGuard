@@ -140,6 +140,9 @@ def render_docx(report: dict) -> bytes:
         for v in violations:
             location = f"第{v.get('page') or '-'}页/第{v.get('paragraph') or '-'}段"
             source = _SOURCE_LABEL.get(v.get("source"), v.get("source"))
+            # 语义命中 ≠ 字面命中：标出来，否则复核人会把"向量觉得像"当成确定结论
+            if v.get("detector") == "semantic":
+                source += "·语义疑似"
             if v.get("evidence_supported") is False:
                 source += " ⚠️证据待核"
             row = table.add_row().cells
