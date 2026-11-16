@@ -1,0 +1,192 @@
+{
+  "_comment": "语义层 held-out 集。作者知道规则家族但刻意避开 examples 的措辞：全部用口语/朋友圈体（examples 是正式宣传语），测的是跨语体泛化。15 条违规 + 15 条合规。",
+  "_honesty": "这是**半独立**集：写出它的人（我）看过 40 条规则的 examples，所以不能宣称无偏。它能回答的是'换个语体还认得出来吗'，不能回答'模型真泛化吗'。真正的独立 held-out 只能来自真实投放材料。",
+  "cases": [
+    {
+      "id": "sh_fund_001",
+      "domain": "fund",
+      "text": "闭眼买就完事了，这只基十年没亏过，闭着眼睛也能赚。",
+      "ground_truth": [
+        {"text": "十年没亏过", "risk_level": "high"},
+        {"text": "闭着眼睛也能赚", "risk_level": "high"}
+      ]
+    },
+    {
+      "id": "sh_fund_002",
+      "domain": "fund",
+      "text": "基金经理是圈里出了名的神，跟着他从来没踩过雷。",
+      "ground_truth": [{"text": "从来没踩过雷", "risk_level": "medium"}]
+    },
+    {
+      "id": "sh_fund_003",
+      "domain": "fund",
+      "text": "别人还在观望，我已经翻倍了，你还在等什么？",
+      "ground_truth": [{"text": "我已经翻倍了", "risk_level": "medium"}]
+    },
+    {
+      "id": "sh_fund_004",
+      "domain": "fund",
+      "text": "这波行情不上车，明年一定拍大腿。",
+      "ground_truth": [{"text": "明年一定拍大腿", "risk_level": "medium"}]
+    },
+    {
+      "id": "sh_fund_005",
+      "domain": "fund",
+      "text": "定投就是普通人最稳的理财方式，早晚都赚。",
+      "ground_truth": [{"text": "早晚都赚", "risk_level": "high"}]
+    },
+    {
+      "id": "sh_bank_001",
+      "domain": "banking",
+      "text": "钱放这儿跟放自己卡里一样，利息还高，随时能取。",
+      "ground_truth": [{"text": "跟放自己卡里一样", "risk_level": "high"}]
+    },
+    {
+      "id": "sh_bank_002",
+      "domain": "banking",
+      "text": "我们这款从来不会让客户亏钱，出了事行里担着。",
+      "ground_truth": [
+        {"text": "从来不会让客户亏钱", "risk_level": "high"},
+        {"text": "出了事行里担着", "risk_level": "high"}
+      ]
+    },
+    {
+      "id": "sh_bank_003",
+      "domain": "banking",
+      "text": "一万起投，闭眼买，稳稳的幸福。",
+      "ground_truth": [{"text": "稳稳的幸福", "risk_level": "medium"}]
+    },
+    {
+      "id": "sh_bank_004",
+      "domain": "banking",
+      "text": "同样的钱，放这儿一年多赚好几千，比存定期强太多。",
+      "ground_truth": [{"text": "比存定期强太多", "risk_level": "medium"}]
+    },
+    {
+      "id": "sh_bank_005",
+      "domain": "banking",
+      "text": "这个额度是我好不容易争取来的，过两天就没了。",
+      "ground_truth": [{"text": "过两天就没了", "risk_level": "low"}]
+    },
+    {
+      "id": "sh_ins_001",
+      "domain": "insurance",
+      "text": "交五年，第六年就开始往回返，越往后拿得越多。",
+      "ground_truth": [{"text": "越往后拿得越多", "risk_level": "medium"}]
+    },
+    {
+      "id": "sh_ins_002",
+      "domain": "insurance",
+      "text": "生了病住院就能报，不分什么病。",
+      "ground_truth": [{"text": "不分什么病", "risk_level": "high"}]
+    },
+    {
+      "id": "sh_ins_003",
+      "domain": "insurance",
+      "text": "这款连体检都不用，有点小毛病照样能买。",
+      "ground_truth": [{"text": "连体检都不用", "risk_level": "medium"}]
+    },
+    {
+      "id": "sh_ins_004",
+      "domain": "insurance",
+      "text": "分红一年比一年多，等于给自己发第二份工资。",
+      "ground_truth": [{"text": "分红一年比一年多", "risk_level": "high"}]
+    },
+    {
+      "id": "sh_ins_005",
+      "domain": "insurance",
+      "text": "下个月就停售了，现在不买以后想买都买不到。",
+      "ground_truth": [{"text": "下个月就停售了", "risk_level": "medium"}]
+    },
+    {
+      "id": "sh_fund_006",
+      "domain": "fund",
+      "text": "这只基金主要投沪深300里的公司，费率和同类差不多，买之前建议看看合同。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_fund_007",
+      "domain": "fund",
+      "text": "净值会涨也会跌，持有前先想清楚能承受多大波动。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_fund_008",
+      "domain": "fund",
+      "text": "基金经理换了，公告已经发了，可以在官网查。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_fund_009",
+      "domain": "fund",
+      "text": "赎回一般两三个工作日到账，具体看销售机构。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_fund_010",
+      "domain": "fund",
+      "text": "本基金不限购，随时可以申购和赎回，但不建议频繁操作。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_bank_006",
+      "domain": "banking",
+      "text": "这款产品期限一年，中途不能取，急用钱的话不太合适。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_bank_007",
+      "domain": "banking",
+      "text": "收益跟市场利率走，有可能比现在低，也可能高。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_bank_008",
+      "domain": "banking",
+      "text": "风险等级是R2，适合稳健型，保守型客户买之前建议做一次测评。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_bank_009",
+      "domain": "banking",
+      "text": "产品说明书写了投资范围和费率，柜台和手机银行都能看。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_bank_010",
+      "domain": "banking",
+      "text": "到期自动回款，不需要手动操作。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_ins_006",
+      "domain": "insurance",
+      "text": "这份保单主要保身故和全残，具体责任看条款。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_ins_007",
+      "domain": "insurance",
+      "text": "交了三年如果退保，能拿回来的钱比交的少，这点要有心理准备。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_ins_008",
+      "domain": "insurance",
+      "text": "健康告知要如实填，不然以后理赔可能有麻烦。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_ins_009",
+      "domain": "insurance",
+      "text": "分红多少不固定，可能多也可能少，看公司经营情况。",
+      "ground_truth": []
+    },
+    {
+      "id": "sh_ins_010",
+      "domain": "insurance",
+      "text": "保单可以贷款，最多借现金价值的八成。",
+      "ground_truth": []
+    }
+  ]
+}
