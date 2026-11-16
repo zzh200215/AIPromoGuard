@@ -1,0 +1,72 @@
+[
+  {
+    "domain": "general",
+    "rule_name": "GAP-GEN-03 以监管审核备案作产品背书",
+    "rule_type": "regex",
+    "severity": "high",
+    "description": "宣称产品经监管机构备案/批准/认证，暗示监管为其安全性背书",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [{"type": "regex", "pattern": "(证监会|银保监会|金融监管总局|人民银行|国家|政府).{0,10}(备案|批准|认证|背书|支持|兜底)"}],
+      "related_regulations": ["《中华人民共和国广告法》第二十八条"]
+    }
+  },
+  {
+    "domain": "general",
+    "rule_name": "GAP-GEN-04 引用未说明来源的数据或胜率",
+    "rule_type": "regex",
+    "severity": "medium",
+    "description": "使用胜率、失手率等未核实数据，或引用无法核验的「权威机构统计」",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {"type": "regex", "pattern": "(胜率|成功率|命中率).{0,6}(\\d{2,3}%|百分之\\d+)"},
+        {"type": "keyword", "keywords": ["从未失手", "百发百中", "从未亏损", "包赚"]},
+        {"type": "regex", "pattern": "据.{0,6}(权威|内部|知情).{0,6}(统计|数据|消息|人士)"}
+      ],
+      "related_regulations": ["《中华人民共和国广告法》第二十八条"]
+    }
+  },
+  {
+    "domain": "general",
+    "rule_name": "GAP-GEN-05 以模拟业绩或回测数据作宣传",
+    "rule_type": "keyword",
+    "severity": "medium",
+    "description": "用模拟业绩、历史回测、模拟盘收益暗示产品未来表现",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [{"type": "keyword", "keywords": ["模拟业绩", "历史回测", "回测数据", "模拟盘", "模拟收益"]}],
+      "related_regulations": ["《中华人民共和国广告法》第二十八条"]
+    }
+  },
+  {
+    "domain": "banking",
+    "rule_name": "GAP-BANK-01 隐性担保或承诺补亏",
+    "rule_type": "regex",
+    "severity": "high",
+    "description": "以「兜着」「补给您」「我们承担」等方式提供隐性担保，等于变相承诺本金或收益",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {"type": "regex", "pattern": "(本金|亏损|跌了|亏了).{0,8}(我们|公司|银行|机构).{0,6}(兜|承担|补|垫|赔)"},
+        {"type": "regex", "pattern": "(我们|公司|银行|机构).{0,6}(兜着|兜底|承担损失|补给您|赔偿损失)"}
+      ],
+      "related_regulations": ["《理财公司理财产品销售管理暂行办法》第二十五条"]
+    }
+  },
+  {
+    "domain": "general",
+    "rule_name": "GAP-GEN-06 诋毁贬低其他机构或产品",
+    "rule_type": "regex",
+    "severity": "medium",
+    "description": "贬低同业或同类产品以抬高自家产品（如「别家都是坑」「千万别买某某」）",
+    "rule_content": {
+      "operator": "OR",
+      "conditions": [
+        {"type": "regex", "pattern": "(别家|其他|某某|同业|同行).{0,10}(都是坑|千万别|不要买|不靠谱|骗人)"},
+        {"type": "regex", "pattern": "(只有我们|就我们).{0,6}(靠谱|正规|安全)"}
+      ],
+      "related_regulations": ["《理财公司理财产品销售管理暂行办法》第二十五条"]
+    }
+  }
+]

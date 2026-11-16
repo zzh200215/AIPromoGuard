@@ -1,4 +1,4 @@
-"""初始化测试数据库 fcr_test：建库 + 建表 + 灌基础种子（幂等）。
+﻿"""初始化测试数据库 fcr_test：建库 + 建表 + 灌基础种子（幂等）。
 
 用途：tests/conftest.py 把全部测试流量切到 fcr_test（根治 2026-10-13
 "测试污染真库"问题）。首次跑测试前执行一次；之后测试的写删都落在
@@ -36,6 +36,7 @@ _SEEDERS = [
     "scripts/init_data/import_rules.py --json scripts/init_data/rules_disclosure.json",
     "scripts/init_data/import_rules.py --json scripts/init_data/rules_semantic.json",
     "scripts/init_data/import_rules.py --json scripts/init_data/rules_gap_fill.json",
+    "scripts/init_data/import_rules.py --json scripts/init_data/rules_gap_fill2.json",
     "scripts/init_data/import_penalty_cases.py",
     "scripts/init_data/init_admin.py",
 ]

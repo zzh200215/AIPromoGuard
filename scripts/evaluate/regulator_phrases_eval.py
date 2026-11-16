@@ -39,9 +39,12 @@ def _load_rules() -> list:
 
 def main() -> None:
     write = "--write" in sys.argv
-    data = json.loads(
-        (ROOT / "scripts/evaluate/regulator_phrases.json").read_text(encoding="utf-8")
+    path = ROOT / "scripts/evaluate" / (
+        sys.argv[sys.argv.index("--file") + 1]
+        if "--file" in sys.argv
+        else "regulator_phrases.json"
     )
+    data = json.loads(path.read_text(encoding="utf-8"))
     phrases = data["phrases"]
     rules = _load_rules()
 
@@ -53,8 +56,8 @@ def main() -> None:
             {
                 "id": p["id"],
                 "text": p["text"],
-                "category": p["category"],
-                "rule_ref": p["rule_ref"],
+                "category": p.get("category") or p.get("family") or "-",
+                "rule_ref": p.get("rule_ref"),
                 "detected": bool(hits),
                 "hits": [h.rule_name[:26] for h in hits][:3],
             }
