@@ -318,6 +318,66 @@
       "date": "2026-02",
       "source_url": "https://xueqiu.com/7437424816/375402091",
       "verified": "quote_from_search"
+    },
+    {
+      "id": "hubei_wx_2020_a",
+      "text": "仅售十天，今天不给，更待何时",
+      "domain": "insurance",
+      "scope": "in_scope",
+      "product": "微信朋友圈保险营销",
+      "violation_type": "以不真实信息欺骗投保人/限时催单",
+      "regulation": "《中华人民共和国保险法》第一百一十六条第一项",
+      "issuer": "湖北某寿险公司从业人员",
+      "doc_no": "",
+      "org": "湖北银保监局",
+      "date": "2020-01",
+      "source_url": "http://hbrb.hebnews.cn/pc/paper/att/202008/06/998f4df2-8880-4719-8b93-c0164054c5c6.pdf",
+      "verified": "quote_from_search"
+    },
+    {
+      "id": "hubei_wx_2020_b",
+      "text": "20家公司重疾保险费比较，真是不比不知道，比比谁更优，一目了然。",
+      "domain": "insurance",
+      "scope": "in_scope",
+      "product": "微信朋友圈保险营销",
+      "violation_type": "将本公司产品与其他公司片面对比",
+      "regulation": "《中华人民共和国保险法》第一百一十六条第一项",
+      "issuer": "湖北某寿险公司从业人员",
+      "doc_no": "",
+      "org": "湖北银保监局",
+      "date": "2020-01",
+      "source_url": "http://hbrb.hebnews.cn/pc/paper/att/202008/06/998f4df2-8880-4719-8b93-c0164054c5c6.pdf",
+      "verified": "quote_from_search"
+    },
+    {
+      "id": "hubei_wx_2020_c",
+      "text": "节省一半的钱买更全面的保障。",
+      "domain": "insurance",
+      "scope": "in_scope",
+      "product": "微信朋友圈保险营销",
+      "violation_type": "片面对比、夸大保障",
+      "regulation": "《中华人民共和国保险法》第一百一十六条第一项",
+      "issuer": "湖北某寿险公司从业人员",
+      "doc_no": "",
+      "org": "湖北银保监局",
+      "date": "2020-01",
+      "source_url": "http://hbrb.hebnews.cn/pc/paper/att/202008/06/998f4df2-8880-4719-8b93-c0164054c5c6.pdf",
+      "verified": "quote_from_search"
+    },
+    {
+      "id": "hubei_wx_2020_d",
+      "text": "凡2月15日前投保的朋友，赠送某某挂币。",
+      "domain": "insurance",
+      "scope": "in_scope",
+      "product": "微信朋友圈保险营销",
+      "violation_type": "承诺给予合同约定以外利益",
+      "regulation": "《中华人民共和国保险法》第一百一十六条第四项",
+      "issuer": "湖北某寿险公司从业人员",
+      "doc_no": "",
+      "org": "湖北银保监局",
+      "date": "2020-01",
+      "source_url": "http://hbrb.hebnews.cn/pc/paper/att/202008/06/998f4df2-8880-4719-8b93-c0164054c5c6.pdf",
+      "verified": "quote_from_search"
     }
   ]
 }
