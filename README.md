@@ -3,7 +3,7 @@
 [![ci](https://github.com/zzh200215/AIPromoGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/zzh200215/AIPromoGuard/actions/workflows/ci.yml)
 [![eval-gate](https://github.com/zzh200215/AIPromoGuard/actions/workflows/eval-gate.yml/badge.svg)](https://github.com/zzh200215/AIPromoGuard/actions/workflows/eval-gate.yml)
 
-> **TL;DR (EN)**: A production-grade marketing-material compliance review platform for Chinese banking / fund / insurance products — dual-engine review (deterministic rule engine + LLM semantic engine, trust-tier fusion), LangGraph multi-agent workflow with `interrupt()` human-in-the-loop and MySQL checkpointing, and a **two-track evaluation discipline** (synthetic regression gate vs. clean held-out generalization) that is fully reproducible offline with zero LLM calls. 882 backend + 131 frontend tests in CI; every headline metric is traceable to [`data/eval/metrics.json`](data/eval/metrics.json) (commit + date + n + metric definition).
+> **TL;DR (EN)**: A production-grade marketing-material compliance review platform for Chinese banking / fund / insurance products — dual-engine review (deterministic rule engine + LLM semantic engine, trust-tier fusion), LangGraph multi-agent workflow with `interrupt()` human-in-the-loop and MySQL checkpointing, and a **two-track evaluation discipline** (synthetic regression gate vs. clean held-out generalization) that is fully reproducible offline with zero LLM calls. 892 backend + 131 frontend tests in CI; every headline metric is traceable to [`data/eval/metrics.json`](data/eval/metrics.json) (commit + date + n + metric definition).
 
 面向持牌金融机构（银行 / 基金 / 保险）的营销材料合规审查平台：产品海报、宣传册、产品说明书、公众号文章、官网与 App 页面、短视频脚本、销售话术在发布前由系统统一审查。六个审查维度——**禁止性表述 / 限制性表述 / 披露完整性 / 适当性匹配 / 证据核验（引用幻觉拦截）/ 敏感信息（PII 泄露检测）**——输出带**违规定位 / 风险等级 / 法规依据（文号 · 条款 · 发布/生效日期）/ 修改建议 / 历史处罚案例佐证**的结构化审查报告。
 
@@ -248,7 +248,7 @@ frontend/                # Vue3 前端（任务/知识库/图谱/影响中心/�
 
 ## 质量保障
 
-- **单元 + 集成测试**：882 个用例（后端，2026-11-28 `pytest --collect-only` 实测；另前端 131 个 Vitest 用例，已进 CI）（规则引擎 / LangGraph 工作流与人工复核 / 领域路由 / LLM 输出校验与工具查证 / 检索融合 / 爬虫解析 / API 层 / MCP stdio 协议级集成 / 影响中心全链路与整改复测闭环 / MySQL checkpointer 原语与跨重启恢复 / 孤儿任务自愈），`pytest tests/ --basetemp=.pytest-tmp`
+- **单元 + 集成测试**：892 个用例（后端，2026-11-28 `pytest --collect-only` 实测；另前端 131 个 Vitest 用例，已进 CI）（规则引擎 / LangGraph 工作流与人工复核 / 领域路由 / LLM 输出校验与工具查证 / 检索融合 / 爬虫解析 / API 层 / MCP stdio 协议级集成 / 影响中心全链路与整改复测闭环 / MySQL checkpointer 原语与跨重启恢复 / 孤儿任务自愈），`pytest tests/ --basetemp=.pytest-tmp`
 - **CI（GitHub Actions）**：ruff 静态检查 + 全量测试（MySQL service + **六文件规则种子**，与本地开发库同构）+ 前端 Vitest（131 用例）+ 生产构建；另有独立的规则引擎指标门禁 workflow（跌破召回/检出误报占比阈值即红）
 - **评估门禁**：独立于单测的准确率评估（精确字符级 span 匹配），`--min-recall/--max-fpr` 退出码可接 CI
 - **Prompt 注册表**：9 个系统 prompt 集中于 `configs/prompts/registry.yaml`（version + changelog 纪律由 CI 结构门禁 `test_prompt_registry.py` 强制，锚点防截断、调用方接线一致性防绕过），`llm_scan` 的 stage_log 记录 `review@版本号`——LLM 行为变更可溯源到具体 prompt 版本；LLM 引擎语义回归由 `llm-eval` workflow（held-out 变体集 + 指标门禁，配置 `DASHSCOPE_API_KEY` secret 后自动可用）守住
@@ -284,6 +284,8 @@ frontend/                # Vue3 前端（任务/知识库/图谱/影响中心/�
 ## 文档
 
 - [docs/evaluation.md](docs/evaluation.md) — 评估方法论、指标口径、门禁与数据卫生记录
-- [docs/agents.md](docs/agents.md) — Agent 与组件合约（职责边界 / 输入输出 Schema / 交接与降级 / 指标）
+- [docs/agents.md](docs/agents.md) — Agent 与组件合约（职责边界 / 输入输出 Schema / 交接与降级 / 指标）+ 可靠性验证（测试分层与故障场景映射）
 - [docs/benchmark.md](docs/benchmark.md) — 效果基准报告（引擎对照实验 / 复核漏斗 / 复现命令）
+- [docs/performance.md](docs/performance.md) — 性能剖析一页纸（内核 vs LLM 两量级 / 诊断方法 / 压测红利）
+- [docs/annotation-guide.md](docs/annotation-guide.md) — 人工标注规范（A 复核反馈集 / B 独立标注集 / reflow 回流动线）
 - [docs/mcp.md](docs/mcp.md) — MCP Server 接入指南（Claude Desktop / 自研客户端）

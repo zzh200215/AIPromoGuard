@@ -158,3 +158,36 @@ Schema、何时交接、失败与降级、是否允许自动通过、用什么�
 - **loose（内部预检）**：跳过人工复核关卡，自动确认阈值放宽 0.85→0.6（仍限 rule/hybrid 来源），草稿/培训材料快速预检少打扰。
 
 接线点：API TaskCreate.profile（非法值 400）→ review_service 按 profile 解析 HIL 走向与自动确认配置 → state.profile 进图（human_review 节点覆盖开关）→ 报告头部标注策略。
+
+## 九、可靠性验证：测试分层与故障场景映射（P0-7 卡③）
+
+回应两个高频追问——"882 个测试是不是 mock 堆出来的"、"LangGraph 跨重启到底恢复什么/重复执行有没有副作用"：
+不背总数字，直接给分层构成与逐场景测试名。**每个场景都有真实测试名，缺口当轮补齐并标注。**
+
+### 9.1 测试分层（892 后端用例，2026-11-28 `pytest --collect-only` 实测；前端 131 Vitest 独立 job）
+
+| 层 | 规模 | 判定依据 | CI 环境 |
+|---|---|---|---|
+| ① 纯离线打桩（mock LLM / mock DB） | 691（86 文件） | 无 skipif；LLM 一律 monkeypatch 打桩（触及 LLM 客户端的 179 用例无一真调）；mock DB = monkeypatch `SessionLocal`（96 用例） | `DASHSCOPE_API_KEY: ""`——CI 全量零外网 |
+| ② 真 MySQL | 195（36 文件） | `skipif not _db_ready()` 守卫，不是 mock 冒充 | CI 起 mysql:8.0 service + alembic 建库 + 六文件规则种子 + `init_test_db.py` 建 `fcr_test` 隔离库（防"skipif 假绿"） |
+| ③ 真向量库 / 图库 | Chroma 直接 3 + 检索类真库间接覆盖；Neo4j 按健康探测 skipif | fastembed bge-small-zh 本地推理；CI 跑测试前真建条款/案例向量索引 | 同上 + 可选 `--profile graph` |
+| ④ 真 LLM（pytest 内） | **0** | 刻意纪律：单测永不依赖外网 | 真 LLM 只在 `llm-eval.yml`（周评/手动，71 例全链路，阈值 0.95/0.05，`LLM_EVAL_ENABLED` 显式开关） |
+| ⑤ 端到端集成 | MCP stdio 1（真拉起 server 子进程走 JSON-RPC）+ staging 冒烟 4 断言（health/login/tasks/web 反代，`smoke_staging.py`） | 非 pytest 的独立冒烟脚本 | `staging-smoke.yml`（手动，真 build api+web） |
+| ⑥ 前端 | 131 Vitest | 独立 job | `ci.yml`（node 24） |
+
+> 纪律说明：分层不靠自定义 marker，靠 **skipif 守卫 + conftest 环境隔离**（`tests/conftest.py` 把库切到 `fcr_test`、autouse 重置配额熔断器；`tests/unit/conftest.py` 把先例向量隔离到 tmp Chroma）。skipif 在 CI 上恒为真跑（service 常在），本地缺件时诚实跳过——"跳过"可见，而不是假绿。
+
+### 9.2 LangGraph 故障场景 → 测试映射
+
+| 场景 | 行为合约 | 测试 |
+|---|---|---|
+| interrupt 保存 | 人工复核关卡 interrupt()，checkpoint 落 MySQL（`langgraph_checkpoints` 表）跨进程存活 | `test_checkpoint_saver.py::test_interrupt_recovery_across_restart`（进程 A/B 双图仅凭 thread_id 找回中断点）+ 同文件 saver 原语 5 例；图级行为 `test_human_review.py` |
+| 跨重启恢复 | API/worker 重启后 awaiting_review 从 checkpoint 续跑 risk_assess→report；孤儿 running 任务启动自愈 | `test_orphan_recovery.py::test_recover_interrupted_to_awaiting_review` / `test_recover_running_without_checkpoint` / `test_recover_skipped_when_celery_online` |
+| 重复执行防护 | 终态护栏：completed 不重跑（2026-10-24 Docker 崩溃重投事故的直接回归测试）；pending/failed 复位可重跑 | `test_queue.py::test_execute_review_skips_completed_task` / `test_execute_review_runs_non_terminal` |
+| LLM 超时 / 熔断 / 降级 | 超时类（非 429）不重试直接走 fallback 链；连续配额失败熔断、成功复位；节点级无 key / 块级失败降级空 findings 不崩 | `test_llm_client.py::test_non_rate_limit_error_not_retried` / `test_quota_breaker_opens_after_threshold` / `test_quota_breaker_resets_on_success` / `test_acomplete_falls_back_to_next_model` / `test_rate_limit_retry_*`；`test_llm_scan.py::test_llm_scan_degrades_without_key` / `test_llm_scan_single_block_failure_degrades` |
+| 工具失败 | 工具无结果时 unsupported 照判（不静默放行）；工具条款并入证据集并与初始召回去重；Copilot 工具循环超预算回退 plain | `test_tool_evidence.py::test_without_tool_articles_unsupported_still_flags` / `test_tool_articles_deduped_against_initial_recall`；`test_copilot_tools.py::test_tool_loop_budget_falls_back_plain` |
+| 并行 reducer | rule_scan ∥ llm_scan 产出经 reducer 合并：`llm_usage` 数值累加 + model 补写；`stage_log` 按节点键合并 | `test_cost_attribution.py::test_merge_llm_usage_*` / `test_merge_stage_logs_*`（2026-11-28 补直接单测）；e2e `test_workflow.py::test_graph_end_to_end`、`test_stage_sink.py::test_persist_stage_emits_merge_statement` |
+| 单分支失败保留他分支结果 | 韧性放在**节点内**：llm_scan 单块失败跳过续扫、全失败降级空结果——分支不向外抛异常，他分支与融合不受影响；节点级意外异常令 superstep 失败，靠 checkpoint 重试 + 终态护栏兜底（LangGraph fail-fast 语义，恢复而非吞错） | `test_llm_scan.py::test_llm_scan_single_block_failure_degrades`（块级降级）+ 恢复侧 `test_checkpoint_saver` / 终态护栏 `test_queue.py` |
+| MySQL 不可用降级 | checkpointer 构造失败 → 回退 `InMemorySaver`（仅进程内，边界明示）；此时 HIL 任务强制线程池执行（保证 resume 发生在同进程） | `test_runtime_saver.py::test_build_saver_falls_back_to_inmemory_when_mysql_unavailable` / `test_start_review_forces_thread_pool_when_saver_not_persistent` / `test_start_review_enqueues_celery_when_saver_persistent`（对照：持久时正常入队）——2026-11-28 补缺口断言 |
+
+> 缺口处理记录（2026-11-28，卡③验收"每场景有测试名或缺口已补"）：Mapping 前六行均有既有测试；"MySQL 不可用降级"与 `stage_log` reducer 此前**无测试**（生产代码 `runtime._build_saver` / `review_service.start_review:188` HIL 守卫存在但裸奔）——本轮新增 `test_runtime_saver.py` 4 例 + `test_merge_stage_logs_*` 2 例补齐，总数 882→892。
