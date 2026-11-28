@@ -13,6 +13,7 @@
 import re
 from collections import Counter
 
+from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from src.infrastructure.embedding import get_embedder
@@ -145,48 +146,78 @@ def search_keyword(db: Session, query: str, domain: list[str] | None, top_k: int
 
     短查询（用户检索框）按整词子串匹配；长文本（审查工作流传入的文档片段）
     自动抽取关键词后按逐关键词命中数计分。
+
+    P1-1（2026-11-28）：原实现 `.all()` 物化全表（2954 条款 × 2 个 ORM 实体，
+    实测 58-97ms/次，随语料线性放大——混合检索 p50 从 809 条款时代 44ms
+    涨到 2954 条款 130ms）。改为 DB 侧预筛 + 列投影：
+    - ci-INSTR 命中候选预筛（大小写不敏感匹配是 Python 区分大小写 `in`
+      的超集，不会漏筛；INSTR 无 LIKE 通配符歧义）；
+    - 精确计分仍由下方 Python 逐词完成——打分口径/返回结构不变，
+      仅物化行数从全表降到候选集；
+    - ORDER BY (regulation_id, article_id) 复刻原全表枚举顺序
+      （regulations PK 扫 × articles ref 索引序），并列分排序不漂移。
     """
     keywords = _extract_keywords(query) if len(query) > _LONG_QUERY_CHARS else [query]
+    if not keywords:
+        return []
     rows = (
-        db.query(Article, Regulation)
+        db.query(
+            Article.id,
+            Article.content,
+            Article.article_no,
+            Regulation.id,
+            Regulation.regulation_name,
+            Regulation.status,
+        )
         .join(Regulation, Article.regulation_id == Regulation.id)
-        .all()
+        .filter(Regulation.status != "deprecated")  # 废止/演示数据不进召回，与语义通道同口径
+        .filter(
+            or_(
+                *[
+                    or_(
+                        func.instr(Article.content, kw) > 0,
+                        func.instr(Regulation.regulation_name, kw) > 0,
+                        func.instr(Article.article_no, kw) > 0,
+                    )
+                    for kw in keywords
+                ]
+            )
+        )
+        .order_by(Regulation.id, Article.id)
     )
-    scored: list[tuple[float, Article, Regulation, str]] = []
-    for article, regulation in rows:
-        if domain and regulation.domain not in domain:
-            continue
-        if regulation.status == "deprecated":  # 废止/演示数据不进召回，与语义通道同口径
-            continue
+    if domain:
+        rows = rows.filter(Regulation.domain.in_(domain))
+    scored: list[tuple[float, int, int, str, str, str, str]] = []
+    for aid, content, article_no, rid, reg_name, status in rows.all():
         score = 0.0
         first_hit = ""
         for kw in keywords:
-            if kw in article.content:
+            if kw in content:
                 score += 1.0
                 first_hit = first_hit or kw
-            if kw in regulation.regulation_name:
+            if kw in reg_name:
                 score += 0.6
-            if kw in (article.article_no or ""):
+            if kw in (article_no or ""):
                 score += 0.3
         if score == 0:
             continue
-        if regulation.status == "effective":
+        if status == "effective":
             score += 0.1
-        scored.append((score, article, regulation, first_hit))
+        scored.append((score, aid, rid, content, article_no, reg_name, first_hit))
     scored.sort(key=lambda item: -item[0])
 
     return [
         {
-            "article_id": article.id,
-            "regulation_id": regulation.id,
-            "regulation_name": regulation.regulation_name,
-            "article_no": article.article_no or "",
-            "content": article.content,
-            "status": regulation.status,
+            "article_id": aid,
+            "regulation_id": rid,
+            "regulation_name": reg_name,
+            "article_no": article_no or "",
+            "content": content,
+            "status": status,
             "score": score,
-            "highlight": _highlight(article.content, first_hit or query[:_LONG_QUERY_CHARS]),
+            "highlight": _highlight(content, first_hit or query[:_LONG_QUERY_CHARS]),
         }
-        for score, article, regulation, first_hit in scored[:top_k]
+        for score, aid, rid, content, article_no, reg_name, first_hit in scored[:top_k]
     ]
 
 
