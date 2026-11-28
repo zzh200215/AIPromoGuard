@@ -2,7 +2,7 @@
 
 import pytest
 from sqlalchemy import text
-from src.core.agents.state import _merge_llm_usage
+from src.core.agents.state import _merge_llm_usage, _merge_stage_logs
 from src.core.llm.pricing import estimate_cost, resolve_price
 from src.core.report.generator import build_report
 from src.core.report.markdown import render_markdown
@@ -33,6 +33,29 @@ def test_merge_llm_usage_none_and_empty():
     merged = _merge_llm_usage({"total_tokens": 30, "calls": 1}, {"model": "qwen-flash"})
     assert merged["model"] == "qwen-flash"
     assert merged["total_tokens"] == 30
+
+
+# ---------- stage_log reducer（state.py，P0-7 卡③缺口补齐：此前无直接单测） ----------
+
+
+def test_merge_stage_logs_merges_parallel_branches():
+    """并行分支（rule_scan ∥ llm_scan）各自写 stage_log，reducer 按节点键合并去重。"""
+    a = {"rule_scan": {"status": "done", "elapsed_ms": 12}}
+    b = {"llm_scan": {"status": "done", "elapsed_ms": 340}}
+    merged = _merge_stage_logs(a, b)
+    assert set(merged) == {"rule_scan", "llm_scan"}
+    assert merged["rule_scan"]["elapsed_ms"] == 12
+    assert merged["llm_scan"]["elapsed_ms"] == 340
+
+
+def test_merge_stage_logs_none_and_last_write_wins():
+    assert _merge_stage_logs(None, None) == {}
+    assert _merge_stage_logs(None, {"a": 1}) == {"a": 1}
+    assert _merge_stage_logs({"a": 1}, None) == {"a": 1}
+    # 同名键（同一节点被重跑/两分支写同名键）：后者覆盖——reducer 的确定性语义
+    assert _merge_stage_logs({"a": {"elapsed_ms": 1}}, {"a": {"elapsed_ms": 2}}) == {
+        "a": {"elapsed_ms": 2}
+    }
 
 
 # ---------- 牌价预估（pricing.py） ----------
