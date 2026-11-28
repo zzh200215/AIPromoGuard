@@ -30,6 +30,25 @@ def _isolated_precedent_vectors(tmp_path, monkeypatch):
     monkeypatch.setattr(pm, "get_vector_store", lambda: store)
 
 
+@pytest.fixture(autouse=True)
+def _no_real_llm(monkeypatch):
+    """全测试套密闭纪律（docs/agents.md §九：pytest 内真 LLM = 0）的强制执行点。
+
+    消费点 get_llm 一律打桩为 None（各节点自带无 LLM 降级路径）。此前个别
+    未自带桩的 E2E 用例（对比审查全流程等）在本地 .env 配有效 key 时会打出
+    真实网关调用——失效 key 时代靠 401 秒降级"伪装密闭"，2026-11-28 换新 key
+    后 429 退避把轮询窗口拖超才暴露。fixture 先于用例内 monkeypatch 执行，
+    需要特定桩行为的用例（test_llm_client 等）自行覆盖即可。
+    """
+    for mod_name in (
+        "src.core.agents.nodes.llm_scan",
+        "src.core.agents.nodes.regulation_match",
+        "src.core.agents.nodes.verify",
+        "src.core.impact.mining",
+    ):
+        monkeypatch.setattr(f"{mod_name}.get_llm", lambda: None)
+
+
 @pytest.fixture()
 def isolated_materials():
     """影响分析类测试隔离：临时归档既有在用材料台账，结束后恢复。

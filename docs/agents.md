@@ -168,7 +168,7 @@ Schema、何时交接、失败与降级、是否允许自动通过、用什么�
 
 | 层 | 规模 | 判定依据 | CI 环境 |
 |---|---|---|---|
-| ① 纯离线打桩（mock LLM / mock DB） | 691（86 文件） | 无 skipif；LLM 一律 monkeypatch 打桩（触及 LLM 客户端的 179 用例无一真调）；mock DB = monkeypatch `SessionLocal`（96 用例） | `DASHSCOPE_API_KEY: ""`——CI 全量零外网 |
+| ① 纯离线打桩（mock LLM / mock DB） | 691（86 文件） | 无 skipif；LLM 一律 monkeypatch 打桩（触及 LLM 客户端的 179 用例无一真调），autouse `_no_real_llm` 套件级兜底强制（2026-11-28：换有效 key 后发现对比审查 E2E 曾靠失效 key 的 401 伪装密闭、429 拖垮轮询——已根治）；mock DB = monkeypatch `SessionLocal`（96 用例） | `DASHSCOPE_API_KEY: ""`——CI 全量零外网 |
 | ② 真 MySQL | 195（36 文件） | `skipif not _db_ready()` 守卫，不是 mock 冒充 | CI 起 mysql:8.0 service + alembic 建库 + 六文件规则种子 + `init_test_db.py` 建 `fcr_test` 隔离库（防"skipif 假绿"） |
 | ③ 真向量库 / 图库 | Chroma 直接 3 + 检索类真库间接覆盖；Neo4j 按健康探测 skipif | fastembed bge-small-zh 本地推理；CI 跑测试前真建条款/案例向量索引 | 同上 + 可选 `--profile graph` |
 | ④ 真 LLM（pytest 内） | **0** | 刻意纪律：单测永不依赖外网 | 真 LLM 只在 `llm-eval.yml`（周评/手动，71 例全链路，阈值 0.95/0.05，`LLM_EVAL_ENABLED` 显式开关） |
