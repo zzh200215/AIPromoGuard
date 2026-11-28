@@ -28,20 +28,21 @@
   含否定语境负面案例。人工标注的回归基线，rule 引擎当前 **100% 召回 / 0% 误报**。
   ⚠️ 口径澄清：该集与 rules.json 的 50 条规则存在构造对应关系（每条规则都有对应标注案例），
   **本质是回归测试集**（防规则改动退化），不是泛化能力评估——泛化请看下面的变体集。
-- **真实标注集机制** `scripts/evaluate/export_labels.py`：把真实人工复核
-  （`confirmed_by>0`，排除系统自动确认）导出为 `real_cases.json`（同格式）。
-  > **退役说明（P0-1，2026-11-28）**：真实标注回流已统一走 **`reflow_labels.py`**
-  > （水位增量 + 指纹去重 + 混合任务拆正负，`registry.json` 单一事实源，产出
-  > `full_cases.json` + `gate_cases.json` 双门禁，已接 eval-gate.yml）。export_labels.py
-  > 保留但不再推荐（一次性全量导出，无增量/去重）。
-  随真实使用增长——"合成样本 → 真实标注集"的迁移路径：
-  ```
-  python scripts/evaluate/export_labels.py
-  python scripts/evaluate/evaluate.py --engine rule --cases scripts/evaluate/real_cases.json
-  ```
-  口径：全 confirmed 任务 → 正例；全 false_positive 任务 → 负面案例（`ground_truth=[]`）；
-  混合任务跳过。自动排除 description 带测试标记（"测试人工复核"/"E2E"/"e2e"）的记录，
-  与数据清理口径一致。**人工合并进 eval_cases.json，不自动覆盖。**
+- **真实标注集机制**：真实人工复核的回流统一走 **`reflow_labels.py`**
+  （水位增量 + 指纹去重 + 混合任务拆正负，`registry.json` 单一事实源，产出
+  `full_cases.json` + `gate_cases.json` 双门禁，已接 eval-gate.yml），标注规范见
+  [annotation-guide.md](annotation-guide.md)。
+  > **退役说明（P0-1，2026-11-28；P0-6 复核收尾）**：旧机制 `export_labels.py` +
+  > `real_cases.json`（一次性全量导出、无增量/去重、混合任务整份跳过）**已退役**——
+  > `real_cases.json` 现为空壳仅存档，不再有脚本读它；export_labels.py 保留文件但
+  > 不再推荐。旧迁移路径命令已删（避免照着跑出两套口径）。
+  > 回流的正确入口：
+  > ```
+  > python scripts/evaluate/reflow_labels.py            # DB 增量吸收 → registry 双产出 → 自跑门禁
+  > python scripts/evaluate/reflow_labels.py --seed-only  # 无 DB 时仅重投影合成种子
+  > ```
+  > CI 消费：`test_eval_gate.py` 检测到 `gate_cases.json` 存在即优先用它跑门禁
+  > （合成基准 `eval_cases.json` 作为回退），**提交回流产物即自动接入 CI 门禁**。
 
 ## 变体集（held-out 泛化评估，2026-08-16）
 > **归档注（P0-1，2026-11-28 二审修正）**：本节数字测于 **qwen-plus**（2026-08-16），系历史结果归档——
