@@ -7,6 +7,9 @@
 # review_service max_workers=1（任务串行）——峰值 1 个 LLM 请求。
 #
 # 可逆：删除本文件即回 compose 默认（无此环境变量 → settings 默认 2 次）。
+#
+# 另含 worker2 按模型分池拓扑（2026-10 批量跑批实战入库，P0-0）：默认不开
+# （独立 batch profile，常驻栈行为不变），见下方 worker2 段注释。
 services:
   api:
     environment:
@@ -24,6 +27,59 @@ services:
     command: ["celery", "-A", "src.infrastructure.queue.celery_app", "worker", "-l", "info", "-Q", "review_tasks", "-c", "1"]
     environment:
       LLM_RATE_LIMIT_RETRIES: "5"
+
+  # ── worker2：按模型分池第二池（2026-10 批量跑批实战拓扑入库，P0-0）──
+  # 背景：免费网关按「模型」独立限流（每模型 RPM≈3~5；账户级共享墙是其上限），
+  # 单 worker 串行只能打满 deepseek 池，glm 池闲置。第二个 worker 把主模型
+  # 换成 glm-5.2（LLM_MODEL 覆盖 settings.llm_model → src/core/llm/client.py），
+  # 两个 worker 各自串行、各撞各的 RPM 墙——实测吞吐 ×2（1.5 小时 3 份
+  # vs 串行 1.5 份，见 升级诊断与路线.md「配额墙」节）。
+  #
+  # 并发安全（审查路径）：
+  # - ChromaDB：审查任务对向量库只读（写仅发生在 API 侧人工确认 → 先例记忆），
+  #   不打破 celery_app.py「worker 独占执行」的写库约定；
+  # - MySQL/Redis：broker 天然多消费者安全，各进程独立连接池；
+  # - 每任务 stage 记录自动记下实际执行模型，混跑数据口径可溯。
+  #
+  # 可逆：默认不开（独立 batch profile，常驻栈行为与单 worker 完全一致）。
+  #   跑批启用：docker compose --profile queue --profile batch up -d worker beat worker2
+  #   收工回退：docker compose --profile batch rm -sf worker2
+  #   （或直接删除本段——worker2 不在主 compose 中，无残留。）
+  worker2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim}
+        PIP_MIRROR: ${PIP_MIRROR:-https://pypi.tuna.tsinghua.edu.cn/simple}
+        HF_ENDPOINT: ${HF_ENDPOINT:-https://hf-mirror.com}
+    image: financial-compliance-review-api:latest
+    container_name: fcr-worker2
+    restart: unless-stopped
+    profiles: ["batch"]
+    command: ["celery", "-A", "src.infrastructure.queue.celery_app", "worker", "-l", "info", "-Q", "review_tasks", "-c", "1"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_healthy   # 等 api 完成 alembic 迁移（worker 自身不跑迁移）
+    env_file: ../.env
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: 3306
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      EMBEDDING_CACHE_DIR: /app/.modelcache
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:-neo4j123}
+      LLM_MODEL: "glm-5.2"          # ← 分池核心：第二池模型（须同一网关可用）
+      LLM_RATE_LIMIT_RETRIES: "5"   # 与 worker1 同护栏（5 级指数退避）
+    volumes:
+      - ../configs:/app/configs:ro
+      - ../data:/app/data
 
   beat:
     image: financial-compliance-review-api:latest
