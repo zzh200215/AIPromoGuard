@@ -1,5 +1,10 @@
 # 金融营销材料智能合规审查与整改管理平台
 
+[![ci](https://github.com/zzh200215/AIPromoGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/zzh200215/AIPromoGuard/actions/workflows/ci.yml)
+[![eval-gate](https://github.com/zzh200215/AIPromoGuard/actions/workflows/eval-gate.yml/badge.svg)](https://github.com/zzh200215/AIPromoGuard/actions/workflows/eval-gate.yml)
+
+> **TL;DR (EN)**: A production-grade marketing-material compliance review platform for Chinese banking / fund / insurance products — dual-engine review (deterministic rule engine + LLM semantic engine, trust-tier fusion), LangGraph multi-agent workflow with `interrupt()` human-in-the-loop and MySQL checkpointing, and a **two-track evaluation discipline** (synthetic regression gate vs. clean held-out generalization) that is fully reproducible offline with zero LLM calls. 882 backend + 131 frontend tests in CI; every headline metric is traceable to [`data/eval/metrics.json`](data/eval/metrics.json) (commit + date + n + metric definition).
+
 面向持牌金融机构（银行 / 基金 / 保险）的营销材料合规审查平台：产品海报、宣传册、产品说明书、公众号文章、官网与 App 页面、短视频脚本、销售话术在发布前由系统统一审查。六个审查维度——**禁止性表述 / 限制性表述 / 披露完整性 / 适当性匹配 / 证据核验（引用幻觉拦截）/ 敏感信息（PII 泄露检测）**——输出带**违规定位 / 风险等级 / 法规依据（文号 · 条款 · 发布/生效日期）/ 修改建议 / 历史处罚案例佐证**的结构化审查报告。
 
 能力分三层组织：**核心层**——营销材料合规审查（双引擎 + 信任分级，见架构图）；**管理层**——人工复核 · 整改闭环 · 审查留痕（合规运营闭环）；**智能层**——Agentic RAG · 法规知识库 · 可溯源证据网络 · 规则数据飞轮 · 判定先例记忆。
@@ -10,19 +15,54 @@
 
 核心审查能力同时封装为**标准 MCP 工具**（`scan_text` / `search_regulations` / `review_text`，stdio 传输），Claude Desktop / 任意 MCP 客户端可直接调用，见 [docs/mcp.md](docs/mcp.md)。处罚案例库为**监管机构官方渠道抓取的真实罚单**（金监总局各监管局信息公开表 + 证监会行政处罚决定书，每条可溯源），见 `scripts/crawl/fetch_penalty_cases.py`。
 
-## 效果与指标口径
+## 效果与指标（单一源：[data/eval/metrics.json](data/eval/metrics.json)）
 
-> 指标分两套口径，刻意区分"没有回归"与"真的泛化"，详见 [docs/evaluation.md](docs/evaluation.md)；完整基准（引擎对照实验、人机协同漏斗与采纳率口径、复现命令）见 [docs/benchmark.md](docs/benchmark.md)。
+> 指标分两套口径，刻意区分"没有回归"与"真的泛化"——每个数字绑数据集 / n / 成色 / commit，逐条可在 metrics.json 追溯；完整基准见 [docs/benchmark.md](docs/benchmark.md)，口径细则见 [docs/evaluation.md](docs/evaluation.md)。
+> "检出误报占比" = FP/(TP+FP)（未命中任何标注点的检出 / 检出总数），**非经典 FPR = FP/(FP+TN)**——span 匹配口径无 TN 空间。
+> 泛化轨全部为**规则引擎 + 本地 fastembed（零 LLM）**：clone 后一条命令、离线秒级可复现。
 
-> 表中"检出误报占比" = FP/(TP+FP)（未命中任何标注点的检出 / 检出总数），**非经典 FPR = FP/(FP+TN)**——span 匹配口径无 TN 空间（口径注详见 docs/evaluation.md 门禁节）。
+| 轨道 | 指标 | 数值 | n | 成色 | 源报告 |
+|---|---|---|---|---|---|
+| 回归门禁轨 | 合成回归集（50 案 / 173 点，含缺失型）召回 | **100%**（检出误报占比 1.35%，gate 0.98 / 0.02） | 173 | regression | `regression_eval.json` |
+| 泛化轨 | 新规落地 #3 保险销售办法——**唯一干净 held-out，T16 基准** | **57.1%** | 14 | clean | `regulator_phrases_holdout3_eval.json` |
+| 泛化轨 | 跨语体语义 held-out（口语体）违规案命中 | **80%**（合规侧 0.2 误报/文档，命中全部来自语义规则） | 15+15 | partial | 840243c |
+| 泛化轨 | 真实罚单原文语料主口径（in_scope+adjacent） | **57.9%**（in_scope 单列 50%） | 19 | sample_in | `penalty_quotes_eval.json` |
+| 新规响应 | #1 网络营销办法 18 条（照缺口补四族后） | 94.4%（**纯样本内**；首日读数 66.7%） | 18 | sample_in | `regulator_phrases_eval.json` |
+| 新规响应 | #2 理财销售办法 12 条 | 91.7%（**部分污染**：两族看过基线后补） | 12 | partial | `regulator_phrases_holdout2_eval.json` |
+| 工程 | 结论引用可支撑率（2026-10-22 口径） | 95.2% | 166 | current | `citation_audit.json` |
+| 工程 | 规则条款级可追溯 / 法规级 | 98.0% / 100% | 144 | current | docs/W1-验证结论.md |
+| 工程 | 双 worker 吞吐（按模型分池，`--profile batch`） | ×2（1.5h 3 份 vs 串行 1.5 份） | — | current | 3e366da |
 
-| 评估集 | 引擎 | 召回率 | 检出误报占比 | 口径说明 |
-|---|---|---|---|---|
-| 回归基准集（50 案例 / 139 标注点） | 规则引擎 | 100.0% | 0.0% | **回归门禁**：与规则库有构造对应关系，防规则改动退化，非泛化证明 |
-| held-out 变体集（19 案例，保义改写绕开全部字面规则） | 规则引擎单独 | **0.0%** | 0.0% | 规则引擎的泛化边界：字面模式被改写后完全失效 |
-| 同上 | 全链路（规则+LLM） | **100.0%** | **0.0%** | LLM 引擎补回全部漏检（检出 100% 来自 llm 来源），合规负样本零误报 |
+## 评估方法论：为什么敢把 57.1% 放在门面上
 
-最后一行对照即双引擎架构的必要性实证：规则引擎认字面，LLM 补语义，披露白名单 prompt 保证补召回不引入误报。复现命令见 docs/evaluation.md。
+**双轨设计的动机**：合成回归集与规则库**构造对应**（每条规则都有对应标注案例）——它只能证明"没有退化"，不能证明泛化。泛化必须用系统从未见过的数据：监管处罚决定书逐字引用的违规语句、未编码进规则库的新规禁止条款、刻意绕开字面触发词的保义改写、口语化跨语体样本。
+
+**三阶梯纪律与过拟合的可见代价**：
+
+| 参考集 | 成色 | 补规则前 → 后 |
+|---|---|---|
+| #1 网络营销办法 18 条 | 补完即**纯样本内** | 66.7% → 94.4%（不再有泛化含义） |
+| #2 理财销售办法 12 条 | **部分污染**（两族看过基线后补） | 58.3% → 91.7% |
+| #3 保险销售办法 14 条 | **唯一干净 held-out** | 57.1%（本轮不补，动规则前须先造 #4） |
+
+**94.4% 与 57.1% 之间的 37 个百分点，就是"照着漏检补规则"的过拟合代价**——只报样本内 94.4% 会得出"新规落地能自动覆盖九成"的错误结论，换一部新规就掉到五成七。所以对外口径一律标成色（clean / partial / sample_in），且 #3 的 6 条漏检刻意不补：补完就没有干净参考集了。
+
+**撤回记录**：语义规则 var_* 召回曾报 71.4%（阈值 0.62）——该阈值在扩大的合规负样本上误报 39.8%，**主动撤回**，回落到 0.70 阈值下的 35.7%（span 口径），并沉淀标定纪律：负样本必须按"是否会被前置过滤器拦下"分开报，否则用 0 分母算精度（docs/W1-验证结论.md 结论 7）。
+
+**引用纪律**：任何召回数字必须同时给数据集、样本量、口径与成色；全部指标单源 [data/eval/metrics.json](data/eval/metrics.json)（每条绑 commit + 日期 + n + 源报告），重跑评估（各脚本 `--write`，零 LLM 离线秒级）后 `python scripts/evaluate/build_metrics.py --markdown` 即可再生成本表。
+
+<details>
+<summary><strong>历史归档（qwen-plus 时代，2026-08，未在当前模型重测）</strong></summary>
+
+| 基准 | 结果 | 绑定 |
+|---|---|---|
+| 19 案变体集（保义改写绕开全部字面规则） | 规则引擎 **0%** / 全链路 **100%**、检出误报占比 0%——双引擎必要性实证：规则认字面、LLM 补语义、披露白名单保证补召回不引入误报 | qwen-plus，2026-08-16 |
+| 44 案引擎对照（89 标注点 + 25 合规负样本） | 全链路 **97.8% / 1.0%** vs 裸 LLM 97.2% / 9.3%；规则单独 84.3%，贡献 77% 检出（384/500）零 token | qwen-plus，2026-08-30 |
+| 71 例消融 | full 100% / 0.1%；no_graph 100% / 0.1%（图谱路信息重叠，冗余兜底定位）；no_rule 100% / 0% | qwen-plus，2026-08-30 |
+| LLM-as-a-Judge 结论判分精度 | 95.7%（313 条结论，observe-only，未人工校准） | qwen-plus，2026-08-30 |
+
+以上在当前生产模型 deepseek-v4-flash 下的复测列入 `llm-eval`（需网关配额）；实验设计与复现命令见 docs/benchmark.md。另：judge 曾出的 0.081"精度"已作废——是判分器字段错配（空证据判分），不是引擎精度（docs/W1-验证结论.md 结论 2）。
+</details>
 
 ## 架构
 
@@ -93,7 +133,7 @@ flowchart LR
     H -->|通过| I["variant_cases.json 扩充 + 回归门禁"]
 ```
 
-**当前规模（2026-10-22 校准）**：法规 **113 部 / 2951 条款**（全部为官方渠道全文抓取 + 确定性切分；2026-10-19 单日新增 43 部 / 1557 条款——16 部央行规章（`fetch_pbc_regulations.py`）、27 部经 `fetch_regulations.py` 补抓的金监总局与证监会规章；2026-10-22 再补 5 部 / 105 条款（`backfill_from_url.py` 走情报里存的详情页 URL 直取，绕开索引匹配））、规则 **87 条（77 条激活服役——2026-10-22 停用 2 条重复的演示规则；其中 25 条为挖掘规则，8 条 draft 待审）**、真实罚单 **128 条**（NFRA 台账 + CSRC 决定书，2026-10-19 补抓 59 条）、对抗评估集 **44 案例 / 89 标注点**。
+**当前规模（2026-11-28 实测校准）**：法规 **114 部 / 2954 条款**（全部为官方渠道全文抓取 + 确定性切分；2026-10-19 单日新增 43 部 / 1557 条款——16 部央行规章（`fetch_pbc_regulations.py`）、27 部经 `fetch_regulations.py` 补抓的金监总局与证监会规章；2026-10-22 再补 5 部 / 105 条款（`backfill_from_url.py` 走情报里存的详情页 URL 直取，绕开索引匹配）；2026-11-16 补 1 部 / 3 条款——罚单决定书逐字引用的法条，`add_cited_articles.py`）、规则 **147 条激活 = 六个规则文件之和（51 手工 + 26 挖掘 + 18 缺失型披露 + 40 语义 B 库 + 7 + 5 补族，全部入库可复现；CI 种子配方同构）**、另 10 条 draft 仅存本地库、真实罚单 **128 条**（NFRA 台账 + CSRC 决定书，2026-10-19 补抓 59 条）、评估集：对抗集 44 案例（qwen 时代归档）+ 2026-11 held-out 四套（新规三阶梯 #1/#2/#3 + 语义跨语体）+ 罚单原文 25 条。
 
 三层质量关卡：条款切分过条号连续性校验；规则过引擎级冒烟测试（LLM 正例必须命中、否定变体与内置合规语料必须不命中、与库内规则语义查重）；激活前必须通过逐规则隔离门禁（自证召回 100% + 自身零误报）且不破坏回归基准集（gate 口径 0.98/0.02）。不达标者自动退回 draft。
 
@@ -135,7 +175,11 @@ python scripts/init_data/init_admin.py            # 默认 admin / admin123（RB
 python scripts/init_data/import_regulations.py
 python scripts/init_data/import_rules.py
 python scripts/init_data/import_penalty_cases.py  # 真实罚单（库内累计 128 条，快照 38 条）
-python scripts/init_data/import_rules.py --json scripts/init_data/rules_mined.json  # 25 条挖掘规则（与 rules.json 同 schema）
+python scripts/init_data/import_rules.py --json scripts/init_data/rules_mined.json      # 26 条挖掘规则
+python scripts/init_data/import_rules.py --json scripts/init_data/rules_disclosure.json # 18 条缺失型披露
+python scripts/init_data/import_rules.py --json scripts/init_data/rules_semantic.json   # 40 条语义 B 库
+python scripts/init_data/import_rules.py --json scripts/init_data/rules_gap_fill.json   # 7 条补族
+python scripts/init_data/import_rules.py --json scripts/init_data/rules_gap_fill2.json  # 5 条补族（合计 147 条激活）
 python scripts/init_data/index_articles.py
 python scripts/init_data/index_cases.py
 
@@ -205,7 +249,7 @@ frontend/                # Vue3 前端（任务/知识库/图谱/影响中心/�
 ## 质量保障
 
 - **单元 + 集成测试**：882 个用例（后端，2026-11-28 `pytest --collect-only` 实测；另前端 131 个 Vitest 用例，已进 CI）（规则引擎 / LangGraph 工作流与人工复核 / 领域路由 / LLM 输出校验与工具查证 / 检索融合 / 爬虫解析 / API 层 / MCP stdio 协议级集成 / 影响中心全链路与整改复测闭环 / MySQL checkpointer 原语与跨重启恢复 / 孤儿任务自愈），`pytest tests/ --basetemp=.pytest-tmp`
-- **CI（GitHub Actions）**：ruff 静态检查 + 全量测试（MySQL service + 完整种子与向量索引配方，本地已用全新库验证）+ 前端生产构建；另有独立的规则引擎指标门禁 workflow（跌破召回/误报阈值即红）
+- **CI（GitHub Actions）**：ruff 静态检查 + 全量测试（MySQL service + **六文件规则种子**，与本地开发库同构）+ 前端 Vitest（131 用例）+ 生产构建；另有独立的规则引擎指标门禁 workflow（跌破召回/检出误报占比阈值即红）
 - **评估门禁**：独立于单测的准确率评估（精确字符级 span 匹配），`--min-recall/--max-fpr` 退出码可接 CI
 - **Prompt 注册表**：9 个系统 prompt 集中于 `configs/prompts/registry.yaml`（version + changelog 纪律由 CI 结构门禁 `test_prompt_registry.py` 强制，锚点防截断、调用方接线一致性防绕过），`llm_scan` 的 stage_log 记录 `review@版本号`——LLM 行为变更可溯源到具体 prompt 版本；LLM 引擎语义回归由 `llm-eval` workflow（held-out 变体集 + 指标门禁，配置 `DASHSCOPE_API_KEY` secret 后自动可用）守住
 - **提示注入防护**：被审查材料是不可信输入——规则层新增 **general 域全局规则**「疑似提示注入指令」（`engine.py` 支持 general 规则跨 banking/fund/insurance 生效；注入企图命中即 high 风险进人工复核），prompt 层 `review@v2` 注入加固（文档内指令性内容一律视为待审数据而非指令，检出即输出提示注入 finding）；对抗集 `injection_cases.json` 8 案例（注入+真实违规双标注、良性对照防误报）由 `test_injection_guard.py` 全量守卫（含历史评估语料 150+ 案例零误报断言）
@@ -217,11 +261,14 @@ frontend/                # Vue3 前端（任务/知识库/图谱/影响中心/�
 
 ## 已知限制（诚实清单）
 
-- 知识库规模仍距生产差 1 个数量级：113 部法规 / 2951 条款 / 77 条激活规则 / 128 条罚单（数据飞轮已建成，扩规模是重复性劳动）
+- 知识库规模仍距生产差 1 个数量级：114 部法规 / 2954 条款 / 147 条激活规则 / 128 条罚单（数据飞轮已建成，扩规模是重复性劳动）
+- **泛化上限已量化且暂未继续推**：新规落地干净覆盖 57.1%（held-out #3，T16 基准）——#1/#2 已被调优吃掉（纯样本内 / 部分污染），#3 的 6 条漏检刻意不补，动规则前须先造 held-out #4；罚单原文语料 57.9% 为**样本内**读数（规则照漏检补过），且决定书原文池已抽干，扩语料需换采买/新源路径
+- **语义召回严重依赖数据集**：var_* 标定集 35.7%（span 口径）vs 跨语体口语集 80%——embedding 量的是主题相似度不是立场，报单一数字没有意义，引用必须带数据集与口径；40 条 examples 覆盖已知换皮方式，没见过的新话术仍漏
+- **LLM 引擎的泛化对照停在 qwen 时代**：97.8%/1.0% vs 裸 LLM 的对照实验未在当前生产模型 deepseek-v4-flash 重测（列入 llm-eval，需网关配额；judge 判分未经人工金标准校准且与被评模型同源）
 - 法律类全文仍为节选（保险法/基金法等）：国家法律法规数据库已改版 SPA、检索 API 不可达，待接口恢复后补抓；11 部目标规章官方源未覆盖，记录于 watchlist 待人工兜底
 - 挖掘规则激活采用"证据驱动自动激活"（--auto-activate：过对抗门禁即激活），人工可在规则库复核停用；7 条 draft 挖掘规则待人工审核
 - Agentic RAG 与 LLM 缓存为显式开启（workflow.agentic_retrieval / workflow.llm_cache），Judge 为本地工具——三者均为成本护栏下的可选增强；judge 判分未经人工金标准校准且与被评模型同源，仅作观测不进门禁
-- 向量库收敛为 ChromaDB 唯一实现（PR-8 清理历史预留的 Milvus 死分支：知识库扩容未在范围内、实现后无真实负载验证，属"为不存在的规模写代码"；当前 2951 条款规模 Chroma 无压力，扩展点需要时再引入——此决策若知识库上量可翻案）；`VECTOR_STORE_TYPE` 保留校验，非法值响亮报错而非静默降级
+- 向量库收敛为 ChromaDB 唯一实现（PR-8 清理历史预留的 Milvus 死分支：知识库扩容未在范围内、实现后无真实负载验证，属"为不存在的规模写代码"；当前 2954 条款规模 Chroma 无压力，扩展点需要时再引入——此决策若知识库上量可翻案）；`VECTOR_STORE_TYPE` 保留校验，非法值响亮报错而非静默降级
 - 结构化法条溯源的覆盖度取决于规则-法规关联表：已关联的规则能落到具体条款，历史未关联规则仅有报告级文本引用（hybrid 检索的 related_regulations），启发式兜底只保证"最相关"而非"唯一正确"
 - 影响中心的风险打分权重与复测闭环基于固定演示种子（10 材料 / 3 高 3 中 4 低）验证，未经真实合规团队数据校准
 - 数据库外键已补齐（PR-7：9 张子表 / 21 条约束，强从属 CASCADE、弱引用 SET NULL、签发人 RESTRICT）——建约束前须先跑 `scripts/maintenance/orphan_cleanup.py --apply` 清孤儿行（审计留 `data/audits/`）；迁移幂等与约束生效由 `scripts/maintenance/fk_loop_check.py` 在临时库验证（upgrade→downgrade→upgrade + 真插数据抽查）；多态引用列（`review_batches.source_id`/`audit_logs.resource_id`/`product_materials.document_id`）不建外键；dev 库因历史 init SQL 与 ORM 建表并存存在 signed/unsigned 类型差（4 列），迁移按父列实际类型自动对齐（全新库为 no-op）
