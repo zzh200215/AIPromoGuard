@@ -15,7 +15,12 @@ uv.lock
 !.env.example
 
 # 运行时数据（上传文档 / 报告 / 向量持久化）
-data/
+data/*
+# P0-1 指标单一源与口径对账报告：公开可溯（README/docs 引用），其余运行时数据仍忽略
+!data/eval/
+data/eval/*
+!data/eval/metrics.json
+!data/eval/口径对账_20261128.md
 
 # IDE
 .idea/

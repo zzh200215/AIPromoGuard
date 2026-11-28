@@ -27,6 +27,10 @@
   **本质是回归测试集**（防规则改动退化），不是泛化能力评估——泛化请看下面的变体集。
 - **真实标注集机制** `scripts/evaluate/export_labels.py`：把真实人工复核
   （`confirmed_by>0`，排除系统自动确认）导出为 `real_cases.json`（同格式）。
+  > **退役说明（P0-1，2026-11-28）**：真实标注回流已统一走 **`reflow_labels.py`**
+  > （水位增量 + 指纹去重 + 混合任务拆正负，`registry.json` 单一事实源，产出
+  > `full_cases.json` + `gate_cases.json` 双门禁，已接 eval-gate.yml）。export_labels.py
+  > 保留但不再推荐（一次性全量导出，无增量/去重）。
   随真实使用增长——"合成样本 → 真实标注集"的迁移路径：
   ```
   python scripts/evaluate/export_labels.py
@@ -37,6 +41,9 @@
   与数据清理口径一致。**人工合并进 eval_cases.json，不自动覆盖。**
 
 ## 变体集（held-out 泛化评估，2026-08-16）
+> **归档注（P0-1，2026-11-28）**：本节数字测于 **qwen-plus**（2026-08-16），系历史结果归档——
+> 当前生产模型 deepseek-v4-flash 下**未重测**；当前泛化口径见 2026-11 评估线（罚单原文语料
+> 主口径召回 31.6%、held-out #2 66.7%、#3 57.1%、语义跨语体 held-out 80% / 0.2 FP/doc，各自绑定 commit）。
 - **构造方法**：`scripts/evaluate/variant_cases.json`（19 案例 / 14 违规标注点 / 5 合规负样本）。
   由 LLM 对 seed 违规模式做**保义改写**，刻意绕开规则库全部字面触发词
   （不含 保本/保息/保收益/刚性兑付/预期收益/零风险/稳赚/兜底/翻倍 等），
@@ -60,6 +67,7 @@
   （full 需要 DASHSCOPE_API_KEY；LLM 非确定性，重跑召回允许小幅波动，结论方向稳定。）
 
 ## 门禁
+> **口径注（P0-1，2026-11-28）**：`--max-fpr` 里的 `fpr` = **检出误报占比 FP/(TP+FP)**（evaluate.py 实现 `1 − precision`），**不是经典 FPR = FP/(FP+TN)**——span 匹配口径没有"文档里无违规"的 TN 空间。字段名与参数保留（CI/测试兼容），文档一律写"检出误报占比"。
 - **pytest** `tests/unit/test_eval_gate.py`：跑 `evaluate.py --engine rule --min-recall 0.98 --max-fpr 0.02`，
   跌破即失败。rule 引擎是确定性逻辑、基线 100%/0%，阈值刻意高于 PRD §9 的全管线目标（召回 ≥ 91%）。
   依赖 DB（skipif 保护），需先 `scripts/init_data/import_rules.py` 灌规则。
