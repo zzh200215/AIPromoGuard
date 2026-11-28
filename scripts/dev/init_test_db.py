@@ -30,9 +30,12 @@ TEST_DB = "fcr_test"
 # 2026-11-14 教训：fcr_test 长期只有 rules.json 的 51 条，而开发库已扩到 135 条
 # （含 18 条 absence + 40 条 semantic）。评估门禁在测试库上跑出来的是"规则缺失导致的
 # 低召回"，不是代码退化——这种不一致比测试失败更危险，因为它看起来是绿的。
+# 2026-11-28 二审勘误：上次的修复仍漏了 rules_mined.json（26 条挖掘规则）——
+# 门禁测 121 而本地 147。种子统一为六个规则文件（对账报告"基建发现 1"）。
 _SEEDERS = [
     "scripts/init_data/import_regulations.py",
     "scripts/init_data/import_rules.py",
+    "scripts/init_data/import_rules.py --json scripts/init_data/rules_mined.json",
     "scripts/init_data/import_rules.py --json scripts/init_data/rules_disclosure.json",
     "scripts/init_data/import_rules.py --json scripts/init_data/rules_semantic.json",
     "scripts/init_data/import_rules.py --json scripts/init_data/rules_gap_fill.json",

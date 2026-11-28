@@ -70,7 +70,14 @@ jobs:
         run: python -m alembic upgrade head
 
       - name: Seed rules
-        run: python scripts/init_data/import_rules.py
+        # 六文件统一（2026-11-28 勘误：此前仅 rules.json，compliance_review 库 51 vs 本地 147）
+        run: |
+          python scripts/init_data/import_rules.py
+          python scripts/init_data/import_rules.py --json scripts/init_data/rules_mined.json
+          python scripts/init_data/import_rules.py --json scripts/init_data/rules_disclosure.json
+          python scripts/init_data/import_rules.py --json scripts/init_data/rules_semantic.json
+          python scripts/init_data/import_rules.py --json scripts/init_data/rules_gap_fill.json
+          python scripts/init_data/import_rules.py --json scripts/init_data/rules_gap_fill2.json
 
       - name: Init test database (fcr_test — 门禁测试读这里)
         # test_eval_gate.py 经 conftest 切到 fcr_test 并带 skipif 守卫：

@@ -99,9 +99,15 @@ jobs:
         run: python scripts/maintenance/schema_drift_check.py
 
       - name: Seed data (rules / regulations / penalty cases / admin)
+        # 种子统一为六个规则文件（2026-11-28 勘误：此前漏 4 个 11 月规则集，
+        # 应用库 77 vs 本地 147，见 data/eval/口径对账_20261128.md 基建发现 1）
         run: |
           python scripts/init_data/import_rules.py
           python scripts/init_data/import_rules.py --json scripts/init_data/rules_mined.json
+          python scripts/init_data/import_rules.py --json scripts/init_data/rules_disclosure.json
+          python scripts/init_data/import_rules.py --json scripts/init_data/rules_semantic.json
+          python scripts/init_data/import_rules.py --json scripts/init_data/rules_gap_fill.json
+          python scripts/init_data/import_rules.py --json scripts/init_data/rules_gap_fill2.json
           python scripts/init_data/import_regulations.py
           python scripts/init_data/import_regulations.py --json scripts/init_data/regulations_core_extra.json
           python scripts/init_data/import_regulations.py --json scripts/init_data/regulations_crawled.json

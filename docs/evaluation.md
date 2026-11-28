@@ -98,6 +98,7 @@
 **方法论教训（误报归因）**：对抗门禁第一版复用 evaluate 的 case 级指标，合规负样本触发的*其他规则*（如手工规则的"过往业绩"关键词命中合规声明"过往业绩不预示未来表现"）被记到*目标规则*头上，导致 7 条好规则被误退回。修正为逐规则隔离扫描（只用目标规则跑 case），归因才准确——这也暴露了库内既有规则对"提及即命中"类关键词的泛化误报问题，留待 reflow_labels 的真实复核数据治理。
 
 **已激活挖掘规则种子**：`scripts/crawl/mine_rules_from_regulations.py export-approved` 导出 `rules_mined.json`（与 rules.json 同 schema），已接入 CI 种子配方，保证 CI 环境与本地规则集一致。
+**（2026-11-28 二审勘误 + 修复）**：种子配方此前漏装 4 个 11 月规则集——CI 实际测的是 51 / 77 / 121 三种残缺库（ci.yml 应用库 / eval-gate 库 / fcr_test），挖掘规则不受 CI 门禁保护。现已四处统一为**六个规则文件**（rules / mined / disclosure / semantic / gap_fill / gap_fill2，见 ci.yml、eval-gate.yml、init_test_db.py、init_staging.py），门禁在 147 条全量库上实测绿。
 
 ## LLM-as-a-Judge 语义判分（P4，2026-08-29）
 
