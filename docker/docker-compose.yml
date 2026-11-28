@@ -16,8 +16,8 @@
 #   workaround —— 把上下文复制到 ASCII 路径构建后 tag 同名镜像再重建容器:
 #     cd "D:\AI\llmXM\AI金融审查助手"
 #     rm -rf /tmp/fcr-build && mkdir -p /tmp/fcr-build
-#     cp -r docker /tmp/fcr-build/ && cp requirements.txt pyproject.toml /tmp/fcr-build/
-#     cp -r src configs scripts /tmp/fcr-build/
+#     cp -r docker /tmp/fcr-build/ && cp requirements.txt pyproject.toml alembic.ini /tmp/fcr-build/
+#     cp -r src configs scripts migrations wheels models_cache /tmp/fcr-build/
 #     cd /tmp/fcr-build
 #     docker build -f docker/Dockerfile.api \
 #       --build-arg BASE_IMAGE=${BASE_IMAGE:-docker.m.daocloud.io/library/python:3.11-slim} \
@@ -25,7 +25,9 @@
 #       --build-arg HF_ENDPOINT=${HF_ENDPOINT:-https://hf-mirror.com} \
 #       -t financial-compliance-review-api .
 #     docker tag financial-compliance-review-api financial-compliance-review-worker
-#     docker compose up -d --force-recreate api worker
+#     docker compose -f docker/docker-compose.yml -f docker/docker-compose.override.yml \
+#       --profile queue up -d --force-recreate api worker beat
+#   （层缓存可复用，pip/embedding 层 CACHED；configs/app.yaml 是挂载卷，改动无需重建）
 #   （层缓存可复用，pip/embedding 层 CACHED；configs/app.yaml 是挂载卷，改动无需重建）
 
 name: financial-compliance-review

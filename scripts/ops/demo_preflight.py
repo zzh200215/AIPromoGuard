@@ -48,7 +48,7 @@ def main() -> None:
             capture_output=True, encoding="utf-8", errors="replace", timeout=15,
         )
         names = [n for n in proc.stdout.split() if n.startswith("fcr-")]
-        check("常驻 6 容器运行", len(names) >= 6, f"实际 {len(names)}: {names}")
+        check("常驻容器 ≥6 运行", len(names) >= 6, f"实际 {len(names)}: {names}")
         for port, label in ((8000, "API"), (8080, "前端")):
             try:
                 code = httpx.get(f"http://localhost:{port}/", timeout=5).status_code
