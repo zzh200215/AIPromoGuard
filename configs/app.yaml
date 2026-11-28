@@ -11,7 +11,11 @@ llm:
   temperature: 0.2
   max_tokens: 4096
   timeout_seconds: 120
-  fallback_models: [glm-5.3]  # 主模型失败时的降级模型（须在同一网关可用；原 glm-5.2，2026-11-28 网关改名）
+  # 主模型失败时的降级链（同一网关可用；2026-11-28 按实测可用性排序：
+  # glm-5.3 与主模型分属独立限流墙，主墙被打满时 glm 池大概率空闲；
+  # sensenova-6.8-flash 为 6.8 家族独立墙（兄弟 VLM 型 flash-lite 已实调验证可部署）。
+  # kimi-k3 拒绝客户端固定 temperature 参数（400）、sensenova-u1.5-lite 清单可见但无实例（404）——均不入链）
+  fallback_models: [glm-5.3, sensenova-6.8-flash]
   # 真 function calling：LLM 审查时主动调法规检索工具查证再判定（ReAct 式自我查证）
   tool_calling:
     enabled: true            # 总开关；false 时 achat_json 走原纯 json_object 路径
