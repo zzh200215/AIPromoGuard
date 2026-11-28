@@ -16,6 +16,7 @@ _EXACT: dict[str, tuple[float, float]] = {
     "deepseek-flash": (0.0, 0.0),
     "deepseek-v4.1-flash": (0.0, 0.0),
     "glm-5.2": (0.0, 0.0),
+    "glm-5.3": (0.0, 0.0),
     "kimi-k3": (0.0, 0.0),
     "sensenova-6.8-flash-lite": (0.0, 0.0),
 }

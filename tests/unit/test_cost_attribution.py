@@ -74,11 +74,13 @@ def test_resolve_price_exact_model_wins_over_family():
     当前接入商汤日日新 Token Plan（2026-10-09 起公测免费，单价 0）；正式计费后
     须更新 pricing._EXACT 表，否则成本会低估。
     """
-    assert resolve_price("deepseek-v4-flash") == (0.0, 0.0)
+    assert resolve_price("deepseek-v4-flash") == (0.0, 0.0)   # 旧名（2026-11-28 改名前）
+    assert resolve_price("deepseek-flash") == (0.0, 0.0)      # 现名
     assert resolve_price("sensenova-6.8-flash-lite") == (0.0, 0.0)
-    assert resolve_price("glm-5.2") == (0.0, 0.0)
+    assert resolve_price("glm-5.2") == (0.0, 0.0)             # 旧名
+    assert resolve_price("glm-5.3") == (0.0, 0.0)             # 现名
     # 关键回归：不被 "flash" 子串拖进 qwen flash 档
-    assert resolve_price("deepseek-v4-flash") != resolve_price("qwen-flash")
+    assert resolve_price("deepseek-flash") != resolve_price("qwen-flash")
 
 
 def test_estimate_cost_free_tier_model_reports_zero():

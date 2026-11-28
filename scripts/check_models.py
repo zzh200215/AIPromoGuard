@@ -5,13 +5,17 @@
 
 原理：对候选模型各发一个 max_tokens=16 的最小调用——成功的即当前可用
 （每个可用模型消耗约 20 token 免费额度，这是探测的必要成本）；欠费/配额类
-错误即不可用。models 列表接口只反映"key 能看到哪些模型"，不代表有额度，
-所以必须实调探测。
+错误即不可用；限流类错误（429/tpm-rpm）单独标注——key 有效但暂时被打墙，
+稍后重试即可，不代表要换模型。models 列表接口只反映"key 能看到哪些模型"，
+不代表有额度，所以必须实调探测。**默认候选动态发现**（当前网关 /v1/models
+现取，按"生产模型 → fallback → 其余文本模型"排序）——2026-11-28 网关批量
+改名（deepseek-v4-flash→deepseek-flash、glm-5.2→glm-5.3）导致内置清单全灭，
+此类失效以动态发现根治。
 
 用法（仓库根目录）:
-    python scripts/check_models.py                  # 探测默认候选清单
+    python scripts/check_models.py                  # 动态发现并探测（推荐）
     python scripts/check_models.py --list flash     # 只列出名字含 flash 的模型
-    python scripts/check_models.py --models qwen3.8-flash,qwen-flash
+    python scripts/check_models.py --models deepseek-flash,glm-5.3
 """
 
 import argparse
@@ -26,16 +30,15 @@ from src.utils.logger import get_logger  # noqa: E402
 
 logger = get_logger(__name__)
 
-# 按价格从低到高的常用文本生成模型（json_mode / function calling 均已验证兼容）
-DEFAULT_CANDIDATES = [
-    "qwen3.7-flash",
-    "qwen3.8-flash",
-    "qwen3.6-flash",
-    "qwen3.5-flash",
+# 动态发现不可用时的兜底清单（按价格从低到高；网关改名后以 /v1/models 现取为准）
+FALLBACK_CANDIDATES = [
+    "deepseek-flash",
+    "glm-5.3",
+    "kimi-k3",
+    "sensenova-6.8-flash",
+    "sensenova-u1.5-lite",
     "qwen-flash",
     "qwen-turbo",
-    "qwen3.7-plus",
-    "qwen3.6-plus",
     "qwen-plus",
 ]
 
@@ -59,8 +62,8 @@ def text_models(client: OpenAI) -> list[str]:
     ]
 
 
-def probe(client: OpenAI, model: str) -> tuple[bool, str]:
-    """最小调用探测。返回 (是否可用, 说明)。"""
+def probe(client: OpenAI, model: str) -> tuple[str, str]:
+    """最小调用探测。返回 (状态, 说明)：ok=可用 / throttled=限流 / fail=不可用。"""
     try:
         r = client.chat.completions.create(
             model=model,
@@ -69,14 +72,18 @@ def probe(client: OpenAI, model: str) -> tuple[bool, str]:
             temperature=0,
         )
         text = (r.choices[0].message.content or "").strip()[:20]
-        return True, text
+        return "ok", text
     except Exception as e:
-        return False, f"{type(e).__name__}: {str(e)[:70]}"
+        detail = f"{type(e).__name__}: {str(e)[:70]}"
+        blob = f"{type(e).__name__} {str(e)[:200]}".lower()
+        if "rate" in blob or "429" in blob or "tpm" in blob or "rpm" in blob:
+            return "throttled", detail
+        return "fail", detail
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--models", default=None, help="逗号分隔的待探测模型（缺省用内置候选）")
+    parser.add_argument("--models", default=None, help="逗号分隔的待探测模型（缺省动态发现）")
     parser.add_argument(
         "--list", dest="list_kw", default=None, help="只列出名字含该关键词的模型，不探测"
     )
@@ -90,33 +97,46 @@ def main() -> int:
             print(m)
         return 0
 
-    candidates = (
-        text_models(client)
-        if args.all
-        else [m.strip() for m in args.models.split(",")]
-        if args.models
-        else DEFAULT_CANDIDATES
-    )
+    if args.all:
+        candidates = text_models(client)
+    elif args.models:
+        candidates = [m.strip() for m in args.models.split(",")]
+    else:
+        # 动态发现：生产模型与 fallback 优先，其余文本模型殿后
+        try:
+            visible = text_models(client)
+        except Exception as e:
+            logger.warning("/v1/models 动态发现失败（%s），退回内置兜底清单", e)
+            visible = []
+        head = [settings.llm_model, *(settings.app_config("llm").get("fallback_models") or [])]
+        candidates = list(dict.fromkeys(head + visible)) or list(FALLBACK_CANDIDATES)
 
     print(f"当前 LLM_MODEL={settings.llm_model}，探测 {len(candidates)} 个候选：")
     usable: list[str] = []
+    throttled: list[str] = []
     for model in candidates:
-        ok, detail = probe(client, model)
-        mark = "OK  " if ok else "FAIL"
-        print(f"  {mark} {model:<20} {detail}")
-        if ok:
+        status, detail = probe(client, model)
+        mark = {"ok": "OK  ", "throttled": "RATE", "fail": "FAIL"}[status]
+        print(f"  {mark} {model:<28} {detail}")
+        if status == "ok":
             usable.append(model)
+        elif status == "throttled":
+            throttled.append(model)
 
     print()
-    if usable:
-        if settings.llm_model in usable:
-            print(f"当前模型 {settings.llm_model} 仍可用。")
-        else:
-            print(f"当前模型 {settings.llm_model} 不可用，可切换到（按列表顺序）：")
-            for m in usable:
-                print(f"  sed -i 's/^LLM_MODEL=.*/LLM_MODEL={m}/' .env   # → {m}")
+    if settings.llm_model in usable:
+        print(f"当前模型 {settings.llm_model} 仍可用。")
+    elif usable:
+        print(f"当前模型 {settings.llm_model} 不可用，可切换到（按列表顺序）：")
+        for m in usable:
+            print(f"  sed -i 's/^LLM_MODEL=.*/LLM_MODEL={m}/' .env   # → {m}")
+    elif throttled:
+        print("无探测成功的模型，但以下模型 key 有效、只是被网关限流（稍后重试即可，不必换模型）：")
+        for m in throttled:
+            print(f"  - {m}")
+        return 2
     else:
-        print("所有候选均不可用：免费额度可能已耗尽或账户欠费，请到百炼控制台确认。")
+        print("所有候选均不可用：key 失效/额度耗尽/欠费，或网关地址不对——请到对应控制台确认。")
         return 1
     return 0
 

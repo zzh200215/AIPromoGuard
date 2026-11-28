@@ -49,7 +49,7 @@ jobs:
       # 网关非默认时用 secret 覆盖；secret 未设置时 GitHub 注入空串，|| 回退默认值
       # （Settings.llm_base_url/llm_model 对空串不设防，此处必须兜底）
       LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || 'https://token.sensenova.cn/v1' }}
-      LLM_MODEL: ${{ secrets.LLM_MODEL || 'deepseek-v4-flash' }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL || 'deepseek-flash' }}
       # 免费网关限流墙（rpm exhausted，实测有效 RPM≈5）：默认 2 次重试扛不住
       # 71 例全链路的持续 429，需与本地一致的 5 级梯子（3s→6s→…→48s）
       LLM_RATE_LIMIT_RETRIES: "5"

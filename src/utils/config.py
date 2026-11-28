@@ -35,7 +35,7 @@ class Settings(BaseSettings):
     # LLM（OpenAI 兼容网关；LLM 与 VLM 共用下方 Key 与 base_url）
     # 注：dashscope_api_key 为历史变量名（兼容旧 .env），语义是"当前网关的 API Key"
     dashscope_api_key: str = ""
-    llm_model: str = "deepseek-v4-flash"
+    llm_model: str = "deepseek-flash"  # 原 deepseek-v4-flash（2026-11-28 网关改名）
     llm_base_url: str = "https://token.sensenova.cn/v1"
     llm_temperature: float = 0.2
     llm_timeout: int = 120

@@ -61,7 +61,7 @@
 | 71 例消融 | full 100% / 0.1%；no_graph 100% / 0.1%（图谱路信息重叠，冗余兜底定位）；no_rule 100% / 0% | qwen-plus，2026-08-30 |
 | LLM-as-a-Judge 结论判分精度 | 95.7%（313 条结论，observe-only，未人工校准） | qwen-plus，2026-08-30 |
 
-以上在当前生产模型 deepseek-v4-flash 下的复测列入 `llm-eval`（需网关配额）；实验设计与复现命令见 docs/benchmark.md。另：judge 曾出的 0.081"精度"已作废——是判分器字段错配（空证据判分），不是引擎精度（docs/W1-验证结论.md 结论 2）。
+以上在当前生产模型 deepseek-flash（原 deepseek-v4-flash，2026-11-28 网关改名）下的复测列入 `llm-eval`（需网关配额）；实验设计与复现命令见 docs/benchmark.md。另：judge 曾出的 0.081"精度"已作废——是判分器字段错配（空证据判分），不是引擎精度（docs/W1-验证结论.md 结论 2）。
 </details>
 
 ## 架构
@@ -153,7 +153,7 @@ flowchart LR
 | 后端 | FastAPI + SQLAlchemy 2.0 + MySQL 8（JWT + RBAC + 审计日志） |
 | Agent 编排 | LangGraph（领域条件路由 → 3 个独立审查子图多 Agent 分工 + 并行分支 reducer 合并 stage_log；`interrupt()` 人工复核关卡 + **自研 MySQL 持久化 checkpointer**（跨进程/跨重启恢复 + 孤儿任务自愈）；底层 LLM 真 Function Calling 工具查证） |
 | MCP | 官方 Python SDK（FastMCP，stdio）：规则扫描 / 法规检索 / 双引擎审查三个工具 |
-| LLM | OpenAI 兼容网关（当前接商汤日日新 Token Plan：`deepseek-v4-flash` 文本 / `sensenova-6.8-flash-lite` 视觉；换供应商只改 `.env` 的 Key/Base/模型三行），`response_format=json_object` 结构化输出 + 真 Function Calling 工具查证 + 自纠错重试 + 限流退避重试 + 模型 fallback 链 |
+| LLM | OpenAI 兼容网关（当前接商汤日日新 Token Plan：`deepseek-flash` 文本【原 deepseek-v4-flash，2026-11-28 改名】 / `sensenova-6.8-flash-lite` 视觉；换供应商只改 `.env` 的 Key/Base/模型三行），`response_format=json_object` 结构化输出 + 真 Function Calling 工具查证 + 自纠错重试 + 限流退避重试 + 模型 fallback 链 |
 | 检索 | ChromaDB + fastembed（`bge-small-zh-v1.5` 本地 ONNX），混合检索 RRF 融合 + 可选 bge-reranker |
 | 知识图谱 | Neo4j（可选 profile，法规-条款-违规模式-处罚案例五元关联） |
 | 异步任务 | 线程池（默认）/ Celery + Redis（可选，无 worker 自动回退） |
@@ -264,7 +264,7 @@ frontend/                # Vue3 前端（任务/知识库/图谱/影响中心/�
 - 知识库规模仍距生产差 1 个数量级：114 部法规 / 2954 条款 / 147 条激活规则 / 128 条罚单（数据飞轮已建成，扩规模是重复性劳动）
 - **泛化上限已量化且暂未继续推**：新规落地干净覆盖 57.1%（held-out #3，T16 基准）——#1/#2 已被调优吃掉（纯样本内 / 部分污染），#3 的 6 条漏检刻意不补，动规则前须先造 held-out #4；罚单原文语料 57.9% 为**样本内**读数（规则照漏检补过），且决定书原文池已抽干，扩语料需换采买/新源路径
 - **语义召回严重依赖数据集**：var_* 标定集 35.7%（span 口径）vs 跨语体口语集 80%——embedding 量的是主题相似度不是立场，报单一数字没有意义，引用必须带数据集与口径；40 条 examples 覆盖已知换皮方式，没见过的新话术仍漏
-- **LLM 引擎的泛化对照停在 qwen 时代**：97.8%/1.0% vs 裸 LLM 的对照实验未在当前生产模型 deepseek-v4-flash 重测（列入 llm-eval，需网关配额；judge 判分未经人工金标准校准且与被评模型同源）
+- **LLM 引擎的泛化对照停在 qwen 时代**：97.8%/1.0% vs 裸 LLM 的对照实验未在当前生产模型 deepseek-flash 重测（原名 deepseek-v4-flash，2026-11-28 改名；该对照实验测于 qwen-plus）（列入 llm-eval，需网关配额；judge 判分未经人工金标准校准且与被评模型同源）
 - 法律类全文仍为节选（保险法/基金法等）：国家法律法规数据库已改版 SPA、检索 API 不可达，待接口恢复后补抓；11 部目标规章官方源未覆盖，记录于 watchlist 待人工兜底
 - 挖掘规则激活采用"证据驱动自动激活"（--auto-activate：过对抗门禁即激活），人工可在规则库复核停用；7 条 draft 挖掘规则待人工审核
 - Agentic RAG 与 LLM 缓存为显式开启（workflow.agentic_retrieval / workflow.llm_cache），Judge 为本地工具——三者均为成本护栏下的可选增强；judge 判分未经人工金标准校准且与被评模型同源，仅作观测不进门禁

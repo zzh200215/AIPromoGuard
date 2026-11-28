@@ -208,9 +208,10 @@ def test_acomplete_falls_back_to_next_model():
         fail_models={"test-model"},
     )
     client = _bare_client(fake, model="test-model")
-    # settings.app_config("llm") 来自真实 configs/app.yaml，fallback_models=[glm-5.2]
+    # settings.app_config("llm") 来自真实 configs/app.yaml
+    # fallback_models=[glm-5.3]（原 glm-5.2，2026-11-28 网关改名）
     result = asyncio.run(client.acomplete([{"role": "user", "content": "q"}]))
-    assert result.model == "glm-5.2"
+    assert result.model == "glm-5.3"
     assert result.content == "ok"
     assert result.total_tokens == 2
 

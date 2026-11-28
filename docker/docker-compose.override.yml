@@ -31,7 +31,8 @@ services:
   # ── worker2：按模型分池第二池（2026-10 批量跑批实战拓扑入库，P0-0）──
   # 背景：免费网关按「模型」独立限流（每模型 RPM≈3~5；账户级共享墙是其上限），
   # 单 worker 串行只能打满 deepseek 池，glm 池闲置。第二个 worker 把主模型
-  # 换成 glm-5.2（LLM_MODEL 覆盖 settings.llm_model → src/core/llm/client.py），
+  # 换成 glm 池（原 glm-5.2，2026-11-28 网关改名后为 glm-5.3；LLM_MODEL 覆盖
+  # settings.llm_model → src/core/llm/client.py），
   # 两个 worker 各自串行、各撞各的 RPM 墙——实测吞吐 ×2（1.5 小时 3 份
   # vs 串行 1.5 份，见 升级诊断与路线.md「配额墙」节）。
   #
@@ -75,7 +76,7 @@ services:
       NEO4J_URI: bolt://neo4j:7687
       NEO4J_USER: neo4j
       NEO4J_PASSWORD: ${NEO4J_PASSWORD:-neo4j123}
-      LLM_MODEL: "glm-5.2"          # ← 分池核心：第二池模型（须同一网关可用）
+      LLM_MODEL: "glm-5.3"          # ← 分池核心：第二池模型（原 glm-5.2，2026-11-28 网关改名）
       LLM_RATE_LIMIT_RETRIES: "5"   # 与 worker1 同护栏（5 级指数退避）
     volumes:
       - ../configs:/app/configs:ro
