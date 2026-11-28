@@ -21,6 +21,13 @@ data/*
 data/eval/*
 !data/eval/metrics.json
 !data/eval/口径对账_20261128.md
+# metrics.json 各条目的源报告（零 LLM 离线可复现，--write 重生成）
+!data/eval/regression_eval.json
+!data/eval/regulator_phrases_eval.json
+!data/eval/regulator_phrases_holdout2_eval.json
+!data/eval/regulator_phrases_holdout3_eval.json
+!data/eval/penalty_quotes_eval.json
+!data/eval/citation_audit.json
 
 # IDE
 .idea/

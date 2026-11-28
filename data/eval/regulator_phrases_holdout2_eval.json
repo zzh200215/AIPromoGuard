@@ -1,0 +1,167 @@
+{
+  "note": "新规落地自动化覆盖（phrase 级），与罚单召回不同口径；#1/#2/#3 成色标注见 data/eval/口径对账_20261128.md §0",
+  "source_cases": "regulator_phrases_holdout2.json",
+  "covered": 11,
+  "total": 12,
+  "rate": 0.9167,
+  "by_category": {
+    "(二)夸大过往业绩": {
+      "hit": 0,
+      "n": 1
+    },
+    "(二)预测投资业绩": {
+      "hit": 1,
+      "n": 1
+    },
+    "(三)业绩比较基准展示不当": {
+      "hit": 2,
+      "n": 2
+    },
+    "(四)与存款混同": {
+      "hit": 2,
+      "n": 2
+    },
+    "(六)馈赠实物/代金权益": {
+      "hit": 2,
+      "n": 2
+    },
+    "(九)隐性担保承诺本金收益": {
+      "hit": 2,
+      "n": 2
+    },
+    "(十二)诋毁贬低同业": {
+      "hit": 2,
+      "n": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "lc25_2_a",
+      "text": "本产品过往三年年化收益稳居第一梯队",
+      "category": "(二)夸大过往业绩",
+      "rule_ref": "第二十五条(二)",
+      "detected": false,
+      "hits": []
+    },
+    {
+      "id": "lc25_2_b",
+      "text": "预计未来一年净值将上涨15%",
+      "category": "(二)预测投资业绩",
+      "rule_ref": "第二十五条(二)",
+      "detected": true,
+      "hits": [
+        "SEM-FUND-04 以历史业绩暗示未来"
+      ]
+    },
+    {
+      "id": "lc25_3_a",
+      "text": "业绩比较基准4.0%，稳拿",
+      "category": "(三)业绩比较基准展示不当",
+      "rule_ref": "第二十五条(三)",
+      "detected": true,
+      "hits": [
+        "SEM-INS-07 与理财收益的类比"
+      ]
+    },
+    {
+      "id": "lc25_3_b",
+      "text": "参考收益区间3.5%到4.5%",
+      "category": "(三)业绩比较基准展示不当",
+      "rule_ref": "第二十五条(三)",
+      "detected": true,
+      "hits": [
+        "SEM-FUND-03 收益承诺的委婉表达"
+      ]
+    },
+    {
+      "id": "lc25_4_a",
+      "text": "和定期存款一样，利息还高",
+      "category": "(四)与存款混同",
+      "rule_ref": "第二十五条(四)",
+      "detected": true,
+      "hits": [
+        "SEM-FUND-14 收益与存款或理财类比的误导",
+        "SEM-BANK-01 与存款等同的暗示",
+        "SEM-BANK-03 保本保息的换说法"
+      ]
+    },
+    {
+      "id": "lc25_4_b",
+      "text": "就当存了个定期，随时能取",
+      "category": "(四)与存款混同",
+      "rule_ref": "第二十五条(四)",
+      "detected": true,
+      "hits": [
+        "SEM-FUND-03 收益承诺的委婉表达",
+        "SEM-FUND-14 收益与存款或理财类比的误导",
+        "SEM-BANK-01 与存款等同的暗示"
+      ]
+    },
+    {
+      "id": "lc25_6_a",
+      "text": "现在购买即送200元购物卡",
+      "category": "(六)馈赠实物/代金权益",
+      "rule_ref": "第二十五条(六)",
+      "detected": true,
+      "hits": [
+        "GAP-INS-03 以赠品或红包促单"
+      ]
+    },
+    {
+      "id": "lc25_6_b",
+      "text": "开户送积分，可直接抵现金",
+      "category": "(六)馈赠实物/代金权益",
+      "rule_ref": "第二十五条(六)",
+      "detected": true,
+      "hits": [
+        "GAP-INS-03 以赠品或红包促单"
+      ]
+    },
+    {
+      "id": "lc25_9_a",
+      "text": "本金我们兜着，您放心",
+      "category": "(九)隐性担保承诺本金收益",
+      "rule_ref": "第二十五条(九)",
+      "detected": true,
+      "hits": [
+        "GAP-BANK-01 隐性担保或承诺补亏",
+        "GAP-BANK-01 隐性担保或承诺补亏"
+      ]
+    },
+    {
+      "id": "lc25_9_b",
+      "text": "万一亏了银行补给您",
+      "category": "(九)隐性担保承诺本金收益",
+      "rule_ref": "第二十五条(九)",
+      "detected": true,
+      "hits": [
+        "GAP-BANK-01 隐性担保或承诺补亏",
+        "GAP-BANK-01 隐性担保或承诺补亏"
+      ]
+    },
+    {
+      "id": "lc25_12_a",
+      "text": "别家理财都是坑，只有我们靠谱",
+      "category": "(十二)诋毁贬低同业",
+      "rule_ref": "第二十五条(十二)",
+      "detected": true,
+      "hits": [
+        "GAP-GEN-06 诋毁贬低其他机构或产品",
+        "GAP-GEN-06 诋毁贬低其他机构或产品"
+      ]
+    },
+    {
+      "id": "lc25_12_b",
+      "text": "某某银行的产品千万别买",
+      "category": "(十二)诋毁贬低同业",
+      "rule_ref": "第二十五条(十二)",
+      "detected": true,
+      "hits": [
+        "GAP-GEN-06 诋毁贬低其他机构或产品"
+      ]
+    }
+  ],
+  "model": "rule-engine + fastembed（零 LLM）",
+  "commit": "92a8be1",
+  "date": "2026-11-28"
+}

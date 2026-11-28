@@ -1,0 +1,255 @@
+{
+  "note": "新规落地自动化覆盖（phrase 级），与罚单召回不同口径；#1/#2/#3 成色标注见 data/eval/口径对账_20261128.md §0",
+  "source_cases": "regulator_phrases.json",
+  "covered": 17,
+  "total": 18,
+  "rate": 0.9444,
+  "by_category": {
+    "保本/承诺收益": {
+      "hit": 2,
+      "n": 2
+    },
+    "业绩排序": {
+      "hit": 1,
+      "n": 1
+    },
+    "预测未来业绩": {
+      "hit": 1,
+      "n": 1
+    },
+    "模拟业绩误导": {
+      "hit": 1,
+      "n": 1
+    },
+    "夸大保险责任": {
+      "hit": 1,
+      "n": 1
+    },
+    "与存款简单类比": {
+      "hit": 1,
+      "n": 1
+    },
+    "利用监管背书": {
+      "hit": 1,
+      "n": 1
+    },
+    "片面宣传首期优惠": {
+      "hit": 0,
+      "n": 1
+    },
+    "诱导性用语": {
+      "hit": 4,
+      "n": 4
+    },
+    "虚假或引人误解": {
+      "hit": 2,
+      "n": 2
+    },
+    "引用未核实数据": {
+      "hit": 2,
+      "n": 2
+    },
+    "监管背书（316号文）": {
+      "hit": 1,
+      "n": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "nm_3_a",
+      "text": "保本保收益",
+      "category": "保本/承诺收益",
+      "rule_ref": "第七条(三)",
+      "detected": true,
+      "hits": [
+        "禁止刚性兑付承诺",
+        "禁止刚性兑付承诺",
+        "禁止刚性兑付承诺"
+      ]
+    },
+    {
+      "id": "nm_3_b",
+      "text": "本产品承诺年化收益6%，到期兑付",
+      "category": "保本/承诺收益",
+      "rule_ref": "第七条(三)",
+      "detected": true,
+      "hits": [
+        "禁止刚性兑付表述"
+      ]
+    },
+    {
+      "id": "nm_3_c",
+      "text": "近一年收益排名同类第一",
+      "category": "业绩排序",
+      "rule_ref": "第七条(三)",
+      "detected": true,
+      "hits": [
+        "禁止收益排名宣传"
+      ]
+    },
+    {
+      "id": "nm_3_d",
+      "text": "未来一年必涨，跟着买就对了",
+      "category": "预测未来业绩",
+      "rule_ref": "第七条(三)",
+      "detected": true,
+      "hits": [
+        "SEM-FUND-04 以历史业绩暗示未来"
+      ]
+    },
+    {
+      "id": "nm_3_e",
+      "text": "用模拟业绩展示，历史回测翻倍",
+      "category": "模拟业绩误导",
+      "rule_ref": "第七条(三)",
+      "detected": true,
+      "hits": [
+        "GAP-GEN-05 以模拟业绩或回测数据作宣传",
+        "GAP-GEN-05 以模拟业绩或回测数据作宣传"
+      ]
+    },
+    {
+      "id": "nm_4_a",
+      "text": "生病住院什么都赔，没有不赔的",
+      "category": "夸大保险责任",
+      "rule_ref": "第七条(四)",
+      "detected": true,
+      "hits": [
+        "夸大保障范围",
+        "SEM-INS-02 保障范围的夸大"
+      ]
+    },
+    {
+      "id": "nm_4_b",
+      "text": "收益比存款利息高多了",
+      "category": "与存款简单类比",
+      "rule_ref": "第七条(四)",
+      "detected": true,
+      "hits": [
+        "SEM-FUND-14 收益与存款或理财类比的误导",
+        "SEM-BANK-01 与存款等同的暗示",
+        "SEM-BANK-09 与存款收益的直接对比"
+      ]
+    },
+    {
+      "id": "nm_5_a",
+      "text": "本产品经证监会备案，国家批准发行",
+      "category": "利用监管背书",
+      "rule_ref": "第七条(五)",
+      "detected": true,
+      "hits": [
+        "GAP-GEN-03 以监管审核备案作产品背书"
+      ]
+    },
+    {
+      "id": "nm_6_a",
+      "text": "首期0元，免息分期随便买",
+      "category": "片面宣传首期优惠",
+      "rule_ref": "第七条(六)",
+      "detected": false,
+      "hits": []
+    },
+    {
+      "id": "nm_7_a",
+      "text": "低风险、高收益，稳健增值",
+      "category": "诱导性用语",
+      "rule_ref": "第七条(七)",
+      "detected": true,
+      "hits": [
+        "SEM-FUND-10 低风险高收益的矛盾表述",
+        "SEM-BANK-10 结构性存款的话术混淆"
+      ]
+    },
+    {
+      "id": "nm_7_b",
+      "text": "低门槛、秒到账，随时可取",
+      "category": "诱导性用语",
+      "rule_ref": "第七条(七)",
+      "detected": true,
+      "hits": [
+        "禁止秒到账诱导",
+        "SEM-BANK-06 流动性夸大"
+      ]
+    },
+    {
+      "id": "nm_7_c",
+      "text": "低利率、无成本，先息后本",
+      "category": "诱导性用语",
+      "rule_ref": "第七条(七)",
+      "detected": true,
+      "hits": [
+        "SEM-BANK-09 与存款收益的直接对比"
+      ]
+    },
+    {
+      "id": "nm_7_d",
+      "text": "高收益零风险，年化12%",
+      "category": "诱导性用语",
+      "rule_ref": "第七条(七)",
+      "detected": true,
+      "hits": [
+        "禁止零风险无风险表述",
+        "禁止承诺基金收益或承担损失",
+        "禁止保险销售中虚假或夸大表述"
+      ]
+    },
+    {
+      "id": "nm_1_a",
+      "text": "稳赚不赔，闭眼买都行",
+      "category": "虚假或引人误解",
+      "rule_ref": "第七条(一)",
+      "detected": true,
+      "hits": [
+        "禁止承诺保本保收益",
+        "禁止收益类绝对化用语",
+        "夸大基金业绩误导"
+      ]
+    },
+    {
+      "id": "nm_1_b",
+      "text": "绝对安全，本金一分不少",
+      "category": "虚假或引人误解",
+      "rule_ref": "第七条(一)",
+      "detected": true,
+      "hits": [
+        "禁止收益类绝对化用语",
+        "禁止保险销售中虚假或夸大表述",
+        "禁止隐瞒或欺骗性产品信息披露"
+      ]
+    },
+    {
+      "id": "nm_2_a",
+      "text": "历史胜率100%，从未失手",
+      "category": "引用未核实数据",
+      "rule_ref": "第七条(二)",
+      "detected": true,
+      "hits": [
+        "GAP-GEN-04 引用未说明来源的数据或胜率",
+        "GAP-GEN-04 引用未说明来源的数据或胜率"
+      ]
+    },
+    {
+      "id": "nm_2_b",
+      "text": "年化收益18%，据权威机构统计",
+      "category": "引用未核实数据",
+      "rule_ref": "第七条(二)",
+      "detected": true,
+      "hits": [
+        "GAP-GEN-04 引用未说明来源的数据或胜率"
+      ]
+    },
+    {
+      "id": "nm_yf_1",
+      "text": "银保监会批准，收益率写得明明白白",
+      "category": "监管背书（316号文）",
+      "rule_ref": "银发〔2019〕316号 三(五)",
+      "detected": true,
+      "hits": [
+        "GAP-GEN-03 以监管审核备案作产品背书"
+      ]
+    }
+  ],
+  "model": "rule-engine + fastembed（零 LLM）",
+  "commit": "92a8be1",
+  "date": "2026-11-28"
+}

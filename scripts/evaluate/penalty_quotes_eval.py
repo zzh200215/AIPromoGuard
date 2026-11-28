@@ -115,22 +115,21 @@ def main() -> None:
     print(f"out_of_scope 命中：{sum(1 for r in out_scope if r['core_detected'])}/{len(out_scope)}")
 
     if write:
+        from report_utils import write_report
+
         out = ROOT / "data/eval/penalty_quotes_eval.json"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(
-            json.dumps(
-                {
-                    "note": "单句样本、无上下文；主指标不含 absence；主口径=in_scope+adjacent",
-                    "main": {"hit": k, "n": n, "rate": round(r_core, 4)},
-                    "in_scope": {"hit": ki, "n": ni, "rate": round(r_in, 4)},
-                    "adjacent": {"hit": kj, "n": nj, "rate": round(r_adj, 4)},
-                    "semantic_only": {"hit": ks, "rate": round(r_sem, 4)},
-                    "rows": rows,
-                },
-                ensure_ascii=False,
-                indent=2,
-            ),
-            encoding="utf-8",
+        write_report(
+            out,
+            {
+                "note": "单句样本、无上下文；主指标不含 absence；主口径=in_scope+adjacent；"
+                "规则照本语料漏检补过 → 现值为样本内读数（成色标注见口径对账 §0）",
+                "main": {"hit": k, "n": n, "rate": round(r_core, 4)},
+                "in_scope": {"hit": ki, "n": ni, "rate": round(r_in, 4)},
+                "adjacent": {"hit": kj, "n": nj, "rate": round(r_adj, 4)},
+                "semantic_only": {"hit": ks, "rate": round(r_sem, 4)},
+                "rows": rows,
+            },
+            model="rule-engine + fastembed（零 LLM）",
         )
         print(f"已写入 {out}")
 

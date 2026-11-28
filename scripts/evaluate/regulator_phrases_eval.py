@@ -83,22 +83,24 @@ def main() -> None:
         print(f"  {c:22s} {by_cat[c]}/{by_cat_n[c]}")
 
     if write:
-        out = ROOT / "data/eval/regulator_phrases_eval.json"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(
-            json.dumps(
-                {
-                    "note": "新规落地首日自动化覆盖（phrase 级），与罚单召回不同口径",
-                    "covered": hit,
-                    "total": n,
-                    "rate": round(hit / n, 4),
-                    "by_category": {c: {"hit": by_cat[c], "n": by_cat_n[c]} for c in by_cat_n},
-                    "rows": rows,
-                },
-                ensure_ascii=False,
-                indent=2,
-            ),
-            encoding="utf-8",
+        # 输出名随输入文件（holdout2/3 各自落盘，不再互相覆盖）：
+        # regulator_phrases.json → …_eval.json；…_holdout3.json → …_holdout3_eval.json
+        out = ROOT / "data/eval" / f"{path.stem}_eval.json"
+        from report_utils import write_report
+
+        write_report(
+            out,
+            {
+                "note": "新规落地自动化覆盖（phrase 级），与罚单召回不同口径；"
+                "#1/#2/#3 成色标注见 data/eval/口径对账_20261128.md §0",
+                "source_cases": path.name,
+                "covered": hit,
+                "total": n,
+                "rate": round(hit / n, 4),
+                "by_category": {c: {"hit": by_cat[c], "n": by_cat_n[c]} for c in by_cat_n},
+                "rows": rows,
+            },
+            model="rule-engine + fastembed（零 LLM）",
         )
         print(f"已写入 {out}")
 

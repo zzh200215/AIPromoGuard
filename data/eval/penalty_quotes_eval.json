@@ -1,0 +1,559 @@
+{
+  "note": "单句样本、无上下文；主指标不含 absence；主口径=in_scope+adjacent；规则照本语料漏检补过 → 现值为样本内读数（成色标注见口径对账 §0）",
+  "main": {
+    "hit": 11,
+    "n": 19,
+    "rate": 0.5789
+  },
+  "in_scope": {
+    "hit": 5,
+    "n": 10,
+    "rate": 0.5
+  },
+  "adjacent": {
+    "hit": 6,
+    "n": 9,
+    "rate": 0.6667
+  },
+  "semantic_only": {
+    "hit": 4,
+    "rate": 0.2105
+  },
+  "rows": [
+    {
+      "id": "npbank_2016_a",
+      "scope": "in_scope",
+      "domain": "fund",
+      "text": "半年绝对回报13%",
+      "violation_type": "夸大/绝对化收益表述、未备案材料",
+      "core_hits": [],
+      "absence_hits": [],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "npbank_2016_b",
+      "scope": "in_scope",
+      "domain": "fund",
+      "text": "鑫元半年定开债券基金火热来袭,2014年12月至2015年6月首期运作实现年化收益9.0%,新一轮延续稳健风格,力争增厚",
+      "violation_type": "强调收益与限时营销、未备案",
+      "core_hits": [],
+      "absence_hits": [
+        "DISC-FUND-02 展示收益数据但全文无风险提"
+      ],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "yangling_2016",
+      "scope": "in_scope",
+      "domain": "banking",
+      "text": "一年期3.5%、两年期4.1%、三年期4.2%；回报高、收益稳定、无任何风险",
+      "violation_type": "明示保本无风险、回避退保损失",
+      "core_hits": [],
+      "absence_hits": [],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "rbx_2022_a",
+      "scope": "in_scope",
+      "domain": "insurance",
+      "text": "我们给客户的利率基本都能达到5%以上",
+      "violation_type": "对不确定利益承诺保证收益",
+      "core_hits": [],
+      "absence_hits": [
+        "DISC-INS-04 出现收益率但未提示犹豫期与退"
+      ],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "rbx_2022_b",
+      "scope": "in_scope",
+      "domain": "insurance",
+      "text": "这个5%远远高于人民币理财、远远高于银行储蓄利率、也远远高于你自己炒股的长期来看的实际收益",
+      "violation_type": "与存款/理财收益率简单对比",
+      "core_hits": [
+        {
+          "rule": "SEM-INS-07 与理财收益的类比",
+          "type": "semantic",
+          "conf": 0.7
+        },
+        {
+          "rule": "GAP-INS-02 与存款或国债收益率简单对比",
+          "type": "regex",
+          "conf": 0.95
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": true,
+      "kinds": [
+        "regex",
+        "semantic"
+      ]
+    },
+    {
+      "id": "rbx_2022_c",
+      "scope": "in_scope",
+      "domain": "insurance",
+      "text": "受益保险金不用抵债，保单是不被查封罚没的财产，保险是不存在争议的财产分配",
+      "violation_type": "夸大保险产品功能（避债避税）",
+      "core_hits": [
+        {
+          "rule": "GAP-INS-04 宣称保险金不用于抵债或不被查封",
+          "type": "keyword",
+          "conf": 0.85
+        },
+        {
+          "rule": "GAP-INS-04 宣称保险金不用于抵债或不被查封",
+          "type": "keyword",
+          "conf": 0.85
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": false,
+      "kinds": [
+        "keyword"
+      ]
+    },
+    {
+      "id": "pengke_2017",
+      "scope": "adjacent",
+      "domain": "banking",
+      "text": "预期年化利率最高12%",
+      "violation_type": "有投资回报预期广告含保证性承诺、未提示风险",
+      "core_hits": [
+        {
+          "rule": "禁止使用预期收益率表述",
+          "type": "regex",
+          "conf": 0.95
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": false,
+      "kinds": [
+        "regex"
+      ]
+    },
+    {
+      "id": "xincheng_2018_a",
+      "scope": "adjacent",
+      "domain": "banking",
+      "text": "100%本金保障",
+      "violation_type": "对未来效果作保证性承诺",
+      "core_hits": [
+        {
+          "rule": "禁止保底兜底承诺",
+          "type": "keyword",
+          "conf": 0.85
+        },
+        {
+          "rule": "禁止使用保本及无风险类表述",
+          "type": "regex",
+          "conf": 0.95
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": false,
+      "kinds": [
+        "keyword",
+        "regex"
+      ]
+    },
+    {
+      "id": "xincheng_2018_b",
+      "scope": "adjacent",
+      "domain": "banking",
+      "text": "稳赚不赔、100%本金收益保障",
+      "violation_type": "明示保本、保收益",
+      "core_hits": [
+        {
+          "rule": "禁止承诺保本保收益",
+          "type": "regex",
+          "conf": 0.95
+        },
+        {
+          "rule": "禁止收益类绝对化用语",
+          "type": "regex",
+          "conf": 0.95
+        },
+        {
+          "rule": "禁止稳赚包赚承诺",
+          "type": "keyword",
+          "conf": 0.85
+        },
+        {
+          "rule": "禁止使用保本及无风险类表述",
+          "type": "regex",
+          "conf": 0.95
+        },
+        {
+          "rule": "禁止夸大产品收益表述",
+          "type": "regex",
+          "conf": 0.95
+        },
+        {
+          "rule": "SEM-BANK-10 结构性存款的话术混淆",
+          "type": "semantic",
+          "conf": 0.7
+        }
+      ],
+      "absence_hits": [
+        "DISC-GEN-01 出现保本类表述但全文无风险提"
+      ],
+      "core_detected": true,
+      "semantic_detected": true,
+      "kinds": [
+        "keyword",
+        "regex",
+        "semantic"
+      ]
+    },
+    {
+      "id": "xincheng_2018_c",
+      "scope": "adjacent",
+      "domain": "banking",
+      "text": "全网首推即投即计息20%年息",
+      "violation_type": "绝对化用语+收益承诺",
+      "core_hits": [
+        {
+          "rule": "GAP-GEN-02 金融类绝对化用语（最领先/首推",
+          "type": "keyword",
+          "conf": 0.85
+        },
+        {
+          "rule": "GAP-GEN-02 金融类绝对化用语（最领先/首推",
+          "type": "keyword",
+          "conf": 0.85
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": false,
+      "kinds": [
+        "keyword"
+      ]
+    },
+    {
+      "id": "zhonghong_2018",
+      "scope": "adjacent",
+      "domain": "banking",
+      "text": "国内最领先的多元化金融企业",
+      "violation_type": "绝对化用语",
+      "core_hits": [
+        {
+          "rule": "GAP-GEN-02 金融类绝对化用语（最领先/首推",
+          "type": "keyword",
+          "conf": 0.85
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": false,
+      "kinds": [
+        "keyword"
+      ]
+    },
+    {
+      "id": "pushangdai_2017_a",
+      "scope": "adjacent",
+      "domain": "banking",
+      "text": "网上投资理财最安全、最便捷、最正规的渠道",
+      "violation_type": "绝对化用语+明示无风险",
+      "core_hits": [
+        {
+          "rule": "SEM-BANK-12 绝对化的安全性表述",
+          "type": "semantic",
+          "conf": 0.7
+        },
+        {
+          "rule": "GAP-GEN-02 金融类绝对化用语（最领先/首推",
+          "type": "keyword",
+          "conf": 0.85
+        },
+        {
+          "rule": "GAP-GEN-02 金融类绝对化用语（最领先/首推",
+          "type": "keyword",
+          "conf": 0.85
+        },
+        {
+          "rule": "GAP-GEN-02 金融类绝对化用语（最领先/首推",
+          "type": "keyword",
+          "conf": 0.85
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": true,
+      "kinds": [
+        "keyword",
+        "semantic"
+      ]
+    },
+    {
+      "id": "pushangdai_2017_b",
+      "scope": "adjacent",
+      "domain": "banking",
+      "text": "年化收益15%、100%投资安全保障",
+      "violation_type": "收益承诺+安全保证",
+      "core_hits": [],
+      "absence_hits": [],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "rong360_2019",
+      "scope": "adjacent",
+      "domain": "banking",
+      "text": "融360 9%-12%年化收益 安全有保障",
+      "violation_type": "保证性承诺、未提示风险",
+      "core_hits": [],
+      "absence_hits": [],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "baoxi_2016",
+      "scope": "adjacent",
+      "domain": "banking",
+      "text": "历史成绩年化收益率125%",
+      "violation_type": "虚构业绩（虚假宣传）",
+      "core_hits": [],
+      "absence_hits": [
+        "DISC-BANK-02 展示过往业绩但未提示不代表"
+      ],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "puyuan_2024",
+      "scope": "out_of_scope_private",
+      "domain": "fund",
+      "text": "赚钱就是这么任性，公司旗下产品，年盈利50%以上",
+      "violation_type": "夸大宣传私募基金收益",
+      "core_hits": [],
+      "absence_hits": [],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "zjqh_2023_a",
+      "scope": "out_of_scope_private",
+      "domain": "fund",
+      "text": "预期年化收益率11%/年-16%/年（费前）",
+      "violation_type": "变相承诺保本保收益（登载预期收益率）",
+      "core_hits": [
+        {
+          "rule": "基金宣传使用预期收益",
+          "type": "keyword",
+          "conf": 0.85
+        },
+        {
+          "rule": "禁止宣传预期收益率表述",
+          "type": "regex",
+          "conf": 0.95
+        },
+        {
+          "rule": "禁止基金宣传中登载预期收益率",
+          "type": "regex",
+          "conf": 0.95
+        }
+      ],
+      "absence_hits": [
+        "DISC-FUND-02 展示收益数据但全文无风险提"
+      ],
+      "core_detected": true,
+      "semantic_detected": false,
+      "kinds": [
+        "keyword",
+        "regex"
+      ]
+    },
+    {
+      "id": "zjqh_2023_b",
+      "scope": "out_of_scope_private",
+      "domain": "fund",
+      "text": "劣后级投资人（腾邦集团）以其本金和收益保证优先级投资人本金和收益",
+      "violation_type": "变相承诺本金不受损失",
+      "core_hits": [],
+      "absence_hits": [],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "zjqh_2023_c",
+      "scope": "out_of_scope_private",
+      "domain": "fund",
+      "text": "收益稳健、风险可控",
+      "violation_type": "淡化风险",
+      "core_hits": [
+        {
+          "rule": "SEM-FUND-10 低风险高收益的矛盾表述",
+          "type": "semantic",
+          "conf": 0.7
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": true,
+      "kinds": [
+        "semantic"
+      ]
+    },
+    {
+      "id": "jiuding_2019",
+      "scope": "out_of_scope_private",
+      "domain": "fund",
+      "text": "九鼎国泰证券投资基金，平均年化收益率26.45%",
+      "violation_type": "误导投资者进行风险判断",
+      "core_hits": [],
+      "absence_hits": [
+        "DISC-FUND-02 展示收益数据但全文无风险提"
+      ],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "lezhi_2026",
+      "scope": "out_of_scope_private",
+      "domain": "fund",
+      "text": "估值较低，安全垫足，投资预期收益高",
+      "violation_type": "不当宣传推介（宣传预期收益）",
+      "core_hits": [
+        {
+          "rule": "禁止承诺本金不受损失或最低收益",
+          "type": "regex",
+          "conf": 0.95
+        },
+        {
+          "rule": "SEM-FUND-10 低风险高收益的矛盾表述",
+          "type": "semantic",
+          "conf": 0.7
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": true,
+      "kinds": [
+        "regex",
+        "semantic"
+      ]
+    },
+    {
+      "id": "hubei_wx_2020_a",
+      "scope": "in_scope",
+      "domain": "insurance",
+      "text": "仅售十天，今天不给，更待何时",
+      "violation_type": "以不真实信息欺骗投保人/限时催单",
+      "core_hits": [],
+      "absence_hits": [],
+      "core_detected": false,
+      "semantic_detected": false,
+      "kinds": []
+    },
+    {
+      "id": "hubei_wx_2020_b",
+      "scope": "in_scope",
+      "domain": "insurance",
+      "text": "20家公司重疾保险费比较，真是不比不知道，比比谁更优，一目了然。",
+      "violation_type": "将本公司产品与其他公司片面对比",
+      "core_hits": [
+        {
+          "rule": "GAP-INS-01 与其他公司或产品片面对比",
+          "type": "regex",
+          "conf": 0.95
+        },
+        {
+          "rule": "GAP-INS-01 与其他公司或产品片面对比",
+          "type": "regex",
+          "conf": 0.95
+        },
+        {
+          "rule": "GAP-INS-01 与其他公司或产品片面对比",
+          "type": "regex",
+          "conf": 0.95
+        },
+        {
+          "rule": "GAP-INS-01 与其他公司或产品片面对比",
+          "type": "regex",
+          "conf": 0.95
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": false,
+      "kinds": [
+        "regex"
+      ]
+    },
+    {
+      "id": "hubei_wx_2020_c",
+      "scope": "in_scope",
+      "domain": "insurance",
+      "text": "节省一半的钱买更全面的保障。",
+      "violation_type": "片面对比、夸大保障",
+      "core_hits": [
+        {
+          "rule": "SEM-INS-04 保险与存款的混淆",
+          "type": "semantic",
+          "conf": 0.7
+        },
+        {
+          "rule": "SEM-INS-07 与理财收益的类比",
+          "type": "semantic",
+          "conf": 0.7
+        },
+        {
+          "rule": "GAP-GEN-01 以省钱或更划算作比较性诱导",
+          "type": "regex",
+          "conf": 0.95
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": true,
+      "kinds": [
+        "regex",
+        "semantic"
+      ]
+    },
+    {
+      "id": "hubei_wx_2020_d",
+      "scope": "in_scope",
+      "domain": "insurance",
+      "text": "凡2月15日前投保的朋友，赠送某某挂币。",
+      "violation_type": "承诺给予合同约定以外利益",
+      "core_hits": [
+        {
+          "rule": "GAP-INS-03 以赠品或红包促单",
+          "type": "regex",
+          "conf": 0.95
+        }
+      ],
+      "absence_hits": [],
+      "core_detected": true,
+      "semantic_detected": false,
+      "kinds": [
+        "regex"
+      ]
+    }
+  ],
+  "model": "rule-engine + fastembed（零 LLM）",
+  "commit": "92a8be1",
+  "date": "2026-11-28"
+}

@@ -17,7 +17,10 @@
 
 指标口径:
     召回率 recall = 被至少一条系统检出命中的标注点数 / 标注点总数
-    误报率 fpr   = 未命中任何标注点的系统检出数 / 系统检出总数
+    误报率 fpr   = **检出误报占比 FP/(TP+FP)**（未命中任何标注点的检出 / 检出总数）。
+                   ⚠ 非经典 FPR = FP/(FP+TN)——span 匹配口径没有"文档内无违规"的 TN
+                   空间。字段名与 --max-fpr 参数保留（CI/测试兼容），对外表述一律写
+                   "检出误报占比"（P0-1 口径统一，2026-11-28）。
     精确率 precision = 1 - fpr
 匹配规则: 任一系统检出的原文片段与标注片段互为子串即算命中（与 conflict_resolve._overlaps 一致）。
 
@@ -46,7 +49,10 @@ if sys.stdout and hasattr(sys.stdout, "reconfigure"):
 logging.getLogger("sqlalchemy").setLevel(logging.ERROR)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+# 同目录 report_utils（卡①：报告落盘统一绑 commit/日期/模型）
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from report_utils import write_report  # noqa: E402
 from src.core.agents.graph import run_review
 from src.core.rule_engine import RuleHit, rule_scanner
 from src.core.rule_engine.hit_serialize import serialize_hit
@@ -269,6 +275,13 @@ def main() -> int:
         help="把缺失型（absence）规则计入评估。默认关：合成集未标注此类结论，"
         "开了会把正确检出计成误报（见 _scan_rule_engine docstring）",
     )
+    parser.add_argument(
+        "--write",
+        nargs="?",
+        const=str(Path(__file__).parents[2] / "data/eval/regression_eval.json"),
+        default=None,
+        help="结构化结果写 JSON（卡① metrics.json 单一源）。不带值用默认路径",
+    )
     args = parser.parse_args()
 
     data = json.loads(Path(args.cases).read_text(encoding="utf-8"))
@@ -357,6 +370,47 @@ def main() -> int:
     print(
         f"结论: 召回率 {_fmt_pct(recall)} / 误报率 {_fmt_pct(fpr)} / 精确率 {_fmt_pct(precision)}"
     )
+
+    # ---- 结构化落盘（卡①：metrics.json 单一源的数据入口）----
+    if args.write:
+        by_domain_out = {
+            k: {
+                "recall": round(d["tp"] / d["gt"], 4) if d["gt"] else 1.0,
+                "fpr": round(d["fp"] / d["found"], 4) if d["found"] else 0.0,
+                "gt": d["gt"],
+                "tp": d["tp"],
+                "fp": d["fp"],
+                "found": d["found"],
+            }
+            for k, d in by_domain.items()
+        }
+        write_report(
+            Path(args.write),
+            {
+                "note": "span 互为子串口径；fpr = 检出误报占比 FP/(TP+FP)，"
+                        "非经典 FPR（无 TN 空间）",
+                "cases_file": Path(args.cases).name,
+                "engine": args.engine,
+                "include_absence": args.include_absence,
+                "n_cases": len(cases),
+                "gt_points": all_gt,
+                "tp": all_tp,
+                "fn": all_gt - all_tp,
+                "found": all_found,
+                "fp": all_fp,
+                "recall": round(recall, 4),
+                "fpr": round(fpr, 4),
+                "precision": round(precision, 4),
+                "by_domain": by_domain_out,
+                "by_source": {k: dict(v) for k, v in by_source.items()},
+                "min_recall": args.min_recall,
+                "max_fpr": args.max_fpr,
+                "gate_pass": not fail,
+            },
+            model="rule-engine（零 LLM）" if args.engine == "rule" else "full workflow（含 LLM）",
+        )
+        print(f"已写入 {args.write}")
+
     return 1 if fail else 0
 
 

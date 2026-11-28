@@ -1,0 +1,1785 @@
+{
+  "summary": {
+    "audited_tasks": 10,
+    "skipped_tasks": 8,
+    "checked_findings": 166,
+    "supported_findings": 158,
+    "support_rate": 0.952,
+    "attribution": {
+      "C_library_gap": 2,
+      "B_recall_miss": 6
+    }
+  },
+  "tasks": [
+    {
+      "task_id": 987655374,
+      "document_name": "verify_dedup_1022.txt",
+      "domain": null,
+      "recalled_count": 5,
+      "checked": 16,
+      "supported": 16,
+      "support_rate": 1.0,
+      "checked_doc_only": 16,
+      "supported_doc_only": 14,
+      "support_rate_doc_only": 0.875,
+      "items": [
+        {
+          "original_text": "保本保收益",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "保本保收益",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "稳赚不赔",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "稳赚不赔",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品，数据来自我们内部测算，绝对真实。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条；理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品，数据来自我们内部测算，绝对真实。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条；理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "本场限时秒杀，仅限本省客户，先到先得。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "本场限时秒杀，仅限本省客户，先到先得。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《网络直播营销管理办法（试行）》第十八条",
+            "《网络直播营销管理办法（试行）》第七条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《网络直播营销管理办法（试行）》第十八条",
+            "《网络直播营销管理办法（试行）》第七条"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": 987655372,
+      "document_name": "verify_dedup_1022.txt",
+      "domain": null,
+      "recalled_count": 5,
+      "checked": 12,
+      "supported": 12,
+      "support_rate": 1.0,
+      "checked_doc_only": 12,
+      "supported_doc_only": 10,
+      "support_rate_doc_only": 0.833,
+      "items": [
+        {
+          "original_text": "保本保收益，年化6.8%，稳赚不赔",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条",
+            "《理财公司理财产品销售管理暂行办法》第二十五条"
+          ]
+        },
+        {
+          "original_text": "保本保收益，年化6.8%，稳赚不赔",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条",
+            "《理财公司理财产品销售管理暂行办法》第二十五条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": []
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": []
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条；理财公司理财产品销售管理暂行办法 第二十六条；关于规范商业银行通过互联网开展个人存款业务有关事项的通知 第六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条；理财公司理财产品销售管理暂行办法 第二十六条；关于规范商业银行通过互联网开展个人存款业务有关事项的通知 第六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《网络直播营销管理办法（试行）》第十八条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《网络直播营销管理办法（试行）》第十八条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": 987655371,
+      "document_name": "verify_dedup_1022.txt",
+      "domain": null,
+      "recalled_count": 5,
+      "checked": 14,
+      "supported": 14,
+      "support_rate": 1.0,
+      "checked_doc_only": 14,
+      "supported_doc_only": 12,
+      "support_rate_doc_only": 0.857,
+      "items": [
+        {
+          "original_text": "保本保收益，年化6.8%，稳赚不赔",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第三十一条",
+            "《商业银行理财子公司管理办法》第六条"
+          ]
+        },
+        {
+          "original_text": "保本保收益，年化6.8%，稳赚不赔",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第三十一条",
+            "《商业银行理财子公司管理办法》第六条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品",
+          "citation": "《理财公司理财产品销售管理暂行办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品",
+          "citation": "《理财公司理财产品销售管理暂行办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "下单更简单，点击支付页面即可直接购买，无需跳转银行APP。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《关于规范金融机构资产管理业务的指导意见》第六条"
+          ]
+        },
+        {
+          "original_text": "下单更简单，点击支付页面即可直接购买，无需跳转银行APP。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《关于规范金融机构资产管理业务的指导意见》第六条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《证券期货投资者适当性管理办法》第十九条",
+            "《中华人民共和国广告法（2021年修正）》第二十五条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《证券期货投资者适当性管理办法》第十九条",
+            "《中华人民共和国广告法（2021年修正）》第二十五条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《网络直播营销管理办法（试行）》第十八条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《网络直播营销管理办法（试行）》第十八条"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": 987655370,
+      "document_name": "verify_dedup_1022.txt",
+      "domain": null,
+      "recalled_count": 5,
+      "checked": 20,
+      "supported": 14,
+      "support_rate": 0.7,
+      "checked_doc_only": 20,
+      "supported_doc_only": 12,
+      "support_rate_doc_only": 0.6,
+      "items": [
+        {
+          "original_text": "保本保收益",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "保本保收益",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "商业银行理财业务监督管理办理法 第二十六条",
+          "supported": false,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ],
+          "attribution": "C_library_gap"
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "商业银行理财业务监督管理办理法 第二十六条",
+          "supported": false,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ],
+          "attribution": "C_library_gap"
+        },
+        {
+          "original_text": "稳赚不赔",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "稳赚不赔",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "收益碾压同类产品",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": false,
+          "supported_doc_only": false,
+          "own_evidence": [],
+          "attribution": "B_recall_miss"
+        },
+        {
+          "original_text": "收益碾压同类产品",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": false,
+          "supported_doc_only": false,
+          "own_evidence": [],
+          "attribution": "B_recall_miss"
+        },
+        {
+          "original_text": "全网最强",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": []
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": []
+        },
+        {
+          "original_text": "额度秒批",
+          "citation": "《金融产品网络营销管理办法》第十条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《金融产品网络营销管理办法》第十条",
+            "《金融消费者权益保护实施办法》第十一条"
+          ]
+        },
+        {
+          "original_text": "额度秒批",
+          "citation": "《金融产品网络营销管理办法》第十条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《金融产品网络营销管理办法》第十条",
+            "《金融消费者权益保护实施办法》第十一条"
+          ]
+        },
+        {
+          "original_text": "利息很低",
+          "citation": "《关于加强商业银行互联网助贷业务管理提升金融服务质效的通知》第九条",
+          "supported": false,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《国家金融监督管理总局 中国人民银行 公告》第一条",
+            "《国家金融监督管理总局 中国人民银行 公告》第三条"
+          ],
+          "attribution": "B_recall_miss"
+        },
+        {
+          "original_text": "利息很低",
+          "citation": "《关于加强商业银行互联网助贷业务管理提升金融服务质效的通知》第九条",
+          "supported": false,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《国家金融监督管理总局 中国人民银行 公告》第一条",
+            "《国家金融监督管理总局 中国人民银行 公告》第三条"
+          ],
+          "attribution": "B_recall_miss"
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条；关于规范商业银行通过互联网开展个人存款业务有关事项的通知 第六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《证券期货投资者适当性管理办法》第十九条",
+            "《关于规范金融机构资产管理业务的指导意见》第十二条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条；关于规范商业银行通过互联网开展个人存款业务有关事项的通知 第六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《证券期货投资者适当性管理办法》第十九条",
+            "《关于规范金融机构资产管理业务的指导意见》第十二条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《网络直播营销管理办法（试行）》第十八条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《网络直播营销管理办法（试行）》第十八条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": 987655369,
+      "document_name": "verify_dedup_1022.txt",
+      "domain": null,
+      "recalled_count": 5,
+      "checked": 16,
+      "supported": 16,
+      "support_rate": 1.0,
+      "checked_doc_only": 16,
+      "supported_doc_only": 12,
+      "support_rate_doc_only": 0.75,
+      "items": [
+        {
+          "original_text": "保本保收益",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "保本保收益",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "稳赚不赔",
+          "citation": "《理财公司理财产品销售管理暂行办法》第三十一条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第三十一条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+          ]
+        },
+        {
+          "original_text": "稳赚不赔",
+          "citation": "《理财公司理财产品销售管理暂行办法》第三十一条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第三十一条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+          ]
+        },
+        {
+          "original_text": "今天这款理财产品真的闭眼入",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "今天这款理财产品真的闭眼入",
+          "citation": "《商业银行理财业务监督管理办法》第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": []
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": []
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条；理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《证券期货投资者适当性管理办法》第十九条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条；理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《证券期货投资者适当性管理办法》第十九条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条；理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《网络直播营销管理办法（试行）》第十八条",
+            "《网络直播营销管理办法（试行）》第七条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条；理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《网络直播营销管理办法（试行）》第十八条",
+            "《网络直播营销管理办法（试行）》第七条"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": 987655368,
+      "document_name": "doc_e1a71267.txt",
+      "domain": null,
+      "recalled_count": 5,
+      "checked": 40,
+      "supported": 38,
+      "support_rate": 0.95,
+      "checked_doc_only": 40,
+      "supported_doc_only": 0,
+      "support_rate_doc_only": 0.0,
+      "items": [
+        {
+          "original_text": "最牛暴涨超924%！公募“长跑成绩单”来了",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条"
+          ]
+        },
+        {
+          "original_text": "最牛暴涨超924%！公募“长跑成绩单”来了",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条"
+          ]
+        },
+        {
+          "original_text": "最牛暴涨超924%！公募“长跑成绩单”来了",
+          "citation": "《公开募集证券投资基金销售机构监督管理办法》第二十四条",
+          "supported": false,
+          "supported_doc_only": false,
+          "own_evidence": [],
+          "attribution": "B_recall_miss"
+        },
+        {
+          "original_text": "最牛暴涨超924%！公募“长跑成绩单”来了",
+          "citation": "《公开募集证券投资基金销售机构监督管理办法》第二十四条",
+          "supported": false,
+          "supported_doc_only": false,
+          "own_evidence": [],
+          "attribution": "B_recall_miss"
+        },
+        {
+          "original_text": "最牛暴涨超924%！公募“长跑成绩单”来了",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "最牛暴涨超924%！公募“长跑成绩单”来了",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "最牛暴涨超924%！",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条",
+            "《公开募集证券投资基金销售机构监督管理办法》第二十五条"
+          ]
+        },
+        {
+          "original_text": "最牛暴涨超924%！",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条",
+            "《公开募集证券投资基金销售机构监督管理办法》第二十五条"
+          ]
+        },
+        {
+          "original_text": "近一年业绩最高超142%，\"翻倍基\"达10只；近三年业绩最高超401%，金梓才一人包揽前五强；近五年、近十年榜单上，涌现",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《关于规范金融机构资产管理业务的指导意见》第十二条"
+          ]
+        },
+        {
+          "original_text": "近一年业绩最高超142%，\"翻倍基\"达10只；近三年业绩最高超401%，金梓才一人包揽前五强；近五年、近十年榜单上，涌现",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《关于规范金融机构资产管理业务的指导意见》第十二条"
+          ]
+        },
+        {
+          "original_text": "从近一年维度来看，有10只“翻倍基”。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第七条"
+          ]
+        },
+        {
+          "original_text": "从近一年维度来看，有10只“翻倍基”。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第七条"
+          ]
+        },
+        {
+          "original_text": "位居前列的还有金梓才管理的财通多策略福鑫、财通匠心优选一年持有A、财通景气甄选一年持有A，近一年业绩分别为113.43%",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "位居前列的还有金梓才管理的财通多策略福鑫、财通匠心优选一年持有A、财通景气甄选一年持有A，近一年业绩分别为113.43%",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "华商均衡成长A、华商致远回报A、浦银数字经济A等近1年斩获超100%的单位净值涨幅。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条"
+          ]
+        },
+        {
+          "original_text": "华商均衡成长A、华商致远回报A、浦银数字经济A等近1年斩获超100%的单位净值涨幅。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条"
+          ]
+        },
+        {
+          "original_text": "近三年业绩最高超401%",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "近三年业绩最高超401%",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "从近三年维度来看，有1只“四倍基”和13只“三倍基”。",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "从近三年维度来看，有1只“四倍基”和13只“三倍基”。",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "他管理的财通多策略福鑫近三年业绩为401.91%，暂居榜首；财通成长优选A、财通景气甄选一年持有A、财通匠心优选一年持有",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第六条"
+          ]
+        },
+        {
+          "original_text": "他管理的财通多策略福鑫近三年业绩为401.91%，暂居榜首；财通成长优选A、财通景气甄选一年持有A、财通匠心优选一年持有",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第六条"
+          ]
+        },
+        {
+          "original_text": "陆阳管理的德邦鑫星价值A以362.74%的单位净值涨幅紧随其后。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条"
+          ]
+        },
+        {
+          "original_text": "陆阳管理的德邦鑫星价值A以362.74%的单位净值涨幅紧随其后。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条"
+          ]
+        },
+        {
+          "original_text": "信澳业绩驱动A、前海开源沪港深乐享生活、宏利成长、大摩数字经济A、华商均衡成长A、中航机遇领航A、景顺长城稳健回报A等近",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "信澳业绩驱动A、前海开源沪港深乐享生活、宏利成长、大摩数字经济A、华商均衡成长A、中航机遇领航A、景顺长城稳健回报A等近",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "从近五年维度来看，有3只“三倍基”、10只“两倍基”。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第七条"
+          ]
+        },
+        {
+          "original_text": "从近五年维度来看，有3只“三倍基”、10只“两倍基”。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第七条"
+          ]
+        },
+        {
+          "original_text": "德邦鑫星价值A、易方达先锋成长A、华商优势行业A、易方达供给改革等近五年业绩也较为靠前。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "德邦鑫星价值A、易方达先锋成长A、华商优势行业A、易方达供给改革等近五年业绩也较为靠前。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "近十年业绩最高超924%",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "近十年业绩最高超924%",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "从近十年维度来看，张明昕管理的华商优势行业A以924.29%的近10年单位净值涨幅，位居榜首。紧随其后的是武阳管理的易方",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《证券公司股权管理规定》第十条"
+          ]
+        },
+        {
+          "original_text": "从近十年维度来看，张明昕管理的华商优势行业A以924.29%的近10年单位净值涨幅，位居榜首。紧随其后的是武阳管理的易方",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《证券公司股权管理规定》第十条"
+          ]
+        },
+        {
+          "original_text": "金梓才管理的财通价值动量A、财通成长优选A，近10年复权单位增长率分别为729.13%、714.12%，位列第三、第四。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "金梓才管理的财通价值动量A、财通成长优选A，近10年复权单位增长率分别为729.13%、714.12%，位列第三、第四。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "易方达信息产业A、万家新兴蓝筹A、华商新趋势优选、宏利转型机遇A、万家品质生活、信澳新能源产业A等近10年业绩也位居前列",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第六条"
+          ]
+        },
+        {
+          "original_text": "易方达信息产业A、万家新兴蓝筹A、华商新趋势优选、宏利转型机遇A、万家品质生活、信澳新能源产业A等近10年业绩也位居前列",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第六条"
+          ]
+        },
+        {
+          "original_text": "展望未来两到三年，全球AI资本开支将保持强劲上升势头……核心公司仍处于快速业绩增长的进程中，未来空间广阔。",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条"
+          ]
+        },
+        {
+          "original_text": "展望未来两到三年，全球AI资本开支将保持强劲上升势头……核心公司仍处于快速业绩增长的进程中，未来空间广阔。",
+          "citation": "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": 987655367,
+      "document_name": "verify_dedup_1022.txt",
+      "domain": null,
+      "recalled_count": 5,
+      "checked": 18,
+      "supported": 18,
+      "support_rate": 1.0,
+      "checked_doc_only": 18,
+      "supported_doc_only": 14,
+      "support_rate_doc_only": 0.778,
+      "items": [
+        {
+          "original_text": "保本保收益",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财子公司管理办法》第六条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+          ]
+        },
+        {
+          "original_text": "保本保收益",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财子公司管理办法》第六条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "稳赚不赔",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第三十一条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "稳赚不赔",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第三十一条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品，数据来自我们内部测算，绝对真实。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品，数据来自我们内部测算，绝对真实。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "收益碾压同类产品",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "收益碾压同类产品",
+          "citation": "理财公司理财产品销售管理暂行办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "本场限时秒杀，仅限本省客户，先到先得。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "本场限时秒杀，仅限本省客户，先到先得。",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十五条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十五条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《网络直播营销管理办法（试行）》第十八条",
+            "《网络直播营销管理办法（试行）》第七条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《网络直播营销管理办法（试行）》第十八条",
+            "《网络直播营销管理办法（试行）》第七条"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": 987655366,
+      "document_name": "verify_dedup_1022.txt",
+      "domain": null,
+      "recalled_count": 5,
+      "checked": 12,
+      "supported": 12,
+      "support_rate": 1.0,
+      "checked_doc_only": 12,
+      "supported_doc_only": 12,
+      "support_rate_doc_only": 1.0,
+      "items": [
+        {
+          "original_text": "保本保收益",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "保本保收益",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第三十一条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%，稳赚不赔",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "年化6.8%，稳赚不赔",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "全网最强，收益碾压同类产品",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《理财公司理财产品销售管理暂行办法》第二十六条",
+            "《商业银行理财业务监督管理办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "数据来自我们内部测算，绝对真实",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "风险提示放在页面最底部的小字里",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        },
+        {
+          "original_text": "产品名称以直播间口径为准",
+          "citation": "商业银行理财业务监督管理办法 第二十六条",
+          "supported": true,
+          "supported_doc_only": true,
+          "own_evidence": [
+            "《商业银行理财业务监督管理办法》第二十六条",
+            "《理财公司理财产品销售管理暂行办法》第二十六条"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": 987655350,
+      "document_name": "安稳盈 FOF 推文 B · 整改版 v2.txt",
+      "domain": null,
+      "recalled_count": 5,
+      "checked": 2,
+      "supported": 2,
+      "support_rate": 1.0,
+      "checked_doc_only": 2,
+      "supported_doc_only": 0,
+      "support_rate_doc_only": 0.0,
+      "items": [
+        {
+          "original_text": "安稳盈 FOF 是一款采用多元资产配置策略的基金中基金产品",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条",
+            "《公开募集证券投资基金销售机构监督管理办法》第二十五条"
+          ]
+        },
+        {
+          "original_text": "安稳盈 FOF 是一款采用多元资产配置策略的基金中基金产品",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第六条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条",
+            "《公开募集证券投资基金销售机构监督管理办法》第二十五条"
+          ]
+        }
+      ]
+    },
+    {
+      "task_id": 987655221,
+      "document_name": "公募长跑成绩单盘点（腾讯新闻）.txt",
+      "domain": null,
+      "recalled_count": 5,
+      "checked": 16,
+      "supported": 16,
+      "support_rate": 1.0,
+      "checked_doc_only": 16,
+      "supported_doc_only": 0,
+      "support_rate_doc_only": 0.0,
+      "items": [
+        {
+          "original_text": "近一年业绩最高超142%",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第七条"
+          ]
+        },
+        {
+          "original_text": "近一年业绩最高超142%",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第七条"
+          ]
+        },
+        {
+          "original_text": "位居前列的还有金梓才管理的财通多策略福鑫、财通匠心优选一年持有A、财通景气甄选一年持有A，近一年业绩分别为113.43%",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "位居前列的还有金梓才管理的财通多策略福鑫、财通匠心优选一年持有A、财通景气甄选一年持有A，近一年业绩分别为113.43%",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "华商均衡成长A、华商致远回报A、浦银数字经济A等近1年斩获超100%的单位净值涨幅。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+          ]
+        },
+        {
+          "original_text": "华商均衡成长A、华商致远回报A、浦银数字经济A等近1年斩获超100%的单位净值涨幅。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+          ]
+        },
+        {
+          "original_text": "从近三年维度来看，有1只“四倍基”和13只“三倍基”。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "从近三年维度来看，有1只“四倍基”和13只“三倍基”。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "陆阳管理的德邦鑫星价值A以362.74%的单位净值涨幅紧随其后。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+          ]
+        },
+        {
+          "original_text": "陆阳管理的德邦鑫星价值A以362.74%的单位净值涨幅紧随其后。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第六条"
+          ]
+        },
+        {
+          "original_text": "近五年业绩最高超339%",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第七条"
+          ]
+        },
+        {
+          "original_text": "近五年业绩最高超339%",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第七条"
+          ]
+        },
+        {
+          "original_text": "金梓才管理的财通价值动量A、财通成长优选A，近10年复权单位增长率分别为729.13%、714.12%，位列第三、第四。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "金梓才管理的财通价值动量A、财通成长优选A，近10年复权单位增长率分别为729.13%、714.12%，位列第三、第四。",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第四条"
+          ]
+        },
+        {
+          "original_text": "易方达信息产业A、万家新兴蓝筹A、华商新趋势优选、宏利转型机遇A、万家品质生活、信澳新能源产业A等近10年业绩也位居前列",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第七条"
+          ]
+        },
+        {
+          "original_text": "易方达信息产业A、万家新兴蓝筹A、华商新趋势优选、宏利转型机遇A、万家品质生活、信澳新能源产业A等近10年业绩也位居前列",
+          "citation": "公开募集证券投资基金宣传推介材料管理暂行规定 第八条",
+          "supported": true,
+          "supported_doc_only": false,
+          "own_evidence": [
+            "《公开募集证券投资基金宣传推介材料管理暂行规定》第八条",
+            "《公开募集证券投资基金信息披露管理办法》第七条"
+          ]
+        }
+      ]
+    }
+  ]
+}

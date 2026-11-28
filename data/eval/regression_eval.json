@@ -1,0 +1,53 @@
+{
+  "note": "span 互为子串口径；fpr = 检出误报占比 FP/(TP+FP)，非经典 FPR（无 TN 空间）",
+  "cases_file": "eval_cases.json",
+  "engine": "rule",
+  "include_absence": true,
+  "n_cases": 50,
+  "gt_points": 173,
+  "tp": 173,
+  "fn": 0,
+  "found": 297,
+  "fp": 4,
+  "recall": 1.0,
+  "fpr": 0.0135,
+  "precision": 0.9865,
+  "by_domain": {
+    "banking": {
+      "recall": 1.0,
+      "fpr": 0.0256,
+      "gt": 62,
+      "tp": 62,
+      "fp": 3,
+      "found": 117
+    },
+    "fund": {
+      "recall": 1.0,
+      "fpr": 0.0,
+      "gt": 67,
+      "tp": 67,
+      "fp": 0,
+      "found": 112
+    },
+    "insurance": {
+      "recall": 1.0,
+      "fpr": 0.0147,
+      "gt": 44,
+      "tp": 44,
+      "fp": 1,
+      "found": 68
+    }
+  },
+  "by_source": {
+    "rule": {
+      "found": 297,
+      "fp": 4
+    }
+  },
+  "min_recall": null,
+  "max_fpr": null,
+  "gate_pass": true,
+  "model": "rule-engine（零 LLM）",
+  "commit": "92a8be1",
+  "date": "2026-11-28"
+}

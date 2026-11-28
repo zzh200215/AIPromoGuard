@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "generated_at": "2026-11-28T19:11:04",
+  "commit": "92a8be1",
+  "entries": [
+    {
+      "metric": "regression_set_recall",
+      "value": 1.0,
+      "quality": "regression",
+      "note": "合成回归集（防退化口径，非泛化）；含 absence=True；检出误报占比 0.0135（非经典 FPR）；gate_pass=True",
+      "model": "rule-engine（零 LLM）",
+      "commit": "92a8be1",
+      "date": "2026-11-28",
+      "source_report": "regression_eval.json",
+      "n": 173,
+      "detail": {
+        "fp": 4,
+        "tp": 173,
+        "fn": 0,
+        "found": 297,
+        "n_cases": 50
+      }
+    },
+    {
+      "metric": "penalty_quotes_main",
+      "value": 0.5789,
+      "quality": "sample_in",
+      "note": "罚单原文语料（单句、主口径=in_scope+adjacent；主指标不含 absence）；规则照本语料漏检补过 → 样本内读数",
+      "model": "rule-engine + fastembed（零 LLM）",
+      "commit": "92a8be1",
+      "date": "2026-11-28",
+      "source_report": "penalty_quotes_eval.json",
+      "n": 19,
+      "detail": {
+        "hit": 11
+      }
+    },
+    {
+      "metric": "penalty_quotes_in_scope",
+      "value": 0.5,
+      "quality": "sample_in",
+      "note": "罚单原文语料（单句、主口径=in_scope+adjacent；主指标不含 absence）；规则照本语料漏检补过 → 样本内读数",
+      "model": "rule-engine + fastembed（零 LLM）",
+      "commit": "92a8be1",
+      "date": "2026-11-28",
+      "source_report": "penalty_quotes_eval.json",
+      "n": 10,
+      "detail": {
+        "hit": 5
+      }
+    },
+    {
+      "metric": "penalty_quotes_adjacent",
+      "value": 0.6667,
+      "quality": "sample_in",
+      "note": "罚单原文语料（单句、主口径=in_scope+adjacent；主指标不含 absence）；规则照本语料漏检补过 → 样本内读数",
+      "model": "rule-engine + fastembed（零 LLM）",
+      "commit": "92a8be1",
+      "date": "2026-11-28",
+      "source_report": "penalty_quotes_eval.json",
+      "n": 9,
+      "detail": {
+        "hit": 6
+      }
+    },
+    {
+      "metric": "regulator_coverage_regulator_phrases",
+      "value": 0.9444,
+      "quality": "sample_in",
+      "note": "新规落地 #1（补四族后，纯样本内；首日读数 66.7% 见 3d99053）",
+      "model": "rule-engine + fastembed（零 LLM）",
+      "commit": "92a8be1",
+      "date": "2026-11-28",
+      "source_report": "regulator_phrases_eval.json",
+      "n": 18,
+      "detail": {
+        "covered": 17
+      }
+    },
+    {
+      "metric": "regulator_coverage_regulator_phrases_holdout2",
+      "value": 0.9167,
+      "quality": "partial",
+      "note": "新规落地 #2 理财办法（部分污染：两族看过基线后补）",
+      "model": "rule-engine + fastembed（零 LLM）",
+      "commit": "92a8be1",
+      "date": "2026-11-28",
+      "source_report": "regulator_phrases_holdout2_eval.json",
+      "n": 12,
+      "detail": {
+        "covered": 11
+      }
+    },
+    {
+      "metric": "regulator_coverage_regulator_phrases_holdout3",
+      "value": 0.5714,
+      "quality": "clean",
+      "note": "新规落地 #3 保险销售办法——唯一干净 held-out，T16 基准",
+      "model": "rule-engine + fastembed（零 LLM）",
+      "commit": "92a8be1",
+      "date": "2026-11-28",
+      "source_report": "regulator_phrases_holdout3_eval.json",
+      "n": 14,
+      "detail": {
+        "covered": 8
+      }
+    },
+    {
+      "metric": "citation_support_rate",
+      "value": 0.952,
+      "quality": "current",
+      "note": "结论引用可支撑率（2026-10-22 口径：整篇召回裸值 + 结论级证据补检；与 10-16 的 96.9% 不可跨期比较）",
+      "model": "rule-engine + LLM（商汤网关，10-22 实测）",
+      "commit": "",
+      "date": "",
+      "source_report": "citation_audit.json",
+      "detail": {
+        "audited_tasks": 10,
+        "skipped_tasks": 8,
+        "checked_findings": 166,
+        "supported_findings": 158,
+        "support_rate": 0.952
+      }
+    },
+    {
+      "metric": "ablation_full_recall",
+      "value": 1.0,
+      "quality": "archived",
+      "note": "消融臂 full（71 例 qwen 时代归档；误报率 0.0014）",
+      "model": "qwen-plus",
+      "commit": "",
+      "date": "2026-08-30",
+      "source_report": "ablation.json",
+      "n": 71
+    },
+    {
+      "metric": "ablation_no_graph_recall",
+      "value": 1.0,
+      "quality": "archived",
+      "note": "消融臂 no_graph（71 例 qwen 时代归档；误报率 0.0014）",
+      "model": "qwen-plus",
+      "commit": "",
+      "date": "2026-08-30",
+      "source_report": "ablation.json",
+      "n": 71
+    },
+    {
+      "metric": "ablation_no_rule_recall",
+      "value": 1.0,
+      "quality": "archived",
+      "note": "消融臂 no_rule（71 例 qwen 时代归档；误报率 0.0）",
+      "model": "qwen-plus",
+      "commit": "",
+      "date": "2026-08-30",
+      "source_report": "ablation.json",
+      "n": 71
+    },
+    {
+      "metric": "variant_set_44_full_recall",
+      "value": 0.978,
+      "quality": "archived",
+      "note": "旧变体集 44 案全链路 97.8% / 检出误报占比 1.0%（裸 LLM 9.3%，规则单独 84.3%）——qwen-plus（2026-08-30）历史归档，未在 deepseek-v4-flash 重测",
+      "model": "qwen-plus",
+      "commit": "—",
+      "date": "2026-08-30",
+      "source_report": "docs/benchmark.md §1（baseline_compare.py --runs 2 可复跑）",
+      "n": 44
+    },
+    {
+      "metric": "semantic_holdout_violation_case_hit",
+      "value": 0.8,
+      "quality": "partial",
+      "note": "跨语体语义 held-out（口语体 15 违规 + 15 合规）；违规案 80% 案级命中、合规 0.2 FP/doc；命中全部来自语义规则。半独立成色（写集者看过 examples）。无独立报告文件与 runner——P1-4 召回迭代时补",
+      "model": "rule-engine + fastembed（零 LLM）",
+      "commit": "840243c",
+      "date": "2026-11-16",
+      "source_report": "",
+      "n": 15
+    },
+    {
+      "metric": "rule_citation_traceability",
+      "value": 0.98,
+      "quality": "current",
+      "note": "在役规则条款级可追溯 98.0% / 法规级 100%（141→144 库，85e17f7 后）",
+      "model": "rule-engine（零 LLM）",
+      "commit": "85e17f7",
+      "date": "2026-11-16",
+      "source_report": "docs/W1-验证结论.md 结论 3"
+    },
+    {
+      "metric": "llm_scan_single_block_median_s",
+      "value": 33.85,
+      "quality": "current",
+      "note": "单块中位耗时（N=10，链路基线）；真实材料单任务分钟-小时级（429 期实测 381s/5471s），T9 60 秒目标当前架构与配额下不可达",
+      "model": "deepseek-v4-flash",
+      "commit": "—",
+      "date": "2026-10-22",
+      "source_report": "data/eval/吞吐诊断_20261022.md + 升级诊断与路线.md",
+      "n": 10
+    },
+    {
+      "metric": "dual_worker_throughput",
+      "value": 2.0,
+      "quality": "current",
+      "note": "按模型分池双 worker 吞吐 ×2（1.5h 3 份 vs 串行 1.5 份）；拓扑入库 3e366da，batch profile 默认关，复现命令见升级诊断与路线.md",
+      "model": "deepseek-v4-flash + glm-5.2",
+      "commit": "3e366da",
+      "date": "2026-10-13（实测）",
+      "source_report": "docker/docker-compose.override.yml + 面试叙事.md"
+    }
+  ],
+  "missing": []
+}
